@@ -4,11 +4,19 @@
 
 #嘉立创EDA AI生态热身赛
 
-[一分钟演示](https://wuxiaomuer.github.io/SchematicTest/watch.html)　·　[打开交互实验室](https://wuxiaomuer.github.io/SchematicTest/)　·　[CI 记录](https://github.com/WuXiaoMuer/SchematicTest/actions)　·　[原始立项](PLAN.md)　·　[模型实测](bench/README.md)　·　[十板复测](bench/corpus.md)
+[双网表自动演示](https://wuxiaomuer.github.io/SchematicTest/stage.html)　·　[一分钟演示](https://wuxiaomuer.github.io/SchematicTest/watch.html)　·　[打开交互实验室](https://wuxiaomuer.github.io/SchematicTest/)　·　[CI 记录](https://github.com/WuXiaoMuer/SchematicTest/actions)　·　[原始立项](PLAN.md)　·　[模型实测](bench/README.md)　·　[十板复测](bench/corpus.md)
 
 改版时删掉了 C2。其余器件仍然接在 VBUS 上，怎样让流水线知道这次改动破坏了设计意图？
 
 SchematicTest 从嘉立创 EDA 专业版读出网表，按照设计者写下的约束逐项验收。示例规定 VBUS 对地至少有两只电容。移除 C2 后，这条规则得到 1，连同连接关系和器件锁定规则共 6 条失败。报告保留基准位置 P1 (450, 740)，便于回查。网络流线只示意逻辑连接。
+
+## 原理图改了，板子跟上了吗？
+
+![C2 变更与模型判定](assets/review.png)
+
+打开 stage.html，点击自动演示。左侧固定为独立导出的 PCB 网表，金色引脚属于所选网络，橙框标出差异。右侧将原理图变更和基准 PCB 并排显示。四个固定案例分别产生 0、1、1、2 处差异。基准 PCB 单独通过 183 条断言。布局按位号生成，不用于判断物理走线、阻抗或可制造性。
+
+四个小模型各自只答对 1/4 道报告分类题。拆除 C2 时，Qwen 给出 PASS，但规则能指出缺失的器件、网络和原图位置。模型可辅助解释，放行始终依据规则。完整数据见 bench 目录。
 
 ## 五分钟复现
 

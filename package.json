@@ -16,7 +16,7 @@
   },
   "scripts": {
     "test": "node test.js && node bench/controls.js",
-    "demo": "node demo.js"
+    "demo": "node demo.js && node stage.js"
   },
   "engines": {
     "node": ">=22"

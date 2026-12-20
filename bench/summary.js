@@ -26,5 +26,3 @@ console.log(
     ...rows,
   ].join("\n"),
 );
-
-

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>SchematicTest | 双网表审查</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 1420px;
+      padding: 2vw 4vw;
+      background: #091522;
+      color: #ecf6ff;
+      font:
+        16px/1.6 "Microsoft YaHei",
+        sans-serif;
+      --ok: #67ecd7;
+      --bad: #ff9977;
+    }
+    header,
+    nav,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    header {
+      border-bottom: 1px solid #365064;
+      padding-bottom: 16px;
+    }
+    strong {
+      margin-right: auto;
+      font: 700 23px Arial;
+    }
+    a,
+    small {
+      color: #a2c5dc;
+    }
+    a {
+      text-underline-offset: 5px;
+    }
+    b {
+      color: var(--ok);
+    }
+    h1 {
+      font-size: clamp(30px, 4vw, 62px);
+      margin: 24px 0 14px;
+      letter-spacing: -0.04em;
+    }
+    button,
+    select {
+      font: inherit;
+      cursor: pointer;
+      background: #142c41;
+      color: inherit;
+      border: 1px solid #405871;
+      padding: 8px 17px;
+      border-radius: 6px;
+    }
+    button:hover,
+    button[aria-pressed="true"] {
+      background: #9bdfff;
+      color: #082035;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 3vw;
+      margin: 24px 0;
+    }
+    article {
+      background: radial-gradient(ellipse at 50% 40%, #173954, #0c1e30 70%);
+      border: 1px solid #31495d;
+      border-radius: 16px;
+      padding: 16px;
+    }
+    svg {
+      width: 100%;
+      display: block;
+    }
+    svg text {
+      font:
+        bold 16px Consolas,
+        monospace;
+      fill: #f4faff;
+      text-anchor: middle;
+    }
+    .wire {
+      stroke-dasharray: 8 18;
+      animation: flow 1.6s linear infinite;
+    }
+    @keyframes flow {
+      to {
+        stroke-dashoffset: -52;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+      }
+    }
+    h2 {
+      margin: 0;
+      font-size: 30px;
+    }
+    p {
+      color: #c0d6e7;
+      margin: 10px 0;
+    }
+    code {
+      color: #ffd0a1;
+      overflow-wrap: anywhere;
+    }
+    summary {
+      cursor: pointer;
+    }
+    aside div {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #294157;
+      padding: 6px 0;
+      font:
+        16px/1.5 Consolas,
+        monospace;
+    }
+    footer {
+      border-top: 1px solid #365064;
+      padding: 15px 0;
+    }
+    @media (max-width: 840px) {
+      main {
+        display: block;
+      }
+      aside {
+        margin-top: 16px;
+      }
+      nav,
+      header {
+        gap: 8px;
+      }
+      button,
+      select {
+        padding: 7px 10px;
+      }
+      article {
+        padding: 6px;
+      }
+      body {
+        padding: 16px;
+      }
+    }
+  </style>
+  <header>
+    <strong><b>▰ ▰</b> SchematicTest</strong
+    ><a href="index.html">原理图实验室</a><a href="watch.html">一分钟演示</a
+    ><a href="bench/README.md">模型记录</a>
+  </header>
+  <h1>改了原理图，<b>板子跟上了吗？</b></h1>
+  <nav id="tabs"></nav>
+  <main>
+    <article>
+      <header>
+        <strong>PCB</strong
+        ><label
+          >追踪网络
+          <select id="net"></select
+        ></label>
+      </header>
+      <svg
+        viewBox="0 0 720 430"
+        id="map"
+        role="img"
+        aria-label="按位号排列的 PCB 网表，金色表示选中网络的引脚，橙框标注差异"
+      ></svg>
+      <small
+        >嘉立创 EDA 导出 · 45 个器件 / 139 个引脚记录 ·
+        逻辑示意，位置与连线不代表实际布线</small
+      >
+      <p id="pads"></p>
+    </article>
+    <aside aria-live="polite">
+      <h2 id="status"></h2>
+      <p id="message"></p>
+      <section id="delta"></section>
+      <details open>
+        <summary id="count"></summary>
+        <code id="fails"></code>
+      </details>
+      <h3>同一份报告，模型怎么判？</h3>
+      <section id="votes"></section>
+      <p id="truth"></p>
+      <small>本地推理记录回放。模型只做分类，不参与放行。</small>
+    </aside>
+  </main>
+  <footer>
+    #嘉立创EDA AI生态热身赛 <a href="examples/pcb.json">PCB 网表</a
+    ><a href="bench/corpus.md">十板复测</a
+    ><a href="https://github.com/WuXiaoMuer/SchematicTest">源码与复现</a>
+  </footer>
+  <script>
+    const {cases,pcb,total}={"cases":[{"diff":[],"failed":[],"ran":0,"models":[["gemma3:1b","MISSING"],["llama3.2:1b","MISSING"],["qwen2.5:0.5b","PASS"],["smollm2:360m","MISSING"]]},{"diff":[["C2","缺件","100nF"]],"failed":["VBUS.BYPASS","USB.FEED","C2.exists","C2.value","C2.pkg","C2.pinmap"],"ran":6,"models":[["gemma3:1b","MISSING"],["llama3.2:1b","MISSING"],["qwen2.5:0.5b","PASS"],["smollm2:360m","MISSING"]]},{"diff":[["R2.1","CC1","CC2"]],"failed":["CC.ISOLATION","R2.pinmap"],"ran":5,"models":[["gemma3:1b","PASS"],["llama3.2:1b","MISSING"],["qwen2.5:0.5b","PASS"],["smollm2:360m","MISSING"]]},{"diff":[["C1","C0402","C0805"],["R1","51k","5.1k"]],"failed":["C1.pkg","R1.value"],"ran":10,"models":[["gemma3:1b","MISSING"],["llama3.2:1b","MISSING"],["qwen2.5:0.5b","MISSING"],["smollm2:360m","MISSING"]]}],"pcb":{"C1":{"value":"10uF","pkg":"C0805","pins":{"1":"GND","2":"VBUS"},"source":{}},"C2":{"value":"100nF","pkg":"C0603","pins":{"1":"VBUS","2":"GND"},"source":{}},"C3":{"value":"100nF","pkg":"C0603","pins":{"1":"VDDW","2":"B-"},"source":{}},"C4":{"value":"10uF","pkg":"C0805","pins":{"1":"VBAT","2":"GND"},"source":{}},"C5":{"value":"2.2uF","pkg":"C0603","pins":{"1":"N2","2":"GND"},"source":{}},"C6":{"value":"470uF","pkg":"CAP-SMD_L7.3-W4.3-FD","pins":{"1":"TRI","2":"GND"},"source":{}},"C7":{"value":"100nF","pkg":"C0603","pins":{"1":"N3","2":"GND"},"source":{}},"C8":{"value":"100nF","pkg":"C0603","pins":{"1":"VDD","2":"GND"},"source":{}},"C9":{"value":"100nF","pkg":"C0603","pins":{"1":"N5","2":"GND"},"source":{}},"D1":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDRA","2":"CHRG"},"source":{}},"D2":{"value":"GREEN","pkg":"LED0603-RD","pins":{"1":"STDBY","2":"LEDGA"},"source":{}},"D3":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA1","2":"LEDK"},"source":{}},"D4":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA2","2":"LEDK"},"source":{}},"D5":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA3","2":"LEDK"},"source":{}},"D6":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA4","2":"LEDK"},"source":{}},"J1":{"value":"TypeC-16P","pkg":"USB-C-SMD_GT-USB-7010E","pins":{"1":"GND","2":"GND","3":"GND","4":"GND","A1B12":"GND","A4B9":"VBUS","A5":"CC1","A6":"","A7":"","A8":"","B1A12":"GND","B4A9":"VBUS","B5":"CC2","B6":"","B7":"","B8":""},"source":{}},"J2":{"value":"BAT","pkg":"HDR-TH_2P-P2.54-V-M","pins":{"1":"VBAT","2":"B-"},"source":{}},"Q1":{"value":"8205A","pkg":"TSSOP-8_L4.4-W3.0-P0.65-LS6.4-BL","pins":{"1":"DMID","2":"B-","3":"B-","4":"G1","5":"G2","6":"GND","7":"GND","8":"DMID"},"source":{}},"Q2":{"value":"AO3400","pkg":"SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BL-2","pins":{"1":"GATE","2":"GND","3":"LEDK"},"source":{}},"R1":{"value":"5.1k","pkg":"R0603","pins":{"1":"CC1","2":"GND"},"source":{}},"R10":{"value":"2.4k","pkg":"R0603","pins":{"1":"SLOW","2":"TRI"},"source":{}},"R11":{"value":"100R","pkg":"R0603","pins":{"1":"BUF","2":"CV"},"source":{}},"R12":{"value":"10k","pkg":"R0603","pins":{"1":"VDD","2":"N4"},"source":{}},"R13":{"value":"10k","pkg":"R0603","pins":{"1":"N4","2":"N3"},"source":{}},"R14":{"value":"100R","pkg":"R0603","pins":{"1":"PWM","2":"GATE"},"source":{}},"R15":{"value":"100k","pkg":"R0603","pins":{"1":"GATE","2":"GND"},"source":{}},"R16":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA1"},"source":{}},"R17":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA2"},"source":{}},"R18":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA3"},"source":{}},"R19":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA4"},"source":{}},"R2":{"value":"5.1k","pkg":"R0603","pins":{"1":"CC2","2":"GND"},"source":{}},"R20":{"value":"100k","pkg":"R0603","pins":{"1":"TRI","2":"INP"},"source":{}},"R21":{"value":"10k","pkg":"R0603","pins":{"1":"INP","2":"GND"},"source":{}},"R3":{"value":"2.4k","pkg":"R0603","pins":{"1":"GND","2":"PROG"},"source":{}},"R4":{"value":"1k","pkg":"R0603","pins":{"1":"VBUS","2":"LEDRA"},"source":{}},"R5":{"value":"1k","pkg":"R0603","pins":{"1":"VBUS","2":"LEDGA"},"source":{}},"R6":{"value":"100R","pkg":"R0603","pins":{"1":"VDDW","2":"VBAT"},"source":{}},"R7":{"value":"1k","pkg":"R0603","pins":{"1":"CS","2":"GND"},"source":{}},"R8":{"value":"1M","pkg":"R0603","pins":{"1":"VDD","2":"N1"},"source":{}},"R9":{"value":"1M","pkg":"R0603","pins":{"1":"N1","2":"N2"},"source":{}},"SW1":{"value":"POWER","pkg":"SW-TH_MSK12C02","pins":{"1":"VDD","2":"VBAT","3":"","4":""},"source":{}},"U1":{"value":"TP4056","pkg":"ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP","pins":{"1":"GND","2":"PROG","3":"GND","4":"VBUS","5":"VBAT","6":"STDBY","7":"CHRG","8":"VBUS","9":"GND"},"source":{}},"U2":{"value":"DW01A","pkg":"SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL","pins":{"1":"G1","2":"CS","3":"G2","4":"","5":"VDDW","6":"B-"},"source":{}},"U3":{"value":"TLC556","pkg":"SOIC-14_L8.7-W3.9-P1.27-LS6.0-BL","pins":{"1":"N1","2":"N2","3":"N5","4":"VDD","5":"SLOW","6":"N2","7":"GND","8":"N3","9":"PWM","10":"VDD","11":"CV","12":"N3","13":"N4","14":"VDD"},"source":{}},"U4":{"value":"TLV9001","pkg":"SOT-23-5_L2.9-W1.6-P0.95-LS2.8-TL","pins":{"1":"BUF","2":"GND","3":"INP","4":"BUF","5":"VDD"},"source":{}}},"total":183}, $=id=>document.getElementById(id)
+    const nets=[...new Set(Object.values(pcb).flatMap(c=>Object.values(c.pins)))].filter(Boolean).sort()
+    nets.forEach(n=>$('net').add(new Option(n,n)))
+    let current=1,timer
+    function draw(){
+    const n=$('net').value, pads=[],hot=[],diff=cases[current].diff
+    let chips=''
+    Object.entries(pcb).forEach(([ref,c],i)=>{
+    const x=48+i%9*78,y=50+Math.floor(i/9)*81, pins=Object.entries(c.pins),active=pins.some(p=>p[1]===n),bad=diff.some(d=>d[0].split('.')[0]===ref)
+    if(active)hot.push([x,y])
+    chips+='<g transform="translate('+x+' '+y+')"><rect x="-32" y="-25" width="64" height="50" rx="7" fill="'+(bad?'#692e29':active?'#165454':'#112638')+'" stroke="'+(bad?'#ff9977':active?'#67ecd7':'#365269')+'" stroke-width="'+(bad?3:1)+'"/><text y="5">'+ref+'</text>'
+    pins.forEach(([pin,v],j)=>{
+    if(v===n)pads.push(ref+'.'+pin)
+    const k=Math.ceil(pins.length/2)
+    chips+='<rect x="'+((j%k-(k-1)/2)*Math.min(10,54/k)-2)+'" y="'+(j<k?-29:21)+'" width="4" height="8" rx="1" fill="'+(v===n?'#ffda7d':'#738898')+'"/>'
+    })
+    chips+='</g>'
+    })
+    const path=hot.map(([x,y])=>'M'+x+' '+y+'v36H6').join('')+'M6 86V410'
+    $('map').innerHTML='<path d="'+path+'" fill="none" stroke="#336776" stroke-width="3"/><path class="wire" d="'+path+'" stroke="#69e9dd" stroke-width="2" fill="none"/>'+chips
+    $('pads').textContent=n+'  /  '+pads.join(' · ')
+    }
+    function show(i){
+    current=i
+    const r=cases[i]
+    Array.from($('tabs').children).slice(0,4).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+    $('status').textContent=r.failed.length?'拦截 · '+r.failed.length+' 条失败':'通过 · '+total+' 条'
+    $('status').style.color=r.failed.length?'var(--bad)':'var(--ok)'
+    $('message').textContent=['原理图和 PCB 基准网表一致。','PCB 仍保留 C2。原理图中 VBUS 对地电容只剩一只，低于两只的要求。','R2 的 1 脚改接 CC1，两个配置通道失去隔离。','R1 阻值变为十倍，C1 的封装与板上焊盘不符。'][i]
+    $('delta').replaceChildren()
+    function row(id,a,b){const d=document.createElement('div'),s=document.createElement('span');s.textContent=b;d.append(a,s);$(id).append(d)}
+    if(r.diff.length)row('delta','位号','原理图 / PCB')
+    r.diff.forEach(([ref,a,b])=>row('delta',ref,a+' / '+b))
+    $('count').textContent='本轮执行 '+r.ran+' / '+total+' 条'
+    $('fails').textContent=r.failed.join(' · ')
+    $('votes').replaceChildren()
+    r.models.forEach(m=>row('votes',...m))
+    $('truth').textContent='预期分类  '+['PASS','MISSING','SHORT','BOM'][i]
+    $('net').value=i===2?'CC2':'VBUS'
+    draw()
+    }
+    function stop(){clearInterval(timer);timer=null;$('tabs').lastChild.textContent='▶ 自动演示'}
+    ;['基准复核','拆除 C2','合并 CC','替换物料','▶ 自动演示'].forEach((t,i)=>{
+    const b=document.createElement('button');b.textContent=t;$('tabs').append(b)
+    b.onclick=()=>{if(i<4){stop();show(i)}else if(timer)stop();else{show(0);timer=setInterval(()=>show((current+1)%4),4500);b.textContent='Ⅱ 暂停'}}
+    })
+    $('net').onchange=()=>{stop();draw()};show(1)
+  </script>
+</html>
