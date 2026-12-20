@@ -1,0 +1,32 @@
+{
+  "name": "schematictest-review",
+  "uuid": "d528138ac9834aae81d04fc19ad184b7",
+  "displayName": "SchematicTest 回归定位",
+  "description": "读取本地 SchematicTest 快照并按位号交叉选择",
+  "version": "0.1.0",
+  "publisher": "WuXiaoMuer",
+  "engines": {
+    "eda": "^4.1.0"
+  },
+  "categories": "Other",
+  "activationEvents": {
+    "onStart": true
+  },
+  "entry": "./dist/index",
+  "dependentExtensions": {},
+  "headerMenus": {
+    "sch": [
+      {
+        "id": "SchematicTest",
+        "title": "SchematicTest",
+        "menuItems": [
+          {
+            "id": "Review",
+            "title": "定位验收结果",
+            "registerFn": "review"
+          }
+        ]
+      }
+    ]
+  }
+}

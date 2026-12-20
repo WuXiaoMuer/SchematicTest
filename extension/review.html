@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>SchematicTest • 回归定位</title>
+<style>body{background:#071115;color:#d9edea;font:15px/1.6 sans-serif;padding:20px}h2,b{color:#9afeae}article{padding:10px 0;border-bottom:1px solid #335459}button{padding:8px;color:#99f5db;background:#16323b;border:1px solid #306560;cursor:pointer;margin:4px}small{display:block;color:#ffab87}</style>
+<h2>▰ SchematicTest</h2>在同一工程的原理图中载入 snapshot JSON。核对位号与图页后点击定位。<p><input type=file accept=".json" id="file"></p>
+<small id="statusLine"></small><div id="rows"></div>
+<script>
+const statusLine=document.getElementById('statusLine'),rows=document.getElementById('rows')
+document.getElementById('file').onchange=async e=>{
+ rows.replaceChildren()
+ try{
+  const snapshot=JSON.parse(await e.target.files[0].text())
+  const failures=snapshot.results.filter(r=>!r.pass)
+  statusLine.textContent=failures.length+' 条失败'
+  for(const f of failures){
+   const row=document.createElement('article')
+   row.textContent=f.id+'  /  '+JSON.stringify(f.actual)
+   rows.append(row)
+   for(const a of f.evidence){
+    const button=document.createElement('button')
+    button.textContent=[a.ref,a.page,a.x,a.y,a.id].filter(x=>x!=null).join(' · ')
+    button.onclick=async()=>{
+     try{
+      const api=globalThis.eda||parent.eda
+      const ok=await api.sch_SelectControl.doCrossProbeSelect([a.ref],[],[],true,true)
+      statusLine.textContent=ok?'已发送交叉选择请求，请核对画布':'未能选中，请检查器件是否存在'
+     }catch(err){statusLine.textContent=err.message}
+    }
+    row.append(button)
+   }
+  }
+ }catch(err){statusLine.textContent=err.message}
+}
+</script>
