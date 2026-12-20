@@ -1,0 +1,7 @@
+const boards=await eda.dmt_Pcb.getAllPcbsInfo()
+if(boards.length!==1)throw Error('Need exactly one PCB')
+const tab=await eda.dmt_EditorControl.openDocument(boards[0].uuid)
+if(!tab||!await eda.dmt_EditorControl.waitForDocumentReady(tab))throw Error('PCB not ready')
+const file=await eda.pcb_ManufactureData.getNetlistFile('review','JLCEDA')
+if(!file)throw Error('No PCB netlist')
+return JSON.parse(await file.text())

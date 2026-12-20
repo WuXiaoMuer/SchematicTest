@@ -1,7 +1,8 @@
 #!/usr/bin/env node
+import {inventory} from './offline.js'
 import fs from 'node:fs'
 import {esir,run} from './core.js'
-import {rules,scenario,board} from './examples.js'
+import {rules,scenario,contracts} from './examples.js'
 import {html} from './view.js'
 const [cmd,file,ruleFile,baseline]=process.argv.slice(2)
 const read=f=>JSON.parse(fs.readFileSync(f,'utf8').trim())
@@ -12,7 +13,8 @@ function load(f){
  return esir(a.value??a)
 }
 function main(){
- if(cmd==='init')return rules
+ if(cmd==='inventory')return process.argv.slice(3).flatMap(inventory)
+ if(cmd==='init')return file?contracts(load(file)):rules
  if(cmd==='demo')return scenario(file)
  const g=load(file)
  if(cmd==='esir')return g
@@ -32,3 +34,4 @@ try{
  const output=main()
  console.log(typeof output==='string'?output:JSON.stringify(output,null,2))
 }catch(e){console.error(e.message);process.exitCode=2}
+

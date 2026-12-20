@@ -1,0 +1,458 @@
+{
+  "parts": {
+    "C1": {
+      "value": "10uF",
+      "pkg": "C0805",
+      "pins": {
+        "1": "GND",
+        "2": "VBUS"
+      },
+      "source": {}
+    },
+    "C2": {
+      "value": "100nF",
+      "pkg": "C0603",
+      "pins": {
+        "1": "VBUS",
+        "2": "GND"
+      },
+      "source": {}
+    },
+    "C3": {
+      "value": "100nF",
+      "pkg": "C0603",
+      "pins": {
+        "1": "VDDW",
+        "2": "B-"
+      },
+      "source": {}
+    },
+    "C4": {
+      "value": "10uF",
+      "pkg": "C0805",
+      "pins": {
+        "1": "VBAT",
+        "2": "GND"
+      },
+      "source": {}
+    },
+    "C5": {
+      "value": "2.2uF",
+      "pkg": "C0603",
+      "pins": {
+        "1": "N2",
+        "2": "GND"
+      },
+      "source": {}
+    },
+    "C6": {
+      "value": "470uF",
+      "pkg": "CAP-SMD_L7.3-W4.3-FD",
+      "pins": {
+        "1": "TRI",
+        "2": "GND"
+      },
+      "source": {}
+    },
+    "C7": {
+      "value": "100nF",
+      "pkg": "C0603",
+      "pins": {
+        "1": "N3",
+        "2": "GND"
+      },
+      "source": {}
+    },
+    "C8": {
+      "value": "100nF",
+      "pkg": "C0603",
+      "pins": {
+        "1": "VDD",
+        "2": "GND"
+      },
+      "source": {}
+    },
+    "C9": {
+      "value": "100nF",
+      "pkg": "C0603",
+      "pins": {
+        "1": "N5",
+        "2": "GND"
+      },
+      "source": {}
+    },
+    "D1": {
+      "value": "RED",
+      "pkg": "LED0603-R-FD",
+      "pins": {
+        "1": "LEDRA",
+        "2": "CHRG"
+      },
+      "source": {}
+    },
+    "D2": {
+      "value": "GREEN",
+      "pkg": "LED0603-RD",
+      "pins": {
+        "1": "STDBY",
+        "2": "LEDGA"
+      },
+      "source": {}
+    },
+    "D3": {
+      "value": "RED",
+      "pkg": "LED0603-R-FD",
+      "pins": {
+        "1": "LEDA1",
+        "2": "LEDK"
+      },
+      "source": {}
+    },
+    "D4": {
+      "value": "RED",
+      "pkg": "LED0603-R-FD",
+      "pins": {
+        "1": "LEDA2",
+        "2": "LEDK"
+      },
+      "source": {}
+    },
+    "D5": {
+      "value": "RED",
+      "pkg": "LED0603-R-FD",
+      "pins": {
+        "1": "LEDA3",
+        "2": "LEDK"
+      },
+      "source": {}
+    },
+    "D6": {
+      "value": "RED",
+      "pkg": "LED0603-R-FD",
+      "pins": {
+        "1": "LEDA4",
+        "2": "LEDK"
+      },
+      "source": {}
+    },
+    "J1": {
+      "value": "TypeC-16P",
+      "pkg": "USB-C-SMD_GT-USB-7010E",
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "GND",
+        "4": "GND",
+        "A1B12": "GND",
+        "A4B9": "VBUS",
+        "A5": "CC1",
+        "A6": "",
+        "A7": "",
+        "A8": "",
+        "B1A12": "GND",
+        "B4A9": "VBUS",
+        "B5": "CC2",
+        "B6": "",
+        "B7": "",
+        "B8": ""
+      },
+      "source": {}
+    },
+    "J2": {
+      "value": "BAT",
+      "pkg": "HDR-TH_2P-P2.54-V-M",
+      "pins": {
+        "1": "VBAT",
+        "2": "B-"
+      },
+      "source": {}
+    },
+    "Q1": {
+      "value": "8205A",
+      "pkg": "TSSOP-8_L4.4-W3.0-P0.65-LS6.4-BL",
+      "pins": {
+        "1": "DMID",
+        "2": "B-",
+        "3": "B-",
+        "4": "G1",
+        "5": "G2",
+        "6": "GND",
+        "7": "GND",
+        "8": "DMID"
+      },
+      "source": {}
+    },
+    "Q2": {
+      "value": "AO3400",
+      "pkg": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BL-2",
+      "pins": {
+        "1": "GATE",
+        "2": "GND",
+        "3": "LEDK"
+      },
+      "source": {}
+    },
+    "R1": {
+      "value": "5.1k",
+      "pkg": "R0603",
+      "pins": {
+        "1": "CC1",
+        "2": "GND"
+      },
+      "source": {}
+    },
+    "R10": {
+      "value": "2.4k",
+      "pkg": "R0603",
+      "pins": {
+        "1": "SLOW",
+        "2": "TRI"
+      },
+      "source": {}
+    },
+    "R11": {
+      "value": "100R",
+      "pkg": "R0603",
+      "pins": {
+        "1": "BUF",
+        "2": "CV"
+      },
+      "source": {}
+    },
+    "R12": {
+      "value": "10k",
+      "pkg": "R0603",
+      "pins": {
+        "1": "VDD",
+        "2": "N4"
+      },
+      "source": {}
+    },
+    "R13": {
+      "value": "10k",
+      "pkg": "R0603",
+      "pins": {
+        "1": "N4",
+        "2": "N3"
+      },
+      "source": {}
+    },
+    "R14": {
+      "value": "100R",
+      "pkg": "R0603",
+      "pins": {
+        "1": "PWM",
+        "2": "GATE"
+      },
+      "source": {}
+    },
+    "R15": {
+      "value": "100k",
+      "pkg": "R0603",
+      "pins": {
+        "1": "GATE",
+        "2": "GND"
+      },
+      "source": {}
+    },
+    "R16": {
+      "value": "150R",
+      "pkg": "R0603",
+      "pins": {
+        "1": "VDD",
+        "2": "LEDA1"
+      },
+      "source": {}
+    },
+    "R17": {
+      "value": "150R",
+      "pkg": "R0603",
+      "pins": {
+        "1": "VDD",
+        "2": "LEDA2"
+      },
+      "source": {}
+    },
+    "R18": {
+      "value": "150R",
+      "pkg": "R0603",
+      "pins": {
+        "1": "VDD",
+        "2": "LEDA3"
+      },
+      "source": {}
+    },
+    "R19": {
+      "value": "150R",
+      "pkg": "R0603",
+      "pins": {
+        "1": "VDD",
+        "2": "LEDA4"
+      },
+      "source": {}
+    },
+    "R2": {
+      "value": "5.1k",
+      "pkg": "R0603",
+      "pins": {
+        "1": "CC2",
+        "2": "GND"
+      },
+      "source": {}
+    },
+    "R20": {
+      "value": "100k",
+      "pkg": "R0603",
+      "pins": {
+        "1": "TRI",
+        "2": "INP"
+      },
+      "source": {}
+    },
+    "R21": {
+      "value": "10k",
+      "pkg": "R0603",
+      "pins": {
+        "1": "INP",
+        "2": "GND"
+      },
+      "source": {}
+    },
+    "R3": {
+      "value": "2.4k",
+      "pkg": "R0603",
+      "pins": {
+        "1": "GND",
+        "2": "PROG"
+      },
+      "source": {}
+    },
+    "R4": {
+      "value": "1k",
+      "pkg": "R0603",
+      "pins": {
+        "1": "VBUS",
+        "2": "LEDRA"
+      },
+      "source": {}
+    },
+    "R5": {
+      "value": "1k",
+      "pkg": "R0603",
+      "pins": {
+        "1": "VBUS",
+        "2": "LEDGA"
+      },
+      "source": {}
+    },
+    "R6": {
+      "value": "100R",
+      "pkg": "R0603",
+      "pins": {
+        "1": "VDDW",
+        "2": "VBAT"
+      },
+      "source": {}
+    },
+    "R7": {
+      "value": "1k",
+      "pkg": "R0603",
+      "pins": {
+        "1": "CS",
+        "2": "GND"
+      },
+      "source": {}
+    },
+    "R8": {
+      "value": "1M",
+      "pkg": "R0603",
+      "pins": {
+        "1": "VDD",
+        "2": "N1"
+      },
+      "source": {}
+    },
+    "R9": {
+      "value": "1M",
+      "pkg": "R0603",
+      "pins": {
+        "1": "N1",
+        "2": "N2"
+      },
+      "source": {}
+    },
+    "SW1": {
+      "value": "POWER",
+      "pkg": "SW-TH_MSK12C02",
+      "pins": {
+        "1": "VDD",
+        "2": "VBAT",
+        "3": "",
+        "4": ""
+      },
+      "source": {}
+    },
+    "U1": {
+      "value": "TP4056",
+      "pkg": "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP",
+      "pins": {
+        "1": "GND",
+        "2": "PROG",
+        "3": "GND",
+        "4": "VBUS",
+        "5": "VBAT",
+        "6": "STDBY",
+        "7": "CHRG",
+        "8": "VBUS",
+        "9": "GND"
+      },
+      "source": {}
+    },
+    "U2": {
+      "value": "DW01A",
+      "pkg": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+      "pins": {
+        "1": "G1",
+        "2": "CS",
+        "3": "G2",
+        "4": "",
+        "5": "VDDW",
+        "6": "B-"
+      },
+      "source": {}
+    },
+    "U3": {
+      "value": "TLC556",
+      "pkg": "SOIC-14_L8.7-W3.9-P1.27-LS6.0-BL",
+      "pins": {
+        "1": "N1",
+        "2": "N2",
+        "3": "N5",
+        "4": "VDD",
+        "5": "SLOW",
+        "6": "N2",
+        "7": "GND",
+        "8": "N3",
+        "9": "PWM",
+        "10": "VDD",
+        "11": "CV",
+        "12": "N3",
+        "13": "N4",
+        "14": "VDD"
+      },
+      "source": {}
+    },
+    "U4": {
+      "value": "TLV9001",
+      "pkg": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-TL",
+      "pins": {
+        "1": "BUF",
+        "2": "GND",
+        "3": "INP",
+        "4": "BUF",
+        "5": "VDD"
+      },
+      "source": {}
+    }
+  }
+}

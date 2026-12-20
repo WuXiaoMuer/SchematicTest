@@ -4,9 +4,11 @@ export const board=esir(JSON.parse(readFileSync(new URL('./examples/board.net',i
 export const rules=[{id:'VBUS.BYPASS',op:'caps',net:'VBUS',want:2},
  {id:'CC.ISOLATION',op:'separate',ref:'R1',pin:'1',other:'R2',second:'1'},
  {id:'USB.FEED',op:'same',ref:'C2',pin:'1',other:'U1',second:'4'}]
-for(const [ref,c] of Object.entries(board.parts)){
+export function contracts(g){const rules=[];for(const [ref,c] of Object.entries(g.parts)){
  for(const op of ['exists','value','pkg','pinmap'])rules.push({id:ref+'.'+op,ref,op,want:op==='exists'?true:structuredClone(op==='pinmap'?c.pins:c[op])})
 }
+return rules}
+ rules.push(...contracts(board))
 export function scenario(name){
  const graph=structuredClone(board),p=graph.parts
  switch(name){
@@ -18,4 +20,5 @@ export function scenario(name){
  }
  return graph
 }
+
 
