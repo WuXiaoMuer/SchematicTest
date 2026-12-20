@@ -1,0 +1,72 @@
+[
+  {
+    "repo": "0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware",
+    "path": "硬件设计_工程文件（原理图+PCB）/打印机主板_0xC0FFEE_ZY_Printer.epro2",
+    "osh": "https://oshwhub.com/zy_202411/zi-zhi-3d-da-yin-ji-ying-jian-dian-lu",
+    "commit": "d1a80b8ef7774b2e39472fba165f3e8fe2cdea8d",
+    "sha256": "5a4555c9ce470b61d24c6935cde7209f2fec11ae86c4db425480aad5128ea035"
+  },
+  {
+    "repo": "moribaka/ChisFlash-MBCX",
+    "path": "pcb/ProDoc_ChisFlash-MBCX-CQZ_2025-11-29.epro",
+    "osh": "https://oshwhub.com/morinaka/chisflash-cqz",
+    "commit": "5d653bcfb4b675f0cec32a53e018784b66d5ebce",
+    "sha256": "57c2cf2cf1a9edf9694bad23286c6c956bb88331788e3959bf4f9d130af3fde7"
+  },
+  {
+    "repo": "chiphome/CH634X-100WUSB3.0-3A1C",
+    "path": "立创EDA工程/ProPrj_CH634X-PD-R0-1v1_2025-08-08(1).epro",
+    "osh": "https://oshwhub.com/karaxiaoyu/ch634x-pd-r0-1v1_20250808",
+    "commit": "44f29927d0f0c7d317043669fc2ad38d3d79c51d",
+    "sha256": "0b11cde362b88768536cc172d3bac7cea0905844b7e84118985727cfdc484242"
+  },
+  {
+    "repo": "Dogone23/FV1-Audio-Module",
+    "path": "ProPrj_spin fv1 board for easyEDA.epro2",
+    "osh": "https://oshwhub.com/dogone23/project_mzoezdow",
+    "commit": "c1287e2e6f49c20e5860e1a863968008f643239f",
+    "sha256": "6a8a93e7f1f2f057d31a347f5317a768f211258f68be97c399beb8e5e76211f1"
+  },
+  {
+    "repo": "cyberangel4869/PortableBlueToothKeyBoard",
+    "path": "9键自定义键盘.epro2",
+    "osh": "https://oshwhub.com/elecangel/project_krufaupn",
+    "commit": "407e5e147614c763cd85556be26888df1266b9d0",
+    "sha256": "ebd8ef8833c396cb228c82aa51936ba8327b65170b22ca91eb20068cb80c3015"
+  },
+  {
+    "repo": "939390259/Dual6S-PDB",
+    "path": "hardware/Dual6S_PDB_6xXT30_CAN.epro2",
+    "osh": "https://oshwhub.com/yonex1/project_lgvowuln",
+    "commit": "192a1d3dd551ede76336d6f42b5dc744b5ca077c",
+    "sha256": "5faeeee139d299f1a1eb6e4ef5add90c66f1f9bbce03a1c91cc1fc57e4cfd2c7"
+  },
+  {
+    "repo": "qiao-bridge/almight-hub-2.0",
+    "path": "hardware/eda_project/ProDoc_hub_SL2.1A.epro2",
+    "osh": "https://oshwhub.com/qiao_wen/almight-hub-20",
+    "commit": "02d20edb588ec6213c99ecfc083480b40f42cccd",
+    "sha256": "3f4c21ac1e7832802e68850e483eefb1fa37ceceb8c0394c489a5e34c297c438"
+  },
+  {
+    "repo": "lindong-wang/4310Driver",
+    "path": "4310电机驱动板.epro2",
+    "osh": "https://oshwhub.com/leonard12/project_yzluzlbd",
+    "commit": "e8a1fd45d9582d19161c9e58f4b899e02196970c",
+    "sha256": "df67cb40c5eb0ee96f7e4d0439b4647e70107511cb13a7ff24b7971938f47d31"
+  },
+  {
+    "repo": "osean-li/isolate_xcanfd_pro",
+    "path": "hardware/ProPrj_HPM5321 高速隔离USBCAN FD工具_2026-08-07.epro2",
+    "osh": "https://oshwhub.com/eda_kwazdnpkc/hpm5321_pcan",
+    "commit": "401b2a6e9f3d4623bcebd6a3f2b184bd8532ad90",
+    "sha256": "e4c934fc6cba2733c1414115be863c34b50e22c1bce0928d41d0b01bfc85905c"
+  },
+  {
+    "repo": "HwzLoveDz/can-isolator-hw",
+    "path": "hardware/pcb/ProPrj_2.5_5kV_CAN_iso_2026-05-26.epro2",
+    "osh": "https://oshwhub.com/mondraker/gao-su-can-zong-xian-3kv-xin-hao-dian-yuan-ge-li-mo-kuai",
+    "commit": "415759c3f7e5043cd1acebaa2d338844c41772f6",
+    "sha256": "19e67d6f5ecb1633fc759df4ca24d66e7f60c84e89f4e5f8209853f2198f1eba"
+  }
+]

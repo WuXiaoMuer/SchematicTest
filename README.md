@@ -4,7 +4,7 @@
 
 #嘉立创EDA AI生态热身赛
 
-[一分钟演示](https://wuxiaomuer.github.io/SchematicTest/watch.html)　·　[打开交互实验室](https://wuxiaomuer.github.io/SchematicTest/)　·　[CI 记录](https://github.com/WuXiaoMuer/SchematicTest/actions)　·　[原始立项](PLAN.md)　·　[模型实测](bench/README.md)
+[一分钟演示](https://wuxiaomuer.github.io/SchematicTest/watch.html)　·　[打开交互实验室](https://wuxiaomuer.github.io/SchematicTest/)　·　[CI 记录](https://github.com/WuXiaoMuer/SchematicTest/actions)　·　[原始立项](PLAN.md)　·　[模型实测](bench/README.md)　·　[十板复测](bench/corpus.md)
 
 改版时删掉了 C2。其余器件仍然接在 VBUS 上，怎样让流水线知道这次改动破坏了设计意图？
 
@@ -88,8 +88,9 @@ node st.js assert layout.json my-rules.json
 | 独立对照 | bench/controls.js 含跨页 D+ 断连和 3V3 旁路失地两个自建逻辑样例。额外生成千器件、4000 条约束，单处改值重跑 4 条，打印 21 次中位耗时。仍需遍历全图，耗时依机器而异。 |
 | 开发接口 | 本地 npm 包导出 esir、index、run。node mcp.js 提供 stdio JSON-RPC 工具 esir、assert、regress、impact，传入 input 网表、rules 及可选 baseline 快照。独立运行，无需连接模型。 |
 | 评审界面 | HTML 报告已验证。extension/SchematicTest.eext 是实验性快照面板，可用 python extension/build.py 重打包。载入 broken.json 请求按位号交叉选择。尚未完成安装后可视高亮验收。 |
-| 交付与范围 | 已提供 GitHub Actions、SARIF、交互报告和模型评测脚本。未发布 npm 注册表包，未完成十个开源平台工程的人工注错、通用手册解析及完整离线拓扑恢复。 |
+| 交付与范围 | 已提供 GitHub Actions、SARIF、交互报告和模型评测脚本。未发布 npm 注册表包，十个公开工程采用 PCB 焊盘自动注错，未完成原理图人工注错、通用手册解析及完整离线拓扑恢复。 |
 
 ## 复核建议
 
 先确认设计意图，再固定规则和基准。评审时检查具体差异，特别留意同名局部网络、缺失引脚、空值以及多单元器件。规则通过仅表示已定义的条件成立。
+
