@@ -1,5 +1,13 @@
 {
   "name": "schematictest-core",
+  "files": [
+    "*.js",
+    "bench/controls.js",
+    "view.html",
+    "examples",
+    "capture.txt",
+    "pcb.txt"
+  ],
   "version": "0.1.0",
   "type": "module",
   "exports": "./core.js",
@@ -7,7 +15,7 @@
     "st": "./st.js"
   },
   "scripts": {
-    "test": "node test.js",
+    "test": "node test.js && node bench/controls.js",
     "demo": "node demo.js"
   },
   "engines": {

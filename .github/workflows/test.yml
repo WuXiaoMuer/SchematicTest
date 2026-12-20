@@ -14,6 +14,7 @@ jobs:
       - run: |
           node st.js init > rules.json
           node st.js assert examples/board.net rules.json
+          node st.js assert examples/pcb.json rules.json
           node st.js snapshot examples/board.net rules.json > base.json
           node st.js demo missing > fault.json
           node st.js regress fault.json rules.json base.json || test "$?" -eq 1
@@ -25,3 +26,4 @@ jobs:
           path: |
             review.sarif
             index.html
+

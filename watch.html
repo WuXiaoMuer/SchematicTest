@@ -1,9 +1,98 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SchematicTest · 打样之前，先跑测试</title>
-<style>body{background:#071115;color:#eef8fc;max-width:1120px;margin:4vh auto;padding:0 4vw;font:17px/1.7 "Microsoft YaHei",sans-serif}video{width:100%;border:1px solid #264a4f;border-radius:12px;background:black}nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}strong{font:700 26px Consolas;color:#9afeae;margin-right:auto}a{color:#8adff6}button{color:#a7c0cc;background:#10252c;border:1px solid #35555c;border-radius:7px;padding:10px 16px;cursor:pointer}button:hover,button.active{background:#9afeae;color:#071115}p{color:#aec6ce}h1{font-size:clamp(24px,3vw,42px)}</style>
-<nav><strong>▰ ▰ SchematicTest</strong><a href="./">交互实验室</a><a href="https://github.com/WuXiaoMuer/SchematicTest">源码与复现</a></nav>
-<h1>从一颗消失的电容，到一次被拦截的改版</h1>
-<video controls playsinline preload="metadata" poster="assets/cover.png" src="assets/demo.mp4"></video>
-<nav id="chapters"></nav>
-<p>#嘉立创EDA AI生态热身赛</p>
-<p>一分钟无声字幕演示。基于嘉立创 EDA 专业版导出的呼吸灯板网表，展示缺件、网络合并、物料误换和恢复。命令以动画摘录，完整参数见仓库。图中虚线表示逻辑连接。</p>
-<script>const v=document.querySelector('video');['00:00 场景','00:06 读取工程','00:12 基准','00:18 移除 C2','00:30 CC 误接','00:36 物料','00:42 修复','00:48 CI','00:54 复现'].forEach(s=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>{v.currentTime=+s.slice(3,5);v.play()};document.querySelector('#chapters').append(b)})</script></html>
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>SchematicTest · 打样之前，先跑测试</title>
+  <style>
+    body {
+      background: #071115;
+      color: #eef8fc;
+      max-width: 1120px;
+      margin: 4vh auto;
+      padding: 0 4vw;
+      font:
+        17px/1.7 "Microsoft YaHei",
+        sans-serif;
+    }
+    video {
+      width: 100%;
+      border: 1px solid #264a4f;
+      border-radius: 12px;
+      background: black;
+    }
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    strong {
+      font: 700 26px Consolas;
+      color: #9afeae;
+      margin-right: auto;
+    }
+    a {
+      color: #8adff6;
+    }
+    button {
+      color: #a7c0cc;
+      background: #10252c;
+      border: 1px solid #35555c;
+      border-radius: 7px;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+    button:hover,
+    button.active {
+      background: #9afeae;
+      color: #071115;
+    }
+    p {
+      color: #aec6ce;
+    }
+    h1 {
+      font-size: clamp(24px, 3vw, 42px);
+    }
+  </style>
+  <nav>
+    <strong>▰ ▰ SchematicTest</strong><a href="./">交互实验室</a
+    ><a href="https://github.com/WuXiaoMuer/SchematicTest">源码与复现</a>
+  </nav>
+  <h1>从一颗消失的电容，到一次被拦截的改版</h1>
+  <video
+    controls
+    playsinline
+    preload="metadata"
+    poster="assets/cover.png"
+    src="assets/demo.mp4"
+  ></video>
+  <nav id="chapters"></nav>
+  <p>#嘉立创EDA AI生态热身赛</p>
+  <p>
+    一分钟无声字幕演示。基于嘉立创 EDA
+    专业版导出的呼吸灯板网表，展示缺件、网络合并、物料误换和恢复。命令以动画摘录，完整参数见仓库。图中虚线表示逻辑连接。
+  </p>
+  <script>
+    const v = document.querySelector("video");
+    [
+      "00:00 场景",
+      "00:06 读取工程",
+      "00:12 基准",
+      "00:18 移除 C2",
+      "00:30 CC 误接",
+      "00:36 物料",
+      "00:42 修复",
+      "00:48 CI",
+      "00:54 复现",
+    ].forEach((s) => {
+      let b = document.createElement("button");
+      b.textContent = s;
+      b.onclick = () => {
+        v.currentTime = +s.slice(3, 5);
+        v.play();
+      };
+      document.querySelector("#chapters").append(b);
+    });
+  </script>
+</html>
