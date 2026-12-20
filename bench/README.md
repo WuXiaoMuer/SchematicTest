@@ -19,3 +19,9 @@ node bench/models.js qwen2.5:0.5b llama3.2:1b gemma3:1b smollm2:360m
 | llama3.2:1b | 1/4 | 379 | 20 | 4389 | MISSING · MISSING · MISSING · MISSING |
 | qwen2.5:0.5b | 1/4 | 398 | 17 | 27115 | PASS · PASS · PASS · MISSING |
 | smollm2:360m | 1/4 | 447 | 24 | 1574 | MISSING · MISSING · MISSING · MISSING |
+
+## 兼容性验证 · 提取首条失败规则
+
+独立于上述分类任务，测试 Agent 能否从失败数组中提取首条规则供跳转。沿用同一组四个场景和同一版内核，所有模型使用相同的候选集、提示模板及采样设置。输出限于八个候选项。空数组应返回 NONE，其余三项依次为 VBUS.BYPASS、CC.ISOLATION、C1.pkg。四题全对才计通过。
+
+运行 `node bench/extract.js qwen2.5:0.5b llama3.2:1b gemma3:1b smollm2:360m`。本次仅 Hugging Face 的 [SmolLM2 360M](extract/smollm2_360m.json) 达到 4/4，Gemma 3 为 3/4，Qwen 2.5 和 Llama 3.2 各 1/4。原始输入、逐条预期、答案、模型摘要、耗时和 token 见 [extract](extract)。结果仅证明本次受限提取任务，不代表故障分类通过。

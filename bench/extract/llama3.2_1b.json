@@ -1,0 +1,48 @@
+{
+  "model": "llama3.2:1b",
+  "digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+  "engine": "0.40.15",
+  "correct": 1,
+  "results": [
+    {
+      "name": "clean",
+      "prompt": "Extract the first failed rule ID. Return NONE for an empty array.\nExample: [[\"X\",2],[\"Y\",1]] => \"X\"\nExample: [] => \"NONE\"\nInput: []",
+      "expected": "NONE",
+      "answer": "NONE",
+      "correct": true,
+      "inputTokens": 65,
+      "outputTokens": 4,
+      "ms": 2430
+    },
+    {
+      "name": "missing",
+      "prompt": "Extract the first failed rule ID. Return NONE for an empty array.\nExample: [[\"X\",2],[\"Y\",1]] => \"X\"\nExample: [] => \"NONE\"\nInput: [[\"VBUS.BYPASS\",1],[\"USB.FEED\",[null,\"VBUS\"]],[\"C2.exists\",false],[\"C2.value\",null],[\"C2.pkg\",null],[\"C2.pinmap\",null]]",
+      "expected": "VBUS.BYPASS",
+      "answer": "NONE",
+      "correct": false,
+      "inputTokens": 114,
+      "outputTokens": 4,
+      "ms": 66
+    },
+    {
+      "name": "bridge",
+      "prompt": "Extract the first failed rule ID. Return NONE for an empty array.\nExample: [[\"X\",2],[\"Y\",1]] => \"X\"\nExample: [] => \"NONE\"\nInput: [[\"CC.ISOLATION\",[\"CC1\",\"CC1\"]],[\"R2.pinmap\",{\"1\":\"CC1\",\"2\":\"GND\"}]]",
+      "expected": "CC.ISOLATION",
+      "answer": "NONE",
+      "correct": false,
+      "inputTokens": 96,
+      "outputTokens": 4,
+      "ms": 61
+    },
+    {
+      "name": "eco",
+      "prompt": "Extract the first failed rule ID. Return NONE for an empty array.\nExample: [[\"X\",2],[\"Y\",1]] => \"X\"\nExample: [] => \"NONE\"\nInput: [[\"C1.pkg\",\"C0402\"],[\"R1.value\",\"51k\"]]",
+      "expected": "C1.pkg",
+      "answer": "NONE",
+      "correct": false,
+      "inputTokens": 80,
+      "outputTokens": 4,
+      "ms": 61
+    }
+  ]
+}
