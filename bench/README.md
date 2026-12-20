@@ -9,3 +9,13 @@ node bench/models.js qwen2.5:0.5b llama3.2:1b gemma3:1b smollm2:360m
 ```
 
 基准任务按顺序为 clean → PASS、missing → MISSING、bridge → SHORT、eco → BOM。记录文件包含实际提示词、模型摘要、引擎版本、答案、预期、输入输出 token 数和总耗时。每次推理独立请求，首轮可能包含加载耗时，硬件和缓存均会影响延迟。
+
+## 四模型实测结果
+
+每个模型各答四题，共答对 4/16。两个模型始终回答 MISSING。样本很小，仅反映本次提示词和受限输出下的分类表现。故障是否拦截由电气规则决定。运行 `node bench/summary.js` 可复算下表。
+| 模型 | 命中 | 输入 token | 输出 token | 合计 ms | 逐项答案 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| gemma3:1b | 1/4 | 337 | 19 | 2760 | MISSING · MISSING · PASS · MISSING |
+| llama3.2:1b | 1/4 | 379 | 20 | 4389 | MISSING · MISSING · MISSING · MISSING |
+| qwen2.5:0.5b | 1/4 | 398 | 17 | 27115 | PASS · PASS · PASS · MISSING |
+| smollm2:360m | 1/4 | 447 | 24 | 1574 | MISSING · MISSING · MISSING · MISSING |

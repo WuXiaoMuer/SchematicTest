@@ -1,0 +1,48 @@
+{
+  "model": "gemma3:1b",
+  "digest": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+  "engine": "0.40.15",
+  "correct": 1,
+  "results": [
+    {
+      "name": "clean",
+      "prompt": "Classify this electrical test report. Return a single label. PASS = empty failure list. MISSING = failed exists check. SHORT = failed CC.ISOLATION. BOM = changed value or pkg. Failures: []\nLabel:",
+      "expected": "PASS",
+      "answer": "MISSING",
+      "correct": false,
+      "inputTokens": 57,
+      "outputTokens": 5,
+      "ms": 2267
+    },
+    {
+      "name": "missing",
+      "prompt": "Classify this electrical test report. Return a single label. PASS = empty failure list. MISSING = failed exists check. SHORT = failed CC.ISOLATION. BOM = changed value or pkg. Failures: [[\"VBUS.BYPASS\",1],[\"USB.FEED\",[null,\"VBUS\"]],[\"C2.exists\",false],[\"C2.value\",null],[\"C2.pkg\",null],[\"C2.pinmap\",null]]\nLabel:",
+      "expected": "MISSING",
+      "answer": "MISSING",
+      "correct": true,
+      "inputTokens": 110,
+      "outputTokens": 5,
+      "ms": 161
+    },
+    {
+      "name": "bridge",
+      "prompt": "Classify this electrical test report. Return a single label. PASS = empty failure list. MISSING = failed exists check. SHORT = failed CC.ISOLATION. BOM = changed value or pkg. Failures: [[\"CC.ISOLATION\",[\"CC1\",\"CC1\"]],[\"R2.pinmap\",{\"1\":\"CC1\",\"2\":\"GND\"}]]\nLabel:",
+      "expected": "SHORT",
+      "answer": "PASS",
+      "correct": false,
+      "inputTokens": 91,
+      "outputTokens": 4,
+      "ms": 151
+    },
+    {
+      "name": "eco",
+      "prompt": "Classify this electrical test report. Return a single label. PASS = empty failure list. MISSING = failed exists check. SHORT = failed CC.ISOLATION. BOM = changed value or pkg. Failures: [[\"C1.pkg\",\"C0402\"],[\"R1.value\",\"51k\"]]\nLabel:",
+      "expected": "BOM",
+      "answer": "MISSING",
+      "correct": false,
+      "inputTokens": 79,
+      "outputTokens": 5,
+      "ms": 181
+    }
+  ]
+}

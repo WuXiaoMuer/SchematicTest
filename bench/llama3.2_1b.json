@@ -1,0 +1,48 @@
+{
+  "model": "llama3.2:1b",
+  "digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+  "engine": "0.40.15",
+  "correct": 1,
+  "results": [
+    {
+      "name": "clean",
+      "prompt": "Classify this electrical test report. Return a single label. PASS = empty failure list. MISSING = failed exists check. SHORT = failed CC.ISOLATION. BOM = changed value or pkg. Failures: []\nLabel:",
+      "expected": "PASS",
+      "answer": "MISSING",
+      "correct": false,
+      "inputTokens": 71,
+      "outputTokens": 5,
+      "ms": 4113
+    },
+    {
+      "name": "missing",
+      "prompt": "Classify this electrical test report. Return a single label. PASS = empty failure list. MISSING = failed exists check. SHORT = failed CC.ISOLATION. BOM = changed value or pkg. Failures: [[\"VBUS.BYPASS\",1],[\"USB.FEED\",[null,\"VBUS\"]],[\"C2.exists\",false],[\"C2.value\",null],[\"C2.pkg\",null],[\"C2.pinmap\",null]]\nLabel:",
+      "expected": "MISSING",
+      "answer": "MISSING",
+      "correct": true,
+      "inputTokens": 120,
+      "outputTokens": 5,
+      "ms": 100
+    },
+    {
+      "name": "bridge",
+      "prompt": "Classify this electrical test report. Return a single label. PASS = empty failure list. MISSING = failed exists check. SHORT = failed CC.ISOLATION. BOM = changed value or pkg. Failures: [[\"CC.ISOLATION\",[\"CC1\",\"CC1\"]],[\"R2.pinmap\",{\"1\":\"CC1\",\"2\":\"GND\"}]]\nLabel:",
+      "expected": "SHORT",
+      "answer": "MISSING",
+      "correct": false,
+      "inputTokens": 102,
+      "outputTokens": 5,
+      "ms": 84
+    },
+    {
+      "name": "eco",
+      "prompt": "Classify this electrical test report. Return a single label. PASS = empty failure list. MISSING = failed exists check. SHORT = failed CC.ISOLATION. BOM = changed value or pkg. Failures: [[\"C1.pkg\",\"C0402\"],[\"R1.value\",\"51k\"]]\nLabel:",
+      "expected": "BOM",
+      "answer": "MISSING",
+      "correct": false,
+      "inputTokens": 86,
+      "outputTokens": 5,
+      "ms": 92
+    }
+  ]
+}

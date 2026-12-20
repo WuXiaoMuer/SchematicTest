@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:0.5b",
+  "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+  "engine": "0.40.15",
+  "correct": 1,
+  "results": [
+    {
+      "name": "clean",
+      "prompt": "Classify this electrical test report. Return a single label. PASS = empty failure list. MISSING = failed exists check. SHORT = failed CC.ISOLATION. BOM = changed value or pkg. Failures: []\nLabel:",
+      "expected": "PASS",
+      "answer": "PASS",
+      "correct": true,
+      "inputTokens": 75,
+      "outputTokens": 4,
+      "ms": 26942
+    },
+    {
+      "name": "missing",
+      "prompt": "Classify this electrical test report. Return a single label. PASS = empty failure list. MISSING = failed exists check. SHORT = failed CC.ISOLATION. BOM = changed value or pkg. Failures: [[\"VBUS.BYPASS\",1],[\"USB.FEED\",[null,\"VBUS\"]],[\"C2.exists\",false],[\"C2.value\",null],[\"C2.pkg\",null],[\"C2.pinmap\",null]]\nLabel:",
+      "expected": "MISSING",
+      "answer": "PASS",
+      "correct": false,
+      "inputTokens": 124,
+      "outputTokens": 4,
+      "ms": 88
+    },
+    {
+      "name": "bridge",
+      "prompt": "Classify this electrical test report. Return a single label. PASS = empty failure list. MISSING = failed exists check. SHORT = failed CC.ISOLATION. BOM = changed value or pkg. Failures: [[\"CC.ISOLATION\",[\"CC1\",\"CC1\"]],[\"R2.pinmap\",{\"1\":\"CC1\",\"2\":\"GND\"}]]\nLabel:",
+      "expected": "SHORT",
+      "answer": "PASS",
+      "correct": false,
+      "inputTokens": 106,
+      "outputTokens": 4,
+      "ms": 41
+    },
+    {
+      "name": "eco",
+      "prompt": "Classify this electrical test report. Return a single label. PASS = empty failure list. MISSING = failed exists check. SHORT = failed CC.ISOLATION. BOM = changed value or pkg. Failures: [[\"C1.pkg\",\"C0402\"],[\"R1.value\",\"51k\"]]\nLabel:",
+      "expected": "BOM",
+      "answer": "MISSING",
+      "correct": false,
+      "inputTokens": 93,
+      "outputTokens": 5,
+      "ms": 44
+    }
+  ]
+}

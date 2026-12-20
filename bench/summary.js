@@ -2,7 +2,7 @@ import fs from "node:fs";
 const root = new URL("./", import.meta.url);
 const records = fs
   .readdirSync(root)
-  .filter((f) => f.endsWith(".json"))
+  .filter((f) => f.endsWith(".json") && f !== "corpus.json")
   .map((f) => JSON.parse(fs.readFileSync(new URL(f, root))));
 const rows = records.map((r) => {
   const sum = (k) => r.results.reduce((n, x) => n + x[k], 0);
@@ -26,3 +26,5 @@ console.log(
     ...rows,
   ].join("\n"),
 );
+
+
