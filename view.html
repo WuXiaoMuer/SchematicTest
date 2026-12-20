@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SchematicTest • 电气回归实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1480px;padding:3vw;background:#071014;color:#eaf4ef;font:16px 'Microsoft YaHei',sans-serif;--a:#9afeae;--d:#ff795e}
+header,nav,section,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #314549;padding-bottom:22px}b{font:700 22px Consolas,monospace}small,footer{font:14px Consolas,monospace;letter-spacing:1px;color:#90aaad}em{color:var(--a);font-style:normal}h1{font-size:clamp(35px,5vw,75px);margin:35px 0 8px;letter-spacing:-.04em}p{color:#a7bec1;line-height:1.75}button,select{cursor:pointer;border:1px solid #34494e;border-radius:6px;padding:12px 17px;color:inherit;background:#101e24;font:inherit}button:hover,button.active{background:var(--a);color:#071014}nav{margin:28px 0}section{align-items:stretch}main,aside{border:1px solid #294248;border-radius:14px;background:#0d1b20;padding:22px;min-width:0}main{flex:2 1 540px;background:radial-gradient(#294046 1px,transparent 1px) 0 0/19px 19px,#0b191e}aside{flex:1 1 320px;max-height:680px;overflow:auto}svg{width:100%;margin:16px 0}g{cursor:pointer;outline:none}g:hover rect,g:focus rect{stroke:white;stroke-width:3}path{fill:none;stroke:#77e3ff;stroke-width:2;stroke-dasharray:8 7;animation:flow 1.4s linear infinite}text{font:bold 14px Consolas;pointer-events:none}summary{cursor:pointer;padding:15px 0;font:bold 17px Consolas;color:var(--d)}details{border-top:1px solid #304648}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b8d2dc}footer{margin-top:24px}.row{justify-content:space-between}#detail{padding:14px;background:#071217;border-radius:8px}#state{animation:appear .35s ease}select{max-width:220px}
+@keyframes flow{to{stroke-dashoffset:-30}}@keyframes appear{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<header><b><em>▰ ▰</em> SchematicTest</b><small>JLCEDA PRO &nbsp; / &nbsp; ELECTRICAL REVIEW &nbsp; 01</small></header>
+<h1>改了一个器件，<em>哪里会断？</em></h1>
+<p id="intro">切换改版场景，沿网络查看断言结果。选择器件可查原图坐标与引脚。</p>
+<nav id="tabs"></nav>
+<section><main><div class="row"><small id="metric"></small><select id="nets" aria-label="网络"></select></div>
+<svg id="map" viewBox="0 0 1100 680" aria-label="原理图器件和网络关系"></svg><pre id="detail"></pre></main>
+<aside><small>TEST RUN &nbsp; / &nbsp; 回归结果</small><div id="state"></div><div id="list"></div></aside></section>
+<footer>ESIR &nbsp; / &nbsp; 逻辑连接示意，虚线不代表 PCB 走线。无坐标时采用网格排列。 &nbsp; · &nbsp; #嘉立创EDA AI生态热身赛</footer>
+<script>
+const data=/*DATA*/, $=s=>document.getElementById(s)
+const el=(tag,txt,parent)=>{const a=document.createElement(tag);a.textContent=txt;parent.append(a);return a}
+const svg=(tag,attrs,parent,txt='')=>{const a=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))a.setAttribute(k,v);a.textContent=txt;parent.append(a);return a}
+let current=0
+function render(i){
+ current=i
+ const r=data[i],p=r.parts,all=Object.keys(p),ns=[...new Set(Object.values(p).flatMap(c=>Object.values(c.pins)).filter(Boolean))].sort()
+ if(data.length===1)$('intro').textContent='选择网络与器件，展开失败条目查看原图证据。'
+ ;[...$('tabs').children].forEach((a,k)=>a.classList.toggle('active',k===i))
+ $('metric').textContent=all.length+' PARTS   /   '+ns.length+' NETS'
+ $('nets').replaceChildren(...ns.map(n=>new Option(n,n)))
+ const n=i===2?'CC1':'VBUS';if(ns.includes(n))$('nets').value=n
+ $('state').replaceChildren()
+ const status=el('h2',r.fail.length?'BLOCK   /   '+r.fail.length+' 条失败':'PASS   /   全部通过',$('state'))
+ status.style.color=r.fail.length?'var(--d)':'var(--a)'
+ el('p','执行 '+r.ran+' / '+r.count+' 条　复用 '+(r.count-r.ran)+' 条'+(r.fixed.length?'　修复 '+r.fixed.length+' 条':''),$('state'))
+ $('list').replaceChildren()
+ if(!r.fail.length)el('p',r.fixed.length?r.fixed.join(' · '):'所有已定义的断言都通过了。仍需独立完成 PCB 规则检查与实物验证。',$('list'))
+ r.fail.forEach((f,j)=>{const d=el('details','',$('list'));el('summary',f.id,d);d.open=!j
+ el('pre','预期   '+JSON.stringify(f.rule.want??f.rule.op)+'\n实际   '+JSON.stringify(f.actual)+'\n\n'+f.evidence.map(e=>e.ref+'   '+(e.page??'—')+'   '+(e.id??'缺失')+'   '+(e.x??'')+' '+(e.y??'')).join('\n'),d)})
+ draw()
+}
+function draw(){
+ const r=data[current],p=r.parts,net=$('nets').value,s=$('map');s.replaceChildren()
+ const parts={...data[0].parts,...p},rows=Object.entries(parts),coord=rows.every(([,c])=>Number.isFinite(c.source.x)&&Number.isFinite(c.source.y))
+ const axis=k=>{const v=rows.map(([,c])=>c.source[k]);return x=>(x-Math.min(...v))/(Math.max(...v)-Math.min(...v)||1)}
+ const X=axis('x'),Y=axis('y'),pos=rows.map(([k,c],j)=>[k,coord?50+1000*X(c.source.x):50+j%12*90,coord?45+580*(1-Y(c.source.y)):45+Math.floor(j/12)*55])
+ s.setAttribute('viewBox','0 0 1100 '+(coord?680:Math.max(260,Math.ceil(rows.length/12)*55+60)))
+ const hot=pos.filter(([k])=>p[k]&&net&&Object.values(p[k].pins).includes(net))
+ for(const [,x,y] of hot.slice(1))svg('path',{d:'M'+hot[0][1]+' '+hot[0][2]+' H'+x+' V'+y},s)
+ function show(k){const c=parts[k];$('detail').textContent=k+'  /  '+c.value+'  /  '+c.pkg+'\n'+(p[k]?JSON.stringify(c.pins):'已删除 · 基准位置')+'\n'+[c.source.page,c.source.x,c.source.y,c.source.id].join('   ')}
+ for(const item of pos){
+ const [k,x,y]=item,bad=!p[k]||r.fail.some(f=>f.rule.ref===k||f.rule.other===k),color=bad?'#ff795e':hot.includes(item)?'#9afeae':'#62808c'
+ const g=svg('g',{transform:'translate('+x+' '+y+')',tabindex:0,role:'button','aria-label':k},s)
+ svg('rect',{x:-26,y:-14,width:52,height:28,rx:5,fill:'#071014',stroke:color,'stroke-width':2},g)
+ svg('text',{y:5,fill:color,'text-anchor':'middle'},g,k)
+ g.onclick=g.onfocus=()=>show(k)
+ }
+ show((hot[0]||pos[0])[0])
+}
+data.forEach((r,i)=>el('button',r.name,$('tabs')).onclick=()=>render(i))
+$('nets').onchange=draw;render(0)
+</script></html>

@@ -1,0 +1,27 @@
+name: Electrical regression
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: |
+          node st.js init > rules.json
+          node st.js assert examples/board.net rules.json
+          node st.js snapshot examples/board.net rules.json > base.json
+          node st.js demo missing > fault.json
+          node st.js regress fault.json rules.json base.json || test "$?" -eq 1
+          node st.js sarif fault.json rules.json base.json > review.sarif
+          npm run demo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review
+          path: |
+            review.sarif
+            index.html
