@@ -1,0 +1,16 @@
+{
+  "name": "schematictest-core",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./core.js",
+  "bin": {
+    "st": "./st.js"
+  },
+  "scripts": {
+    "test": "node test.js",
+    "demo": "node demo.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

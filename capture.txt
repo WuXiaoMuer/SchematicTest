@@ -1,0 +1,5 @@
+const ready=await eda.sch_Document.waitForAllDocsConsistent()
+if(!ready.ok)throw Error('Documents not consistent')
+const file=await eda.sch_ManufactureData.getNetlistFile('review','JLCEDA')
+if(!file)throw Error('Open a schematic page first')
+return JSON.parse(await file.text())
