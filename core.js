@@ -12,7 +12,7 @@ export function esir(input){
    if(Object.hasOwn(pins,n)&&pins[n]!==p.net) throw Error('Conflicting pin '+ref+'.'+n)
    pins[n]=p.net??''
   }
-  parts[ref]={value:a.Value||a.Name||'',pkg:a.FootprintName||a['Supplier Footprint']||a.Footprint||'',pins:sorted(pins),source:{id,page:c.page,x:c.x,y:c.y}}
+  parts[ref]={value:a.Value||a.Name||'',pkg:a.FootprintName||a['Supplier Footprint']||a.Footprint||'',pins:sorted(pins),source:{id:c.primitiveId||id,page:c.page,x:c.x,y:c.y}}
   if(c.cost!=null)parts[ref].cost=c.cost
  }
  if(!Object.keys(parts).length)throw Error('Empty or unsupported JLCEDA netlist')
@@ -88,3 +88,4 @@ export function run(graph,rules,base){
  })
  return {graph,results,changed:[...changed],executed,broken,fixed,added,failed:results.filter(x=>!x.pass).length}
 }
+

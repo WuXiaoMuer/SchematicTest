@@ -1,5 +1,22 @@
+const pages=await eda.dmt_Schematic.getAllSchematicPagesInfo()
+if(!pages.length)throw Error('No schematic')
+const tab=await eda.dmt_EditorControl.openDocument(pages[0].uuid)
+if(!tab||!await eda.dmt_EditorControl.waitForDocumentReady(tab))throw Error('Page unavailable')
 const ready=await eda.sch_Document.waitForAllDocsConsistent()
 if(!ready.ok)throw Error('Documents not consistent')
 const file=await eda.sch_ManufactureData.getNetlistFile('review','JLCEDA')
 if(!file)throw Error('Open a schematic page first')
-return JSON.parse(await file.text())
+const data=JSON.parse(await file.text())
+const sheets=await eda.dmt_Schematic.getAllSchematicsInfo()
+const sheet=sheets.find(s=>s.uuid===pages[0].parentSchematicUuid)
+
+for(const c of Object.values(data.components)){
+ for(const page of pages.filter(p=>p.parentSchematicUuid===sheet.uuid)){
+  const r=await eda.sch_SourcePrimitiveComponent.get({projectId:data.projectId,schematicName:sheet.name,pageName:page.name,designator:c.props.Designator})
+  if(!r.ok)continue
+  const {primitiveId,x,y}=r.value
+  Object.assign(c,{primitiveId,x,y,page:page.name})
+  break
+ }
+}
+return data

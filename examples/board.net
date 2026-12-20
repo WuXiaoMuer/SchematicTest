@@ -1,0 +1,1100 @@
+{
+  "components": {
+    "04d3684af7de2b83": {
+      "page": "P1",
+      "x": 150,
+      "y": 660,
+      "props": {
+        "Designator": "J1",
+        "Value": "TypeC-16P",
+        "FootprintName": "USB-C-SMD_GT-USB-7010E"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "GND"
+        },
+        "2": {
+          "number": "2",
+          "net": "GND"
+        },
+        "3": {
+          "number": "3",
+          "net": "GND"
+        },
+        "4": {
+          "number": "4",
+          "net": "GND"
+        },
+        "B8": {
+          "number": "B8",
+          "net": ""
+        },
+        "B7": {
+          "number": "B7",
+          "net": ""
+        },
+        "B6": {
+          "number": "B6",
+          "net": ""
+        },
+        "B5": {
+          "number": "B5",
+          "net": "CC2"
+        },
+        "A8": {
+          "number": "A8",
+          "net": ""
+        },
+        "A7": {
+          "number": "A7",
+          "net": ""
+        },
+        "A6": {
+          "number": "A6",
+          "net": ""
+        },
+        "A5": {
+          "number": "A5",
+          "net": "CC1"
+        },
+        "B1A12": {
+          "number": "B1A12",
+          "net": "GND"
+        },
+        "B4A9": {
+          "number": "B4A9",
+          "net": "VBUS"
+        },
+        "A4B9": {
+          "number": "A4B9",
+          "net": "VBUS"
+        },
+        "A1B12": {
+          "number": "A1B12",
+          "net": "GND"
+        }
+      }
+    },
+    "a5308c6df4144f3d": {
+      "page": "P1",
+      "x": 270,
+      "y": 740,
+      "props": {
+        "Designator": "C1",
+        "Value": "10uF",
+        "FootprintName": "C0805"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "GND"
+        },
+        "2": {
+          "number": "2",
+          "net": "VBUS"
+        }
+      }
+    },
+    "fafe8ba931ace626": {
+      "page": "P1",
+      "x": 450,
+      "y": 740,
+      "props": {
+        "Designator": "C2",
+        "Value": "100nF",
+        "FootprintName": "C0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "VBUS"
+        },
+        "2": {
+          "number": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "b22b2774b6ad794f": {
+      "page": "P1",
+      "x": 430,
+      "y": 620,
+      "props": {
+        "Designator": "U1",
+        "Value": "TP4056",
+        "FootprintName": "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "GND"
+        },
+        "2": {
+          "number": "2",
+          "net": "PROG"
+        },
+        "3": {
+          "number": "3",
+          "net": "GND"
+        },
+        "4": {
+          "number": "4",
+          "net": "VBUS"
+        },
+        "5": {
+          "number": "5",
+          "net": "VBAT"
+        },
+        "6": {
+          "number": "6",
+          "net": "STDBY"
+        },
+        "7": {
+          "number": "7",
+          "net": "CHRG"
+        },
+        "8": {
+          "number": "8",
+          "net": "VBUS"
+        },
+        "9": {
+          "number": "9",
+          "net": "GND"
+        }
+      }
+    },
+    "188ab414e535bac3": {
+      "page": "P1",
+      "x": 300,
+      "y": 620,
+      "props": {
+        "Designator": "R3",
+        "Value": "2.4k",
+        "FootprintName": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "GND"
+        },
+        "2": {
+          "number": "2",
+          "net": "PROG"
+        }
+      }
+    },
+    "88880303ad0d0709": {
+      "page": "P1",
+      "x": 650,
+      "y": 700,
+      "props": {
+        "Designator": "R4",
+        "Value": "1k",
+        "FootprintName": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "VBUS"
+        },
+        "2": {
+          "number": "2",
+          "net": "LEDRA"
+        }
+      }
+    },
+    "6c1fcf46a716e998": {
+      "page": "P1",
+      "x": 730,
+      "y": 700,
+      "props": {
+        "Designator": "D1",
+        "Value": "RED",
+        "FootprintName": "LED0603-R-FD"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "LEDRA"
+        },
+        "2": {
+          "number": "2",
+          "net": "CHRG"
+        }
+      }
+    },
+    "c73e9969e57eb4d3": {
+      "page": "P1",
+      "x": 650,
+      "y": 640,
+      "props": {
+        "Designator": "R5",
+        "Value": "1k",
+        "FootprintName": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "VBUS"
+        },
+        "2": {
+          "number": "2",
+          "net": "LEDGA"
+        }
+      }
+    },
+    "f8d914bbac16d2a8": {
+      "page": "P1",
+      "x": 730,
+      "y": 640,
+      "props": {
+        "Designator": "D2",
+        "Value": "GREEN",
+        "FootprintName": "LED0603-RD"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "STDBY"
+        },
+        "2": {
+          "number": "2",
+          "net": "LEDGA"
+        }
+      }
+    },
+    "13437bf954bd32f7": {
+      "page": "P1",
+      "x": 100,
+      "y": 500,
+      "props": {
+        "Designator": "J2",
+        "Value": "BAT",
+        "FootprintName": "HDR-TH_2P-P2.54-V-M"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "VBAT"
+        },
+        "2": {
+          "number": "2",
+          "net": "B-"
+        }
+      }
+    },
+    "5d984525acb49d35": {
+      "page": "P1",
+      "x": 590,
+      "y": 500,
+      "props": {
+        "Designator": "U2",
+        "Value": "DW01A",
+        "FootprintName": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "G1"
+        },
+        "2": {
+          "number": "2",
+          "net": "CS"
+        },
+        "3": {
+          "number": "3",
+          "net": "G2"
+        },
+        "4": {
+          "number": "4",
+          "net": ""
+        },
+        "5": {
+          "number": "5",
+          "net": "VDDW"
+        },
+        "6": {
+          "number": "6",
+          "net": "B-"
+        }
+      }
+    },
+    "8602a6bb71ffc955": {
+      "page": "P1",
+      "x": 955,
+      "y": 500,
+      "props": {
+        "Designator": "Q1",
+        "Value": "8205A",
+        "FootprintName": "TSSOP-8_L4.4-W3.0-P0.65-LS6.4-BL"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "DMID"
+        },
+        "2": {
+          "number": "2",
+          "net": "B-"
+        },
+        "3": {
+          "number": "3",
+          "net": "B-"
+        },
+        "4": {
+          "number": "4",
+          "net": "G1"
+        },
+        "5": {
+          "number": "5",
+          "net": "G2"
+        },
+        "6": {
+          "number": "6",
+          "net": "GND"
+        },
+        "7": {
+          "number": "7",
+          "net": "GND"
+        },
+        "8": {
+          "number": "8",
+          "net": "DMID"
+        }
+      }
+    },
+    "89cd98e094602ac5": {
+      "page": "P1",
+      "x": 725,
+      "y": 500,
+      "props": {
+        "Designator": "R6",
+        "Value": "100R",
+        "FootprintName": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "VDDW"
+        },
+        "2": {
+          "number": "2",
+          "net": "VBAT"
+        }
+      }
+    },
+    "9b1b1339d09d7155": {
+      "page": "P1",
+      "x": 835,
+      "y": 500,
+      "props": {
+        "Designator": "C3",
+        "Value": "100nF",
+        "FootprintName": "C0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "VDDW"
+        },
+        "2": {
+          "number": "2",
+          "net": "B-"
+        }
+      }
+    },
+    "464bddfa71ac4ef2": {
+      "page": "P1",
+      "x": 190,
+      "y": 500,
+      "props": {
+        "Designator": "C4",
+        "Value": "10uF",
+        "FootprintName": "C0805"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "VBAT"
+        },
+        "2": {
+          "number": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "6b9c702d60e97e46": {
+      "page": "P1",
+      "x": 420,
+      "y": 320,
+      "props": {
+        "Designator": "U3",
+        "Value": "TLC556",
+        "FootprintName": "SOIC-14_L8.7-W3.9-P1.27-LS6.0-BL"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "N1"
+        },
+        "2": {
+          "number": "2",
+          "net": "N2"
+        },
+        "3": {
+          "number": "3",
+          "net": "N5"
+        },
+        "4": {
+          "number": "4",
+          "net": "VDD"
+        },
+        "5": {
+          "number": "5",
+          "net": "SLOW"
+        },
+        "6": {
+          "number": "6",
+          "net": "N2"
+        },
+        "7": {
+          "number": "7",
+          "net": "GND"
+        },
+        "8": {
+          "number": "8",
+          "net": "N3"
+        },
+        "9": {
+          "number": "9",
+          "net": "PWM"
+        },
+        "10": {
+          "number": "10",
+          "net": "VDD"
+        },
+        "11": {
+          "number": "11",
+          "net": "CV"
+        },
+        "12": {
+          "number": "12",
+          "net": "N3"
+        },
+        "13": {
+          "number": "13",
+          "net": "N4"
+        },
+        "14": {
+          "number": "14",
+          "net": "VDD"
+        }
+      }
+    },
+    "4b63278eecad66fd": {
+      "page": "P1",
+      "x": 200,
+      "y": 400,
+      "props": {
+        "Designator": "R8",
+        "Value": "1M",
+        "FootprintName": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "VDD"
+        },
+        "2": {
+          "number": "2",
+          "net": "N1"
+        }
+      }
+    },
+    "4890f82eadca9b39": {
+      "page": "P1",
+      "x": 310,
+      "y": 400,
+      "props": {
+        "Designator": "R9",
+        "Value": "1M",
+        "FootprintName": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "N1"
+        },
+        "2": {
+          "number": "2",
+          "net": "N2"
+        }
+      }
+    },
+    "78b27d44446ccfda": {
+      "page": "P1",
+      "x": 415,
+      "y": 400,
+      "props": {
+        "Designator": "C5",
+        "Value": "2.2uF",
+        "FootprintName": "C0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "N2"
+        },
+        "2": {
+          "number": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "aee41cd203cfe295": {
+      "page": "P1",
+      "x": 200,
+      "y": 330,
+      "props": {
+        "Designator": "C9",
+        "Value": "100nF",
+        "FootprintName": "C0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "N5"
+        },
+        "2": {
+          "number": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "4eb442917bc81e17": {
+      "page": "P1",
+      "x": 180,
+      "y": 240,
+      "props": {
+        "Designator": "R10",
+        "Value": "2.4k",
+        "FootprintName": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "SLOW"
+        },
+        "2": {
+          "number": "2",
+          "net": "TRI"
+        }
+      }
+    },
+    "7bb518673a0aba0c": {
+      "page": "P1",
+      "x": 300,
+      "y": 240,
+      "props": {
+        "Designator": "C6",
+        "Value": "470uF",
+        "FootprintName": "CAP-SMD_L7.3-W4.3-FD"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "TRI"
+        },
+        "2": {
+          "number": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "344527e8ebd0018c": {
+      "page": "P1",
+      "x": 420,
+      "y": 240,
+      "props": {
+        "Designator": "R20",
+        "Value": "100k",
+        "FootprintName": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "TRI"
+        },
+        "2": {
+          "number": "2",
+          "net": "INP"
+        }
+      }
+    },
+    "17dec849911f285f": {
+      "page": "P1",
+      "x": 420,
+      "y": 190,
+      "props": {
+        "Designator": "R21",
+        "Value": "10k",
+        "FootprintName": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "INP"
+        },
+        "2": {
+          "number": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "ef2f988de297c244": {
+      "page": "P1",
+      "x": 560,
+      "y": 240,
+      "props": {
+        "Designator": "U4",
+        "Value": "TLV9001",
+        "FootprintName": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-TL"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "BUF"
+        },
+        "2": {
+          "number": "2",
+          "net": "GND"
+        },
+        "3": {
+          "number": "3",
+          "net": "INP"
+        },
+        "4": {
+          "number": "4",
+          "net": "BUF"
+        },
+        "5": {
+          "number": "5",
+          "net": "VDD"
+        }
+      }
+    },
+    "24a6ddd5f56c2295": {
+      "page": "P1",
+      "x": 690,
+      "y": 240,
+      "props": {
+        "Designator": "R11",
+        "Value": "100R",
+        "FootprintName": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "BUF"
+        },
+        "2": {
+          "number": "2",
+          "net": "CV"
+        }
+      }
+    },
+    "9c0e1e3439717690": {
+      "page": "P1",
+      "x": 580,
+      "y": 400,
+      "props": {
+        "Designator": "R12",
+        "Value": "10k",
+        "FootprintName": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "VDD"
+        },
+        "2": {
+          "number": "2",
+          "net": "N4"
+        }
+      }
+    },
+    "94e8b07cfd150414": {
+      "page": "P1",
+      "x": 690,
+      "y": 400,
+      "props": {
+        "Designator": "R13",
+        "Value": "10k",
+        "FootprintName": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "N4"
+        },
+        "2": {
+          "number": "2",
+          "net": "N3"
+        }
+      }
+    },
+    "e49722f5da06442b": {
+      "page": "P1",
+      "x": 800,
+      "y": 400,
+      "props": {
+        "Designator": "C7",
+        "Value": "100nF",
+        "FootprintName": "C0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "N3"
+        },
+        "2": {
+          "number": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "80d2b20375657e39": {
+      "page": "P1",
+      "x": 620,
+      "y": 330,
+      "props": {
+        "Designator": "C8",
+        "Value": "100nF",
+        "FootprintName": "C0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "VDD"
+        },
+        "2": {
+          "number": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "c7e3d7b5be119cf3": {
+      "page": "P1",
+      "x": 850,
+      "y": 260,
+      "props": {
+        "Designator": "Q2",
+        "Value": "AO3400",
+        "FootprintName": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BL-2"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "GATE"
+        },
+        "2": {
+          "number": "2",
+          "net": "GND"
+        },
+        "3": {
+          "number": "3",
+          "net": "LEDK"
+        }
+      }
+    },
+    "1bd6a253e05d098c": {
+      "page": "P1",
+      "x": 780,
+      "y": 260,
+      "props": {
+        "Designator": "R14",
+        "Value": "100R",
+        "FootprintName": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "PWM"
+        },
+        "2": {
+          "number": "2",
+          "net": "GATE"
+        }
+      }
+    },
+    "abd72e792dbfbc2c": {
+      "page": "P1",
+      "x": 780,
+      "y": 320,
+      "props": {
+        "Designator": "R15",
+        "Value": "100k",
+        "FootprintName": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "GATE"
+        },
+        "2": {
+          "number": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "8c5c404a28b102aa": {
+      "page": "P1",
+      "x": 940,
+      "y": 420,
+      "props": {
+        "Designator": "R16",
+        "Value": "150R",
+        "FootprintName": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "VDD"
+        },
+        "2": {
+          "number": "2",
+          "net": "LEDA1"
+        }
+      }
+    },
+    "6160c7e2c11cf793": {
+      "page": "P1",
+      "x": 940,
+      "y": 380,
+      "props": {
+        "Designator": "R17",
+        "Value": "150R",
+        "FootprintName": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "VDD"
+        },
+        "2": {
+          "number": "2",
+          "net": "LEDA2"
+        }
+      }
+    },
+    "9c130ede4eebe666": {
+      "page": "P1",
+      "x": 940,
+      "y": 340,
+      "props": {
+        "Designator": "R18",
+        "Value": "150R",
+        "FootprintName": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "VDD"
+        },
+        "2": {
+          "number": "2",
+          "net": "LEDA3"
+        }
+      }
+    },
+    "abc07cc52a1b5c58": {
+      "page": "P1",
+      "x": 940,
+      "y": 300,
+      "props": {
+        "Designator": "R19",
+        "Value": "150R",
+        "FootprintName": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "VDD"
+        },
+        "2": {
+          "number": "2",
+          "net": "LEDA4"
+        }
+      }
+    },
+    "709b9ee10015ab5c": {
+      "page": "P1",
+      "x": 1040,
+      "y": 420,
+      "props": {
+        "Designator": "D3",
+        "Value": "RED",
+        "FootprintName": "LED0603-R-FD"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "LEDA1"
+        },
+        "2": {
+          "number": "2",
+          "net": "LEDK"
+        }
+      }
+    },
+    "236e91cfa2bd2447": {
+      "page": "P1",
+      "x": 1040,
+      "y": 380,
+      "props": {
+        "Designator": "D4",
+        "Value": "RED",
+        "FootprintName": "LED0603-R-FD"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "LEDA2"
+        },
+        "2": {
+          "number": "2",
+          "net": "LEDK"
+        }
+      }
+    },
+    "2bb69508224f5757": {
+      "page": "P1",
+      "x": 1040,
+      "y": 340,
+      "props": {
+        "Designator": "D5",
+        "Value": "RED",
+        "FootprintName": "LED0603-R-FD"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "LEDA3"
+        },
+        "2": {
+          "number": "2",
+          "net": "LEDK"
+        }
+      }
+    },
+    "4c8f8bb554c4d408": {
+      "page": "P1",
+      "x": 1040,
+      "y": 300,
+      "props": {
+        "Designator": "D6",
+        "Value": "RED",
+        "FootprintName": "LED0603-R-FD"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "LEDA4"
+        },
+        "2": {
+          "number": "2",
+          "net": "LEDK"
+        }
+      }
+    },
+    "fbc2b550d07bd991": {
+      "page": "P1",
+      "x": 60,
+      "y": 780,
+      "props": {
+        "Designator": "R1",
+        "Value": "5.1k",
+        "FootprintName": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "CC1"
+        },
+        "2": {
+          "number": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "06f34a8f9e7b77e2": {
+      "page": "P1",
+      "x": 60,
+      "y": 740,
+      "props": {
+        "Designator": "R2",
+        "Value": "5.1k",
+        "FootprintName": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "CC2"
+        },
+        "2": {
+          "number": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "d6ab6f404b36888d": {
+      "page": "P1",
+      "x": 440,
+      "y": 500,
+      "props": {
+        "Designator": "R7",
+        "Value": "1k",
+        "FootprintName": "R0603"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "CS"
+        },
+        "2": {
+          "number": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "0c9efdd1b0c311f3": {
+      "page": "P1",
+      "x": 320,
+      "y": 500,
+      "props": {
+        "Designator": "SW1",
+        "Value": "POWER",
+        "FootprintName": "SW-TH_MSK12C02"
+      },
+      "pinInfoMap": {
+        "1": {
+          "number": "1",
+          "net": "VDD"
+        },
+        "2": {
+          "number": "2",
+          "net": "VBAT"
+        },
+        "3": {
+          "number": "3",
+          "net": ""
+        },
+        "4": {
+          "number": "4",
+          "net": ""
+        }
+      }
+    }
+  }
+}
