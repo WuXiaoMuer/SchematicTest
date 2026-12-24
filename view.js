@@ -1,14 +1,17 @@
 import fs from "node:fs";
-export function html(rows) {
-  const data = rows.map(([name, r]) => ({
-    name,
-    parts: r.graph.parts,
-    count: r.results.length,
-    ran: r.executed.length,
-    fixed: r.fixed,
-    fail: r.results.filter((x) => !x.pass),
-  }));
-  return fs
-    .readFileSync(new URL("./view.html", import.meta.url), "utf8")
-    .replace("/*DATA*/", () => JSON.stringify(data).replaceAll("<", "\\u003c"));
+
+// A file:// report carries its own copy of the same dependency-free ES module
+// as the CLI. Keep JSON out of executable source (including "__proto__" keys).
+export function html(rows, { baseline } = {}) {
+  const source = (name) =>
+    fs
+      .readFileSync(new URL(name, import.meta.url), "utf8")
+      .replaceAll("\r\n", "\n");
+  const payload = JSON.stringify({
+    rows,
+    baseline: baseline?.graph,
+  }).replaceAll("<", "\\u003c");
+  return source("./view.html").replace(/\/\*(DATA|CORE)\*\//g, (_, key) =>
+    key === "DATA" ? payload : source("./core.js"),
+  );
 }

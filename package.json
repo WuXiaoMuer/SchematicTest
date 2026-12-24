@@ -1,24 +1,47 @@
 {
   "name": "schematictest-core",
+  "version": "0.2.0",
+  "description": "嘉立创 EDA 原理图回归、PCB 网表对照和可追溯的电气断言",
+  "type": "module",
   "files": [
-    "*.js",
-    "bench/controls.js",
+    "core.js",
+    "st.js",
+    "offline.js",
+    "examples.js",
+    "library.js",
+    "view.js",
     "view.html",
+    "mcp.js",
     "examples",
     "capture.txt",
-    "pcb.txt"
+    "pcb.txt",
+    "docs/templates.md",
+    "docs/usage.md",
+    "tools/cases.js"
   ],
-  "version": "0.1.0",
-  "type": "module",
-  "exports": "./core.js",
+  "exports": {
+    ".": "./core.js",
+    "./library": "./library.js",
+    "./offline": "./offline.js",
+    "./mcp": "./mcp.js"
+  },
   "bin": {
-    "st": "./st.js"
+    "st": "./st.js",
+    "st-mcp": "./mcp.js"
   },
   "scripts": {
-    "test": "node test.js && node bench/controls.js",
-    "demo": "node demo.js && node stage.js"
+    "test": "node test.js && node tests/regression.js && node tests/library.js && node tests/ui.js && node extension/test.js && node bench/controls.js && node bench/seed-test.js && node bench/summary.js && node bench/navigation.js",
+    "demo": "node demo.js && node stage.js",
+    "corpus": "node bench/seeds.js",
+    "gate": "node st.js compare examples/board.net examples/pcb.json && node st.js assert examples/pair.json examples/pair-rules.json",
+    "cases": "node tools/cases.js"
   },
   "engines": {
     "node": ">=22"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WuXiaoMuer/SchematicTest.git"
+  },
+  "homepage": "https://wuxiaomuer.github.io/SchematicTest/"
 }

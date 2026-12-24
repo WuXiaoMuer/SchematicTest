@@ -12,7 +12,7 @@
       "correct": false,
       "inputTokens": 71,
       "outputTokens": 5,
-      "ms": 4113
+      "ms": 5194
     },
     {
       "name": "missing",
@@ -22,7 +22,7 @@
       "correct": true,
       "inputTokens": 120,
       "outputTokens": 5,
-      "ms": 100
+      "ms": 75
     },
     {
       "name": "bridge",
@@ -32,7 +32,7 @@
       "correct": false,
       "inputTokens": 102,
       "outputTokens": 5,
-      "ms": 84
+      "ms": 73
     },
     {
       "name": "eco",
@@ -42,7 +42,7 @@
       "correct": false,
       "inputTokens": 86,
       "outputTokens": 5,
-      "ms": 92
+      "ms": 70
     }
   ]
 }

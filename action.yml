@@ -1,0 +1,41 @@
+name: SchematicTest electrical review
+description: Verify a JLCEDA JSON netlist or ESIR graph against reviewed electrical rules using Node 22+
+inputs:
+  netlist:
+    description: Path to the JSON netlist
+    required: true
+  rules:
+    description: Path to the reviewed JSON assertions
+    required: true
+  baseline:
+    description: Optional baseline snapshot from st snapshot
+    required: false
+    default: ""
+  output:
+    description: Folder for review.html, review.sarif, snapshot.json and verdict.json
+    required: false
+    default: st-review
+runs:
+  using: composite
+  steps:
+    - name: Run electrical assertions and collect evidence
+      shell: bash
+      env:
+        NETLIST: ${{ inputs.netlist }}
+        RULES: ${{ inputs.rules }}
+        BASELINE: ${{ inputs.baseline }}
+        REVIEW: ${{ inputs.output }}
+      run: |
+        set -euo pipefail
+        cli="$GITHUB_ACTION_PATH/st.js"
+        mkdir -p -- "$REVIEW"
+        args=("$NETLIST" "$RULES")
+        gate=assert
+        if [[ -n "$BASELINE" ]]; then
+          args+=("$BASELINE")
+          gate=regress
+        fi
+        node "$cli" snapshot "${args[@]}" > "$REVIEW/snapshot.json"
+        node "$cli" report   "${args[@]}" > "$REVIEW/review.html"
+        node "$cli" sarif    "${args[@]}" > "$REVIEW/review.sarif"
+        node "$cli" "$gate"  "${args[@]}" | tee "$REVIEW/verdict.json"

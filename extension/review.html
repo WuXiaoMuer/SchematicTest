@@ -1,77 +1,118 @@
-<!doctype html><meta charset="utf-8" /><title>SchematicTest • 回归定位</title>
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8" />
+<title>SchematicTest · 回归定位</title>
 <style>
-  body {
-    background: #071115;
-    color: #d9edea;
-    font: 15px/1.6 sans-serif;
-    padding: 20px;
-  }
-  h2,
-  b {
-    color: #9afeae;
-  }
-  article {
-    padding: 10px 0;
-    border-bottom: 1px solid #335459;
-  }
-  button {
-    padding: 8px;
-    color: #99f5db;
-    background: #16323b;
-    border: 1px solid #306560;
-    cursor: pointer;
-    margin: 4px;
-  }
-  small {
-    display: block;
-    color: #ffab87;
-  }
+  :root { color-scheme: dark; font: 14px/1.55 "Microsoft YaHei",sans-serif;
+    color:#dbe9ef; background:#0c171f; }
+  body { margin:0; overflow-wrap:anywhere; }
+  header { position:sticky; top:0; background:#101f29; padding:15px 18px 10px; border-bottom:1px solid #2a424e; }
+  h1 { font-size:17px; margin:0; letter-spacing:.02em; }
+  .bar { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  p { margin:8px 0; font-size:13px; color:#adbfca; }
+  #file { position:absolute; width:1px; height:1px; opacity:0; }
+  button,label,input[type=search] { background:#172f3d; color:#dbe9ef; font:inherit; font-size:13px;
+    border:1px solid #375363; border-radius:6px; padding:6px 10px; cursor:pointer; }
+  input[type=search] { flex:1; min-width:0; cursor:text; }
+  label { background:#a0efc9; color:#082b25; font-weight:bold; }
+  button:hover,label:hover { border-color:#a0efc9; }
+  #file:focus-visible+label,:focus-visible { outline:2px solid white; outline-offset:2px; }
+  button:disabled { opacity:.5; cursor:default; }
+  output { display:block; color:#a0efc9; font-size:13px; margin-top:8px; }
+  output.error { color:#ffad8b; }
+  article { padding:14px 18px; border-bottom:1px solid #253b48; }
+  strong { font:600 15px/1.45 Consolas,monospace; color:#ffbb86; }
+  article button { margin:2px 6px 4px 0; color:#ffd2a3; }
+  article button.prior { color:#9ecfff; background:#142b46; }
+  article p { white-space:pre-wrap; margin:5px 0 9px; }
 </style>
-<h2>▰ SchematicTest</h2>
-在同一工程的原理图中载入 snapshot JSON。核对位号与图页后点击定位。
-<p><input type="file" accept=".json" id="file" /></p>
-<small id="statusLine"></small>
-<div id="rows"></div>
-<script>
-  const statusLine = document.getElementById("statusLine"),
-    rows = document.getElementById("rows");
-  document.getElementById("file").onchange = async (e) => {
-    rows.replaceChildren();
-    try {
-      const snapshot = JSON.parse(await e.target.files[0].text());
-      const failures = snapshot.results.filter((r) => !r.pass);
-      statusLine.textContent = failures.length + " 条失败";
-      for (const f of failures) {
-        const row = document.createElement("article");
-        row.textContent = f.id + "  /  " + JSON.stringify(f.actual);
-        rows.append(row);
-        for (const a of f.evidence) {
-          const button = document.createElement("button");
-          button.textContent = [a.ref, a.page, a.x, a.y, a.id]
-            .filter((x) => x != null)
-            .join(" · ");
-          button.onclick = async () => {
-            try {
-              const api = globalThis.eda || parent.eda;
-              const ok = await api.sch_SelectControl.doCrossProbeSelect(
-                [a.ref],
-                [],
-                [],
-                true,
-                true,
-              );
-              statusLine.textContent = ok
-                ? "已发送交叉选择请求，请核对画布"
-                : "未能选中，请检查器件是否存在";
-            } catch (err) {
-              statusLine.textContent = err.message;
-            }
-          };
-          row.append(button);
-        }
-      }
-    } catch (err) {
-      statusLine.textContent = err.message;
+<header>
+  <div class="bar">
+    <h1>SchematicTest · 回归定位</h1>
+    <input type="file" accept=".json,application/json" id="file" />
+    <label for="file">打开报告</label>
+  </div>
+  <p>请核对当前工程。橙圈标出已选中器件，蓝圈只提示基准旧位置。</p>
+  <div class="bar" id="tools" hidden style="display:none">
+    <input type="search" placeholder="规则、位号或图页" aria-label="筛选失败项" id="search" />
+    <button id="clear" disabled title="移除上次定位图页的所有指示标记">清除该页标记</button>
+  </div>
+  <output id="statusLine" role="status">载入 snapshot、assert 或 regress 的 JSON 文件。</output>
+</header>
+<main id="rows"></main>
+<script type="module">
+  import { locate, readReport } from "./locate.js";
+  const byId = id => document.getElementById(id);
+  const file = byId("file"), status = byId("statusLine"), rows = byId("rows");
+  const search = byId("search"), clear = byId("clear");
+  let failures = [], lastTab, busy = false;
+  function say(message, error = false) {
+    status.className = error ? "error" : "";
+    status.textContent = message;
+  }
+  function bridge() {
+    return globalThis.eda || parent.eda;
+  }
+  async function action(run) {
+    if (busy) return;
+    busy = true;
+    file.disabled = search.disabled = clear.disabled = true;
+    try { await run(); }
+    catch (e) { say(e.message, true); }
+    finally {
+      busy = false;
+      file.disabled = search.disabled = false;
+      clear.disabled = !lastTab;
     }
-  };
+  }
+  clear.onclick = () => action(async () => {
+    if (!await bridge().dmt_EditorControl.removeIndicatorMarkers(lastTab))
+      throw Error("无法清除，请确认图页仍然打开");
+    say("已清除上次定位图页的指示标记");
+    lastTab = undefined;
+  });
+  function show() {
+    rows.replaceChildren();
+    const query = search.value.trim().toLowerCase();
+    for (const f of failures) {
+      if (![f.id, ...f.targets.flatMap(a => [a.ref, a.page])].join(" ").toLowerCase().includes(query)) continue;
+      const row = document.createElement("article");
+      const id = document.createElement("strong");
+      id.textContent = f.id;
+      const details = document.createElement("p");
+      details.textContent = [f.rule?.op, f.rule?.want != null ? "目标 " + JSON.stringify(f.rule.want) : "",
+        "实测 " + JSON.stringify(f.actual ?? null)].filter(Boolean).join(" · ");
+      row.append(id, details);
+      for (const a of f.targets) {
+        const prior = a.origin === "baseline";
+        const button = document.createElement("button");
+        if (prior) button.className = "prior";
+        button.textContent = [prior ? "基准" : "", a.ref, a.page,
+          Number.isFinite(a.x) && Number.isFinite(a.y) ? "(" + a.x + ", " + a.y + ")" : ""].filter(Boolean).join(" ");
+        button.onclick = () => action(async () => {
+          say("正在定位 " + a.ref + " …");
+          const r = await locate(bridge(), a);
+          lastTab = r.tab;
+          say([r.selected ? "已确认选中" : "仅标记基准旧位置", a.ref, r.page, "(" + r.x + ", " + r.y + ")"].join(" "));
+        });
+        row.append(button);
+      }
+      rows.append(row);
+    }
+    say(failures.length ? "显示 " + rows.childElementCount + " / " + failures.length + " 条失败" : "报告已通过，无失败项。");
+  }
+  search.oninput = show;
+  file.onchange = () => action(async () => {
+    const input = file.files[0];
+    if (!input) return;
+    file.value = search.value = "";
+    rows.replaceChildren();
+    failures = [];
+    say("正在读取本地报告 …");
+    failures = readReport(JSON.parse(await input.text()));
+    byId("tools").hidden = false;
+    byId("tools").style.display = "flex";
+    show();
+  });
 </script>
+</html>

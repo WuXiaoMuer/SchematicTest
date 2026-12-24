@@ -1,0 +1,7 @@
+{
+  "parts": {
+    "J1": {"value":"USB","pkg":"IO","cost":0.1,"pins":{"1":"DP","2":"DN","3":""},"source":{"page":"IO","x":30,"y":80}},
+    "U1": {"value":"MCU","pkg":"QFN","cost":0.2,"pins":{"8":"DP","9":"DN"},"source":{"page":"CPU","x":100,"y":180}}
+  },
+  "groups": {"USB":["J1","U1"]}
+}

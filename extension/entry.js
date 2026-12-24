@@ -1,11 +1,18 @@
 var edaEsbuildExportName = (() => ({
   activate() {},
   async review() {
-    await eda.sys_IFrame.openIFrame(
+    return eda.sys_IFrame.openIFrame(
       "/iframe/review.html",
-      700,
-      580,
+      480,
+      590,
       "schematictest-review",
+      {
+        minimizeButton: true,
+        maximizeButton: true,
+        grayscaleMask: false,
+        x: 32,
+        y: 96,
+      },
     );
   },
 }))();

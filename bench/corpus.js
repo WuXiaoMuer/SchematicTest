@@ -1,61 +1,11 @@
-import fs from "node:fs";
-import { spawnSync } from "node:child_process";
+import assert from "node:assert/strict";
 import { run, index } from "../core.js";
 import { contracts } from "../examples.js";
-import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
-import os from "node:os";
-import path from "node:path";
-const sources = JSON.parse(fs.readFileSync("bench/corpus.json"));
+import { loadBoard, sources } from "./boards.js";
+
 const rows = [];
-function exec(program, args, options = {}) {
-  const r = spawnSync(program, args, {
-    maxBuffer: 128 * 1024 * 1024,
-    ...options,
-  });
-  if (r.status !== 0) throw Error(r.stderr?.toString() || String(r.error));
-  return r.stdout;
-}
-function download(s, file) {
-  const folder = fs.mkdtempSync(path.join(os.tmpdir(), "st-board-"));
-  try {
-    exec("git", ["init", "-q", folder]);
-    exec("git", [
-      "-C",
-      folder,
-      "remote",
-      "add",
-      "origin",
-      "https://github.com/" + s.repo + ".git",
-    ]);
-    exec("git", [
-      "-C",
-      folder,
-      "fetch",
-      "--depth=1",
-      "--filter=blob:none",
-      "origin",
-      s.commit,
-    ]);
-    fs.writeFileSync(
-      file,
-      exec("git", ["-C", folder, "show", s.commit + ":" + s.path]),
-    );
-  } finally {
-    fs.rmSync(folder, { recursive: true, force: true });
-  }
-}
-fs.mkdirSync("out", { recursive: true });
 for (const s of sources) {
-  const file = "out/" + s.sha256 + ".zip";
-  if (!fs.existsSync(file)) download(s, file);
-  assert.equal(
-    createHash("sha256").update(fs.readFileSync(file)).digest("hex"),
-    s.sha256,
-  );
-  const g = JSON.parse(
-    exec(process.env.PYTHON || "python", ["import_board.py", file]),
-  );
+  const g = loadBoard(s, "import_board.py");
   const refs = Object.keys(g.parts)
     .filter(
       (k) => g.parts[k].pkg && Object.values(g.parts[k].pins).some(Boolean),

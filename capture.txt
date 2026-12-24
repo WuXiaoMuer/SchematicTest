@@ -1,22 +1,78 @@
-const pages=await eda.dmt_Schematic.getAllSchematicPagesInfo()
-if(!pages.length)throw Error('No schematic')
-const tab=await eda.dmt_EditorControl.openDocument(pages[0].uuid)
-if(!tab||!await eda.dmt_EditorControl.waitForDocumentReady(tab))throw Error('Page unavailable')
-const ready=await eda.sch_Document.waitForAllDocsConsistent()
-if(!ready.ok)throw Error('Documents not consistent')
-const file=await eda.sch_ManufactureData.getNetlistFile('review','JLCEDA')
-if(!file)throw Error('Open a schematic page first')
-const data=JSON.parse(await file.text())
-const sheets=await eda.dmt_Schematic.getAllSchematicsInfo()
-const sheet=sheets.find(s=>s.uuid===pages[0].parentSchematicUuid)
+// lceda-pro invoke --code-file capture.txt [--args '{"schematic":"Schematic1"}']
+// Read a single schematic. Connectivity comes from the canvas netlist.
+// A newly opened headless session can briefly have no active project.
+const deadline = Date.now() + 15000
+while (await eda.dmt_Project.getReadyState() === "notLoaded" && Date.now() < deadline)
+  await new Promise(resolve => setTimeout(resolve, 150))
+if (!await eda.dmt_Project.waitForReady()) throw Error("Project not ready")
+const requested = __CLI__.args?.schematic
+const sheets = (await eda.dmt_Schematic.getAllSchematicsInfo())
+  .filter(s => requested === undefined || s.name === requested)
+if (sheets.length !== 1)
+  throw Error("Expected one schematic. Use --args to specify schematic by exact name.")
+const sheet = sheets[0]
+const pages = sheet.page
+if (!pages?.length) throw Error("No schematic pages")
+const editor = eda.dmt_EditorControl
+const tab = await editor.openDocument(pages[0].uuid)
+if (!tab || !await editor.waitForDocumentReady(tab) || !await editor.activateDocument(tab))
+  throw Error("Page unavailable")
+if (!(await eda.sch_Document.waitForAllDocsConsistent()).ok)
+  throw Error("Documents not consistent")
+const file = await eda.sch_ManufactureData.getNetlistFile("review", "JLCEDA")
+if (!file) throw Error("No schematic netlist")
+const data = JSON.parse(await file.text())
+const project = await eda.dmt_Project.getCurrentProjectInfo()
+if (!project?.uuid || project.uuid !== data.projectId || project.uuid !== sheet.parentProjectUuid)
+  throw Error("Netlist does not match the selected project")
+if (!Object.keys(data.components ?? {}).length) throw Error("Empty schematic")
 
-for(const c of Object.values(data.components)){
- for(const page of pages.filter(p=>p.parentSchematicUuid===sheet.uuid)){
-  const r=await eda.sch_SourcePrimitiveComponent.get({projectId:data.projectId,schematicName:sheet.name,pageName:page.name,designator:c.props.Designator})
-  if(!r.ok)continue
-  const {primitiveId,x,y}=r.value
-  Object.assign(c,{primitiveId,x,y,page:page.name})
-  break
- }
+function checked(result, context) {
+  if (!result?.ok)
+    throw Error(context + ": " + (result?.error?.message ?? "Source unavailable"))
+  return result.value
+}
+const sources = []
+for (const page of pages) {
+  const identity = { projectId: project.uuid, schematicName: sheet.name, pageName: page.name }
+  const groups = checked(await eda.sch_SourceDocument.getFunctionGroups(identity), page.name)
+  sources.push({ identity, groups })
+}
+for (const component of Object.values(data.components)) {
+  const designator = component.props?.Designator
+  if (!designator) throw Error("Missing designator")
+  let found = false
+  for (const {identity, groups} of sources) {
+    const result = await eda.sch_SourcePrimitiveComponent.get({ ...identity, designator })
+    if (!result.ok && result.error?.code === "PRIMITIVE_NOT_FOUND") continue
+    const { primitiveId, x, y } = checked(result, designator)
+    if (found) throw Error("Ambiguous designator across pages: " + designator)
+    const pins = checked(await eda.sch_SourcePin.getGeometry({ ...identity, primitiveId }), designator)
+    const pinGeometry = Object.create(null)
+    for (const pin of pins) {
+      const number = pin.pinNumber
+      if (number == null || number === "" || !Number.isFinite(pin.x) || !Number.isFinite(pin.y))
+        throw Error("Invalid pin geometry: " + designator)
+      if (Object.hasOwn(pinGeometry, number))
+        throw Error("Ambiguous pin: " + designator + "." + number)
+      pinGeometry[number] = { x: pin.x, y: pin.y }
+    }
+    const recorded = new Set()
+    for (const [key, pin] of Object.entries(component.pinInfoMap ?? {})) {
+      const number = pin.number == null || pin.number === "" ? key : pin.number
+      if (!Object.hasOwn(pinGeometry, number))
+        throw Error("No Source geometry: " + designator + "." + number)
+      if (recorded.has(String(number))) throw Error("Duplicate netlist pin: " + designator + "." + number)
+      recorded.add(String(number))
+    }
+    if (!component.pinInfoMap || recorded.size !== Object.keys(pinGeometry).length)
+      throw Error("Incomplete netlist: " + designator)
+    Object.assign(component, {
+      primitiveId, x, y, page: identity.pageName, schematic: sheet.name, pinGeometry,
+      groups: groups.filter(g => g.members.includes(primitiveId)).map(g => g.groupId).sort()
+    })
+    found = true
+  }
+  if (!found) throw Error("No Source component: " + designator)
 }
 return data

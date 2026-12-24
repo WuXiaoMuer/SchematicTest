@@ -2,11 +2,11 @@
   "name": "schematictest-review",
   "uuid": "d528138ac9834aae81d04fc19ad184b7",
   "displayName": "SchematicTest 回归定位",
-  "description": "读取本地 SchematicTest 快照并按位号交叉选择",
-  "version": "0.1.0",
+  "description": "读取本地回归报告，按图页高亮器件或标记基准旧位置",
+  "version": "0.2.0",
   "publisher": "WuXiaoMuer",
   "engines": {
-    "eda": "^4.1.0"
+    "eda": "^4.1.128"
   },
   "categories": "Other",
   "activationEvents": {

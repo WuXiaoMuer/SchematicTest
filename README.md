@@ -1,104 +1,68 @@
-![SchematicTest](assets/cover.png)
-
 # SchematicTest · 给原理图写回归测试
+
+[交互实验室](https://wuxiaomuer.github.io/SchematicTest/)　[双网表对照](https://wuxiaomuer.github.io/SchematicTest/stage.html)　[87 秒演示视频](https://wuxiaomuer.github.io/SchematicTest/watch.html)　[CI 记录与构建包](https://github.com/WuXiaoMuer/SchematicTest/actions/workflows/test.yml)　[接入指南](docs/usage.md)　[原始立项](PLAN.md)　[作品简述](docs/submission.md)
 
 #嘉立创EDA AI生态热身赛
 
-[双网表自动演示](https://wuxiaomuer.github.io/SchematicTest/stage.html)　·　[一分钟演示](https://wuxiaomuer.github.io/SchematicTest/watch.html)　·　[打开交互实验室](https://wuxiaomuer.github.io/SchematicTest/)　·　[CI 记录](https://github.com/WuXiaoMuer/SchematicTest/actions)　·　[原始立项](PLAN.md)　·　[模型实测](bench/README.md)　·　[十板复测](bench/corpus.md)
+改版时少了一颗 C2，VBUS 仍连着电源芯片。怎样在下单前发现旁路电容从两只变成了一只？
 
-改版时删掉了 C2。其余器件仍然接在 VBUS 上，怎样让流水线知道这次改动破坏了设计意图？
+SchematicTest 让硬件工程师把评审标准写成可重复执行的规则。读取嘉立创 EDA 专业版网表后，工具核对器件参数、封装、引脚与网络，给出失败原因、变更记录和图页位置。**放行依据是规则的计算结果。** 示例无需 EDA 账号、模型或 API Key。
 
-SchematicTest 从嘉立创 EDA 专业版读出网表，按照设计者写下的约束逐项验收。示例规定 VBUS 对地至少有两只电容。移除 C2 后，这条规则得到 1，连同连接关系和器件锁定规则共 6 条失败。报告保留基准位置 P1 (450, 740)，便于回查。网络流线只示意逻辑连接。
+![缺件报告中 C2 以虚线表示，VBUS.BYPASS 要求至少两只电容，实测一只](assets/lab.png)
 
-## 原理图改了，板子跟上了吗？
+## 先复现一次缺件
 
-![C2 变更与模型判定](assets/review.png)
+直接打开[在线实验室](https://wuxiaomuer.github.io/SchematicTest/)，或下载仓库后双击 `index.html`。首页默认选中「拆除 C2」。在失败列表搜索 `C2`，展开 `VBUS.BYPASS`，点「C2（基准）」回查 P1 的 (450, 740)。切到「恢复 C2」，原先失败的 6 条全部通过。
 
-打开 stage.html，点击自动演示。左侧固定为独立导出的 PCB 网表，金色引脚属于所选网络，橙框标出差异。右侧将原理图变更和基准 PCB 并排显示。四个固定案例分别产生 0、1、1、2 处差异。基准 PCB 单独通过 183 条断言。布局按位号生成，不用于判断物理走线、阻抗或可制造性。
+**为什么是一处差异、六条失败？** PCB 仍有 C2，原理图少了一个器件。这个变化同时破坏了旁路数量、与 U1 供电脚同网、器件存在、参数、封装和完整引脚表六个条件。打开[双网表对照](https://wuxiaomuer.github.io/SchematicTest/stage.html)，切换原理图与 PCB，观察 VBUS 的引脚成员。图中布局按位号排列，仅展示逻辑关系。
 
-四个小模型各自只答对 1/4 道报告分类题。拆除 C2 时，Qwen 给出 PASS，但规则能指出缺失的器件、网络和原图位置。模型可辅助解释，放行始终依据规则。完整数据见 bench 目录。
+![原理图已移除 C2，独立导出的 PCB 网表仍有 C2](assets/review.png)
 
-## 五分钟复现
+## 安装与运行
 
-需要 Node.js 22 或 24、Git。无运行时依赖，无需 API Key、EDA 账号或联网模型。示例使用 Bash 或 PowerShell 7。运行命令时保持仓库根目录为当前目录。
+准备 Git 和 Node.js 22 或 24。在 Bash 或 PowerShell 7 中执行以下命令。示例只用 Node.js 内置模块，克隆后可以断网复现。也可解压源码包后从仓库根目录运行最后三条命令。
 
 ```sh
 git clone https://github.com/WuXiaoMuer/SchematicTest.git
 cd SchematicTest
 npm test
+npm run cases
 npm run demo
 ```
 
-用浏览器打开生成的 `index.html`。点击顶部场景，选择网络、器件和失败条目。每组结果均通过核心模块计算，静态页可离线使用。也可在仓库中运行 `npm link` 后用 `st` 替代 `node st.js`。
+- `npm test` 运行单板注错、CLI、MCP、离线图页、模板、扩展和自建对照测试，并核对已保存的十板结果及模型回答。全套十板重跑和模型重新推理另有命令。
+- `npm run cases` 实际调用 CLI，检查每个故障返回 1、修复后返回 0，并写出 `out/cases/<案例>/review.html`、`review.sarif`、`snapshot.json`、`verdict.json`、`pcb.json` 和 `restored.json`。脚本本身在预期全部吻合时返回 0。
+- `npm run demo` 用相同内核重建 `index.html` 与 `stage.html`，用浏览器打开即可。视频也可[下载 MP4](assets/demo.mp4)离线观看。
 
-| 操作 | 预期 | 重跑 / 183 |
-| --- | --- | ---: |
-| 基准板 | PASS，45 个位号，34 个非空网络 | 183 |
-| 拆除 C2 | BLOCK，旁路数量、连接及器件锁定共 6 条失败 | 6 |
-| 合并 CC | BLOCK，R2.1 改到 CC1，隔离和映射失败 | 5 |
-| 替换物料 | BLOCK，C1 封装和 R1 阻值各失败一次 | 10 |
-| 恢复基准 | PASS，对缺件版本显示 6 条修复 | 6 |
+### 三个独立案例与预期结果
 
-### 命令行验收
+| 单独运行 | 改动 | 预期失败规则 | 当前版本重跑 / 183 | PCB 差异 | 恢复后 |
+| --- | --- | --- | ---: | ---: | --- |
+| `npm run cases -- missing` | 移除 C2 | `VBUS.BYPASS`、`USB.FEED` 和 C2 的 4 条锁定规则 | 6 | 1 | 6 条恢复 |
+| `npm run cases -- bridge` | R2.1 从 CC2 接到 CC1 | `CC.ISOLATION`、`R2.pinmap` | 5 | 1 | 2 条恢复 |
+| `npm run cases -- eco` | R1 从 5.1 kΩ 改为 51 kΩ，C1 从 C0805 改为 C0402 | `R1.value`、`C1.pkg` | 10 | 2 | 2 条恢复 |
 
-```sh
-node st.js init > rules.json
-node st.js snapshot examples/board.net rules.json > base.json
-node st.js assert examples/pcb.json rules.json
-node st.js demo missing > fault.json
-node st.js impact fault.json rules.json base.json
-node st.js regress fault.json rules.json base.json
-node st.js report fault.json rules.json base.json > report.html
-node st.js sarif fault.json rules.json base.json > result.sarif
-node st.js snapshot fault.json rules.json > broken.json
-node st.js regress examples/board.net rules.json broken.json
-```
-
-第六条命令预期返回 1。替换 `missing` 为 `bridge` 或 `eco` 可分别生成其余两组故障。assert 和 regress 返回 0 表示通过，1 表示断言失败，2 表示读取或配置错误。snapshot、report、impact 和 sarif 负责产出数据，CI 门禁必须执行 assert 或 regress。只使用受信任的基准快照和规则，勿从待审 PR 直接接受预制通过结果。
-
-## 接入自己的设计
-
-已实测嘉立创 EDA 专业版 4.1.128，单原理图、单 PCB。先保存工程。下列脚本只打开文档、等待一致性并读取数据，不向设计写入内容。将 SESSION 替换为 open 返回的会话 ID，路径换成实际绝对路径。
-
-```sh
-lceda-pro open --headless true --path "D:/project/board.eprj3"
-lceda-pro invoke --session SESSION --code-file "D:/SchematicTest/capture.txt" > sch.json
-lceda-pro invoke --session SESSION --code-file "D:/SchematicTest/pcb.txt" > layout.json
-node st.js esir sch.json > graph.json
-node st.js init sch.json > my-rules.json
-node st.js assert layout.json my-rules.json
-```
-
-若 Windows 重定向输出为空，使用 PowerShell 的 Start-Process、-Wait 和 -RedirectStandardOutput 等待客户端写完文件。也可直接给 CLI 传入专业版导出的 JLCEDA JSON 网表。导出文件没有 Source 坐标时，界面使用网格排列。多原理图工程默认选择首张图页所在原理图，请核实目标范围。禁止把未复核的自动生成规则当作设计依据。
-
-**读入方式**　capture.txt 从画布网表拿到连接关系，用 SourcePrimitiveComponent.get 按位号补充图页、坐标和图元 ID，不用坐标猜测引脚。ESIR 以位号、引脚号及网络名表示连接，忽略图元 ID 和移动，网名变更仍会触发检查。离线 `node st.js inventory P1.esch2 P2.esch2` 仅提取专业版 JSON 双竖线格式图页的位号和属性，不从裸线段推断网络。
-
-**规则库**　不带参数的 init 输出样板 183 条实例，含 45 组存在性、参数、封装、引脚映射及 3 条业务规则。带网表的 init 生成每器件四项锁定规则。自行审核并补充功能约束。以下数组可独立保存为规则文件。
-
-```json
-[
-  {"id":"VBUS.BYPASS","op":"caps","net":"VBUS","ground":"GND","want":2},
-  {"id":"CC.ISOLATION","op":"separate","ref":"R1","pin":"1","other":"R2","second":"1"},
-  {"id":"U1.SUPPLY","op":"pin","ref":"U1","pin":"4","want":"VBUS"},
-  {"id":"C1.SIZE","op":"pkg","ref":"C1","want":"C0805"}
-]
-```
-
-支持 exists、value、pkg、pin、pinmap、same、separate、caps、fanout、budget。caps 按 C 加数字的位号及电源与地连接计数，不判断实际容值或 PCB 距离。fanout 数引脚。budget 汇总各器件显式数字 cost，缺失价格时失败。pinmap 与人工审核过的引脚表精确比对，不自动读取手册。separate 只检查两个已连接引脚网名不同，不能证明差分阻抗或等长达标。
+基准板两份网表各通过 183 条规则，差异为 0。另有[两页 USB 示例](examples/pair.json)，执行 `npm run gate` 会先核对两份真实网表，再验收该示例的差分端点、功能组与预算等 7 条规则。
 
 ## 目标验收表
 
-| 目标 | 验收证据与当前边界 |
-| --- | --- |
-| 真实工程和 PCB | examples/board.net 与 examples/pcb.json 来自同一呼吸灯板的两次独立导出，仅保留必要字段。两边均为 45 个位号、34 个网络，板端通过 183 条约束。检查不覆盖额外器件、几何走线、DRC 或实物可靠性。 |
-| 增量与回归 | core.js 比较语义字段并合并新旧网络依赖。新规则及修改过的规则重算，输出 broken、added、fixed，分别指由通过变失败、新增规则及恢复。全局预算每次重算。 |
-| 规模与误报 | test.js 在一块板上执行 120 次程序化变更，删除、参数、封装、改网、断网各 24 次，检出 120 次。120 次仅改 ID 的对照误报 0。按样例计精确率和召回率均为 100%，含严格基准锁定，不能外推到其他工程。 |
-| 独立对照 | bench/controls.js 含跨页 D+ 断连和 3V3 旁路失地两个自建逻辑样例。额外生成千器件、4000 条约束，单处改值重跑 4 条，打印 21 次中位耗时。仍需遍历全图，耗时依机器而异。 |
-| 开发接口 | 本地 npm 包导出 esir、index、run。node mcp.js 提供 stdio JSON-RPC 工具 esir、assert、regress、impact，传入 input 网表、rules 及可选 baseline 快照。独立运行，无需连接模型。 |
-| 评审界面 | HTML 报告已验证。extension/SchematicTest.eext 是实验性快照面板，可用 python extension/build.py 重打包。载入 broken.json 请求按位号交叉选择。尚未完成安装后可视高亮验收。 |
-| 交付与范围 | 已提供 GitHub Actions、SARIF、交互报告和模型评测脚本。未发布 npm 注册表包，十个公开工程采用 PCB 焊盘自动注错，未完成原理图人工注错、通用手册解析及完整离线拓扑恢复。 |
+下表对照[立项书](PLAN.md)。功能、样本与限制分别列出，详细操作见[接入指南](docs/usage.md)。
 
-## 复核建议
+| 立项目标 | 验证结果与证据 | 适用范围 |
+| --- | --- | --- |
+| 从工程生成可定位的 ESIR | [原理图采集](capture.txt)与 [PCB 采集](pcb.txt)在专业版 4.1.128 的呼吸灯板副本上独立执行。两端各 45 个位号、34 个非空网络、139 条引脚记录，130 条有网名。原理图有 10 个功能组。 | 画布网表提供连接，Source 提供位置与引脚几何。多原理图或多 PCB 须指定目标，重号与歧义会报错。 |
+| 断言语言和至少 40 条模板 | [52 条模板](docs/templates.md)均通过原理图、PCB 两份输入，每条另有[故障及恢复测试](tests/library.js)。共 16 种操作，覆盖网络成员、旁路、差分端点、封装、功能组与 BOM 总价等。 | 引脚期望由设计者确认。未实现从任意 PDF 手册自动提取约束。预算需显式单价。 |
+| 快照、影响面与回归 | [内核](core.js)记录变更、重跑项和失效、修复、新增、移除规则。[回归测试](tests/regression.js)覆盖旧位置回查、基准重算及增量与全量一致性。 | 千器件模拟改一个值，重跑 4/4000 条。仍需比较全图并保存证据，执行条数不代表提速比例。 |
+| 无图形界面的图页复核 | [P1 图页及几何映射](examples/offline/)可离线生成网表并与 PCB 比对。图页经客户端格式校验，0 错误、0 警告，外部引用仅作提示。 | 需要首次绑定 Source 几何。限显式命名的单段水平或竖直导线。变换器件或出现不支持的拓扑时须重新采集。 |
+| 扩展面板定位 | [扩展包及实测画布](extension/README.md)。共享定位函数在真实工程副本中选中 C2，回读图元 ID。模拟缺件时按旧坐标标记，不选中。 | 已验证打包面板和客户端定位接口，尚未实测安装后的菜单联动。 |
+| SDK、CLI、MCP 和提交检查 | [本地 npm 包](package.json)提供 `st`、`st-mcp` 和 JS 模块。[复合 Action](action.yml)生成 HTML、JSON、SARIF。[CI](.github/workflows/test.yml)覆盖 Node.js 22 和 24。 | 包名为 `schematictest-core`，可用 `npm pack` 本地安装。未发布到 npm 注册表。MCP 使用独立 stdio 进程。 |
+| 10 个工程、2 组对照、120 个缺陷 | [十板方法与各板耗时](bench/corpus.md)和[逐项结果](bench/fixtures/observations.tsv)。五类各 24 个固定变更，120/120 命中，120 个位置与 ID 对照无误报。另有跨页 D+ 和电源回流[自建对照](bench/controls.js)。 | 从公开仓库固定版本抽取原理图属性与 PCB 焊盘网络，程序在内存副本注错。未在编辑器手工修改十块板，不能外推到未知缺陷。 |
+| 四个模型同题实测 | [逐题答案、版本、Token、耗时和复测命令](bench/README.md)。分类各 1/4，首条失败规则提取仅 Hugging Face SmolLM2 360M 达到 4/4，位号提取最高 6/8。 | 三项独立计分。仅 SmolLM2 通过本组受限规则提取测试。页面回放已保存的结果。 |
 
-先确认设计意图，再固定规则和基准。评审时检查具体差异，特别留意同名局部网络、缺失引脚、空值以及多单元器件。规则通过仅表示已定义的条件成立。
+## 用在自己的工程
 
+先在已核准的工程上执行 `node st.js init sch.json > rules.json`，复核位号和参数，再从[模板库](docs/templates.md)选择符合设计的约束。提交前用 `assert`、`regress` 或 `compare` 获取退出码。需要追溯缺件位置时，请保留带 Source 坐标的基准快照。
+
+[采集与离线命令](docs/usage.md)　[扩展安装与回查](extension/README.md)　[十板重新运行](bench/corpus.md)　[模型重新推理](bench/README.md)
+
+工具只检查写入规则或纳入比较的逻辑条件。布局、真实走线、等长、阻抗、器件选型及实物性能仍需独立验证。

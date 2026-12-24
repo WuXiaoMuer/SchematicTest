@@ -10,7 +10,7 @@ const tasks = [
 ];
 const api = async (path, body) => {
   const response = await fetch(
-    "http://127.0.0.1:11434/api/" + path,
+    "http://127.0.0.1:" + (process.env.OLLAMA_PORT || 11434) + "/api/" + path,
     body
       ? {
           method: "POST",
@@ -71,7 +71,7 @@ for (const model of process.argv.slice(2)) {
     results,
   };
   fs.writeFileSync(
-    "bench/extract/" + model.replace(/[^a-z0-9.]/gi, "_") + ".json",
+    (process.env.REPLAY_DIR || "bench/extract/") + model.replace(/[^a-z0-9.]/gi, "_") + ".json",
     JSON.stringify(record, null, 2),
   );
   console.log(

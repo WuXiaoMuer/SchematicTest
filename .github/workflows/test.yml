@@ -1,29 +1,64 @@
 name: Electrical regression
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
   verify:
+    strategy:
+      matrix:
+        node: [22, 24]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: ${{ matrix.node }}
       - run: npm test
       - run: |
+          npm run gate
+          npm run cases
+          python3 bench/test_schematic.py
+          python3 extension/build.py
           node st.js init > rules.json
-          node st.js assert examples/board.net rules.json
-          node st.js assert examples/pcb.json rules.json
           node st.js snapshot examples/board.net rules.json > base.json
-          node st.js demo missing > fault.json
-          node st.js regress fault.json rules.json base.json || test "$?" -eq 1
-          node st.js sarif fault.json rules.json base.json > review.sarif
-          npm run demo
-      - uses: actions/upload-artifact@v4
+          node st.js offline examples/offline/geometry.json examples/offline/P1.esch2 > from-page.json
+          node st.js assert from-page.json rules.json
+          node st.js compare from-page.json examples/pcb.json
+          node st.js templates > library.json
+          node st.js assert examples/board.net library.json
+      - uses: ./
         with:
-          name: review
+          netlist: examples/pcb.json
+          rules: rules.json
+          baseline: base.json
+      - name: Verify the negative path and export review files
+        run: |
+          node st.js demo missing > fault.json
+          code=0
+          node st.js regress fault.json rules.json base.json > failed.json || code=$?
+          test "$code" -eq 1
+          node -e "require('node:assert/strict').equal(require('./failed.json').failed, 6)"
+          node st.js sarif fault.json rules.json base.json > missing.sarif
+          node st.js report fault.json rules.json base.json > missing.html
+          npm run demo
+          git diff --exit-code -- index.html stage.html
+          npm pack
+          mkdir -p out/package-test
+          npm install --ignore-scripts --no-audit --no-fund --prefix out/package-test ./schematictest-core-*.tgz
+          out/package-test/node_modules/.bin/st compare examples/board.net examples/pcb.json
+          echo '{"jsonrpc":"2.0","method":"tools/list","id":1}' | out/package-test/node_modules/.bin/st-mcp > tools.json
+          node -e "require('node:assert/strict').equal(require('./tools.json').result.tools.length, 4)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-node-${{ matrix.node }}
           path: |
-            review.sarif
+            st-review/
+            out/cases/
+            failed.json
+            missing.sarif
+            missing.html
             index.html
-
+            stage.html
+            extension/SchematicTest.eext
+            schematictest-core-*.tgz

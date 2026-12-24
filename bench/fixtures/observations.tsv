@@ -1,0 +1,121 @@
+repo	seed	source	actual	broken	fixed	falsePositive
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	remove-1	电源/D3	false	remove-1	remove-1	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	remove-2	电源/U4	false	remove-2	remove-2	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	value-1	电源/L1	"1.5uH"	value-1	value-1	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	value-2	主控/R7	"47K"	value-2	value-2	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	pkg-1	电源/C1	"C0603"	pkg-1	pkg-1	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	pkg-2	电源/R6	"R0805"	pkg-2	pkg-2	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	merge-1	主控/EEPROM	["SCL","SCL"]	merge-1	merge-1	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	split-1	主控/H1 + 主控/STM32F407VET6	["__isolated_split-1","SWCLK"]	split-1	split-1	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	cross-1	电机驱动/R42 + 主控/STM32F407VET6	["__isolated_cross-1","X_STEP_PIN"]	cross-1	cross-1	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	cross-2	电机驱动/R43 + 主控/STM32F407VET6	["__isolated_cross-2","X_DIR_PIN"]	cross-2	cross-2	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	cross-3	电机驱动/R50 + 主控/STM32F407VET6	["__isolated_cross-3","Y_STEP_PIN"]	cross-3	cross-3	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	cross-4	电机驱动/R51 + 主控/STM32F407VET6	["__isolated_cross-4","Y_DIR_PIN"]	cross-4	cross-4	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	cross-5	电机驱动/R53 + 主控/STM32F407VET6	["__isolated_cross-5","Z_STEP_PIN"]	cross-5	cross-5	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	cross-6	电机驱动/R54 + 主控/STM32F407VET6	["__isolated_cross-6","Z_DIR_PIN"]	cross-6	cross-6	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	cross-7	电机驱动/R59 + 主控/STM32F407VET6	["__isolated_cross-7","E0_STEP_PIN"]	cross-7	cross-7	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	cross-8	电机驱动/R60 + 主控/STM32F407VET6	["__isolated_cross-8","E0_DIR_PIN"]	cross-8	cross-8	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	cross-9	PWM外设/R28 + 主控/STM32F407VET6	["__isolated_cross-9","FAN0_PIN"]	cross-9	cross-9	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	cross-10	PWM外设/R30 + 主控/STM32F407VET6	["__isolated_cross-10","FAN1_PIN"]	cross-10	cross-10	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	cross-11	PWM外设/R34 + 主控/STM32F407VET6	["__isolated_cross-11","FAN2_PIN"]	cross-11	cross-11	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	cross-12	传感器/R14 + 主控/STM32F407VET6	["__isolated_cross-12","TEMP_0_PIN"]	cross-12	cross-12	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	cross-13	传感器/R15 + 主控/STM32F407VET6	["__isolated_cross-13","TEMP_1_PIN"]	cross-13	cross-13	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	cross-14	传感器/R16 + 主控/STM32F407VET6	["__isolated_cross-14","TEMP_BED_PIN"]	cross-14	cross-14	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	cross-15	PWM外设/R69 + 主控/STM32F407VET6	["__isolated_cross-15","HEATER_0_PIN"]	cross-15	cross-15	false
+0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware	cross-16	PWM外设/R81 + 主控/STM32F407VET6	["__isolated_cross-16","HEATER_BED_PIN"]	cross-16	cross-16	false
+moribaka/ChisFlash-MBCX	remove-1	1/BT1	false	remove-1	remove-1	false
+moribaka/ChisFlash-MBCX	remove-2	1/Q1	false	remove-2	remove-2	false
+moribaka/ChisFlash-MBCX	remove-3	1/X1	false	remove-3	remove-3	false
+moribaka/ChisFlash-MBCX	value-1	1/R4	"330Ω"	value-1	value-1	false
+moribaka/ChisFlash-MBCX	value-2	1/C2	"10nF"	value-2	value-2	false
+moribaka/ChisFlash-MBCX	value-3	1/R9	"1kΩ"	value-3	value-3	false
+moribaka/ChisFlash-MBCX	pkg-1	1/R1	"R0402"	pkg-1	pkg-1	false
+moribaka/ChisFlash-MBCX	pkg-2	1/C7	"C0805"	pkg-2	pkg-2	false
+moribaka/ChisFlash-MBCX	pkg-3	1/R3	"R1206"	pkg-3	pkg-3	false
+moribaka/ChisFlash-MBCX	merge-1	1/U13	["TX","TX"]	merge-1	merge-1	false
+moribaka/ChisFlash-MBCX	merge-2	1/U12	["SWDIO","SWDIO"]	merge-2	merge-2	false
+moribaka/ChisFlash-MBCX	split-1	1/R6 + 1/C7	["__isolated_split-1","NRST"]	split-1	split-1	false
+chiphome/CH634X-100WUSB3.0-3A1C	remove-1	CH634X-PD-R0-1v1A/Q1	false	remove-1	remove-1	false
+chiphome/CH634X-100WUSB3.0-3A1C	remove-2	CH634X-PD-R0-1v1A/L1	false	remove-2	remove-2	false
+chiphome/CH634X-100WUSB3.0-3A1C	remove-3	CH634X-PD-R0-1v1A/U6	false	remove-3	remove-3	false
+chiphome/CH634X-100WUSB3.0-3A1C	value-1	CH634X-PD-R0-1v1A/R7	"51kΩ"	value-1	value-1	false
+chiphome/CH634X-100WUSB3.0-3A1C	value-2	CH634X-PD-R0-1v1A/R8	"10.5kΩ"	value-2	value-2	false
+chiphome/CH634X-100WUSB3.0-3A1C	value-3	CH634X-PD-R0-1v1A/C1	"200pF"	value-3	value-3	false
+chiphome/CH634X-100WUSB3.0-3A1C	pkg-1	CH634X-PD-R0-1v1A/R4	"R0603"	pkg-1	pkg-1	false
+chiphome/CH634X-100WUSB3.0-3A1C	pkg-2	CH634X-PD-R0-1v1A/C12	"C0603"	pkg-2	pkg-2	false
+chiphome/CH634X-100WUSB3.0-3A1C	pkg-3	CH634X-PD-R0-1v1A/C6	"C0402"	pkg-3	pkg-3	false
+chiphome/CH634X-100WUSB3.0-3A1C	merge-1	CH634X-PD-R0-1v1A/P2	["P2_HS_DP","P2_HS_DP"]	merge-1	merge-1	false
+chiphome/CH634X-100WUSB3.0-3A1C	merge-2	CH634X-PD-R0-1v1A/P3 + CH634X-PD-R0-1v1A/P4	["VBUS_OUT4","VBUS_OUT4"]	merge-2	merge-2	false
+chiphome/CH634X-100WUSB3.0-3A1C	split-1	CH634X-PD-R0-1v1A/P2 + CH634X-PD-R0-1v1A/U4	["__isolated_split-1","VBUS_OUT2"]	split-1	split-1	false
+Dogone23/FV1-Audio-Module	remove-1	P1/U2	false	remove-1	remove-1	false
+Dogone23/FV1-Audio-Module	remove-2	P1/X1	false	remove-2	remove-2	false
+Dogone23/FV1-Audio-Module	value-1	P1/R1	"1kΩ"	value-1	value-1	false
+Dogone23/FV1-Audio-Module	value-2	P1/C3	"22nF"	value-2	value-2	false
+Dogone23/FV1-Audio-Module	pkg-1	P1/C7	"C0402"	pkg-1	pkg-1	false
+Dogone23/FV1-Audio-Module	pkg-2	P1/R7	"R0805"	pkg-2	pkg-2	false
+Dogone23/FV1-Audio-Module	merge-1	P1/H1	["R-INPUT","R-INPUT"]	merge-1	merge-1	false
+Dogone23/FV1-Audio-Module	split-1	P1/H1 + P1/R5	["__isolated_split-1","L-OUTPUT"]	split-1	split-1	false
+cyberangel4869/PortableBlueToothKeyBoard	remove-1	核心板/U1	false	remove-1	remove-1	false
+cyberangel4869/PortableBlueToothKeyBoard	remove-2	核心板/SW4	false	remove-2	remove-2	false
+cyberangel4869/PortableBlueToothKeyBoard	value-1	核心板/R6	"51K"	value-1	value-1	false
+cyberangel4869/PortableBlueToothKeyBoard	value-2	按键阵列/C12	"1uF"	value-2	value-2	false
+cyberangel4869/PortableBlueToothKeyBoard	pkg-1	核心板/R5	"R0402"	pkg-1	pkg-1	false
+cyberangel4869/PortableBlueToothKeyBoard	pkg-2	核心板/C10	"C0805"	pkg-2	pkg-2	false
+cyberangel4869/PortableBlueToothKeyBoard	merge-1	核心板/R1 + 核心板/R2	["SDA","SDA"]	merge-1	merge-1	false
+cyberangel4869/PortableBlueToothKeyBoard	split-1	核心板/SW1 + 核心板/R4	["__isolated_split-1","RST"]	split-1	split-1	false
+cyberangel4869/PortableBlueToothKeyBoard	cross-1	按键阵列/R25 + 核心板/U2	["__isolated_cross-1","3V3"]	cross-1	cross-1	false
+cyberangel4869/PortableBlueToothKeyBoard	cross-2	按键阵列/SW3 + 核心板/U2	["__isolated_cross-2","GND"]	cross-2	cross-2	false
+939390259/Dual6S-PDB	remove-1	P1/D3	false	remove-1,split-1,split-2	remove-1,split-1,split-2	false
+939390259/Dual6S-PDB	remove-2	P1/L1	false	remove-2	remove-2	false
+939390259/Dual6S-PDB	remove-3	P1/J2	false	remove-3	remove-3	false
+939390259/Dual6S-PDB	value-1	P1/R1	"12Ω"	value-1	value-1	false
+939390259/Dual6S-PDB	value-2	P1/EC1	"47uF"	value-2	value-2	false
+939390259/Dual6S-PDB	value-3	P1/R4	"3.3kΩ"	value-3	value-3	false
+939390259/Dual6S-PDB	pkg-1	P1/C1	"C0402"	pkg-1	pkg-1	false
+939390259/Dual6S-PDB	pkg-2	P1/C7	"C0603"	pkg-2	pkg-2	false
+939390259/Dual6S-PDB	pkg-3	P1/R1	"R1206"	pkg-3	pkg-3	false
+939390259/Dual6S-PDB	merge-1	P1/J3	["CAN_L","CAN_L"]	merge-1	merge-1	false
+939390259/Dual6S-PDB	split-1	P1/J10 + P1/D3	["__isolated_split-1","CAN_HOST_H"]	split-1	split-1	false
+939390259/Dual6S-PDB	split-2	P1/J11 + P1/D3	["__isolated_split-2","CAN_HOST_L"]	split-2	split-2	false
+qiao-bridge/almight-hub-2.0	remove-1	main/U10	false	remove-1	remove-1	false
+qiao-bridge/almight-hub-2.0	remove-2	main/U5	false	remove-2	remove-2	false
+qiao-bridge/almight-hub-2.0	value-1	main/X1	"16MHz"	value-1	value-1	false
+qiao-bridge/almight-hub-2.0	value-2	main/C2	"2pF"	value-2	value-2	false
+qiao-bridge/almight-hub-2.0	pkg-1	main/R2	"R0805"	pkg-1	pkg-1	false
+qiao-bridge/almight-hub-2.0	pkg-2	main/C4	"C0603"	pkg-2	pkg-2	false
+qiao-bridge/almight-hub-2.0	merge-1	main/USB1	["DP1","DP1"]	merge-1	merge-1	false
+qiao-bridge/almight-hub-2.0	split-1	main/H1 + main/U9	["__isolated_split-1","TXD"]	split-1	split-1	false
+lindong-wang/4310Driver	remove-1	P1/Q1	false	remove-1	remove-1	false
+lindong-wang/4310Driver	remove-2	P1/U9	false	remove-2,split-1	remove-2,split-1	false
+lindong-wang/4310Driver	remove-3	P1/D10	false	remove-3	remove-3	false
+lindong-wang/4310Driver	value-1	P1/R3	"1200"	value-1	value-1	false
+lindong-wang/4310Driver	value-2	P1/C1	"4.7uf"	value-2	value-2	false
+lindong-wang/4310Driver	value-3	P1/R25	"100"	value-3	value-3	false
+lindong-wang/4310Driver	pkg-1	P1/R6	"R1206"	pkg-1	pkg-1	false
+lindong-wang/4310Driver	pkg-2	P1/R2	"R0805"	pkg-2	pkg-2	false
+lindong-wang/4310Driver	pkg-3	P1/C9	"C0402"	pkg-3	pkg-3	false
+lindong-wang/4310Driver	merge-1	P1/U1	["USART_RX","USART_RX"]	merge-1	merge-1	false
+lindong-wang/4310Driver	split-1	P1/D4 + P1/U9	["__isolated_split-1","CAN_L"]	split-1	split-1	false
+lindong-wang/4310Driver	split-2	P1/D9 + P1/R20	["__isolated_split-2","GH_A"]	split-2	split-2	false
+osean-li/isolate_xcanfd_pro	remove-1	CAN/POWER/U2	false	remove-1,merge-1	remove-1,merge-1	false
+osean-li/isolate_xcanfd_pro	remove-2	CAN/POWER/U5	false	remove-2,cross-1,cross-2,cross-3,cross-4	remove-2,cross-1,cross-2,cross-3,cross-4	false
+osean-li/isolate_xcanfd_pro	value-1	CAN/POWER/R8	"12Ω"	value-1	value-1	false
+osean-li/isolate_xcanfd_pro	value-2	CORE/L1	"47uH"	value-2	value-2	false
+osean-li/isolate_xcanfd_pro	pkg-1	CAN/POWER/R9	"R0402"	pkg-1	pkg-1	false
+osean-li/isolate_xcanfd_pro	pkg-2	CORE/C1	"C1206"	pkg-2	pkg-2	false
+osean-li/isolate_xcanfd_pro	merge-1	CAN/POWER/U2	["ISO_GND","ISO_GND"]	merge-1	merge-1	false
+osean-li/isolate_xcanfd_pro	split-1	CAN/POWER/D4 + CAN/POWER/U3	["__isolated_split-1","CANH1"]	split-1	split-1	false
+osean-li/isolate_xcanfd_pro	cross-1	CAN/POWER/U5 + CORE/U1	["__isolated_cross-1","CAN1_RX"]	cross-1	cross-1	false
+osean-li/isolate_xcanfd_pro	cross-2	CAN/POWER/U5 + CORE/U1	["__isolated_cross-2","CAN1_TX"]	cross-2	cross-2	false
+osean-li/isolate_xcanfd_pro	cross-3	CAN/POWER/U5 + CORE/U1	["__isolated_cross-3","CAN2_RX"]	cross-3	cross-3	false
+osean-li/isolate_xcanfd_pro	cross-4	CAN/POWER/U5 + CORE/U1	["__isolated_cross-4","CAN2_TX"]	cross-4	cross-4	false
+osean-li/isolate_xcanfd_pro	cross-5	USB/D6 + CORE/U1	["__isolated_cross-5","USBHS_DM"]	cross-5	cross-5	false
+osean-li/isolate_xcanfd_pro	cross-6	USB/D6 + CORE/U1	["__isolated_cross-6","USBHS_DP"]	cross-6	cross-6	false
+HwzLoveDz/can-isolator-hw	remove-1	main/T1	false	remove-1	remove-1	false
+HwzLoveDz/can-isolator-hw	remove-2	main/D1	false	remove-2	remove-2	false
+HwzLoveDz/can-isolator-hw	value-1	main/R1	"590Ω"	value-1	value-1	false
+HwzLoveDz/can-isolator-hw	value-2	main/C3	"680pF"	value-2	value-2	false
+HwzLoveDz/can-isolator-hw	pkg-1	main/R2	"R0603"	pkg-1	pkg-1	false
+HwzLoveDz/can-isolator-hw	pkg-2	main/C4	"C0805"	pkg-2	pkg-2	false
+HwzLoveDz/can-isolator-hw	merge-1	main/H1 + main/H2	["GND2","GND2"]	merge-1	merge-1	false
+HwzLoveDz/can-isolator-hw	split-1	main/H1 + main/U2	["__isolated_split-1","RXD"]	split-1	split-1	false

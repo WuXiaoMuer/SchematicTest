@@ -1,0 +1,99 @@
+{
+  "0xC0FFEE-ZY/3D_Printer-Hardware-and-Firmware": {
+    "remove": ["D3", "U4"],
+    "value": [["L1", "15uH", "1.5uH"], ["R7", "4.7K", "47K"]],
+    "pkg": [["C1", "C0805", "C0603"], ["R6", "R0603", "R0805"]],
+    "merge": [["EEPROM.5", "EEPROM.6", "SDA", "SCL"]],
+    "split": [["H1.2", "STM32F407VET6.76", "SWCLK"]],
+    "cross": [
+      ["R42.2", "STM32F407VET6.7", "X_STEP_PIN"],
+      ["R43.2", "STM32F407VET6.3", "X_DIR_PIN"],
+      ["R50.2", "STM32F407VET6.92", "Y_STEP_PIN"],
+      ["R51.2", "STM32F407VET6.91", "Y_DIR_PIN"],
+      ["R53.2", "STM32F407VET6.83", "Z_STEP_PIN"],
+      ["R54.2", "STM32F407VET6.82", "Z_DIR_PIN"],
+      ["R59.2", "STM32F407VET6.62", "E0_STEP_PIN"],
+      ["R60.2", "STM32F407VET6.61", "E0_DIR_PIN"],
+      ["R28.1", "STM32F407VET6.4", "FAN0_PIN"],
+      ["R30.1", "STM32F407VET6.5", "FAN1_PIN"],
+      ["R34.1", "STM32F407VET6.59", "FAN2_PIN"],
+      ["R14.2", "STM32F407VET6.15", "TEMP_0_PIN"],
+      ["R15.2", "STM32F407VET6.16", "TEMP_1_PIN"],
+      ["R16.2", "STM32F407VET6.17", "TEMP_BED_PIN"],
+      ["R69.1", "STM32F407VET6.64", "HEATER_0_PIN"],
+      ["R81.1", "STM32F407VET6.63", "HEATER_BED_PIN"]
+    ]
+  },
+  "moribaka/ChisFlash-MBCX": {
+    "remove": ["BT1", "Q1", "X1"],
+    "value": [["R4", "33Ω", "330Ω"], ["C2", "100nF", "10nF"], ["R9", "0Ω", "1kΩ"]],
+    "pkg": [["R1", "R0603", "R0402"], ["C7", "C0603", "C0805"], ["R3", "R0603", "R1206"]],
+    "merge": [["U13.3", "U13.4", "RX", "TX"], ["U12.2", "U12.3", "SWCLK", "SWDIO"]],
+    "split": [["R6.1", "C7.1", "NRST"]]
+  },
+  "chiphome/CH634X-100WUSB3.0-3A1C": {
+    "remove": ["Q1", "L1", "U6"],
+    "value": [["R7", "5.1kΩ", "51kΩ"], ["R8", "105kΩ", "10.5kΩ"], ["C1", "20pF", "200pF"]],
+    "pkg": [["R4", "R0402", "R0603"], ["C12", "C0805", "C0603"], ["C6", "C0603", "C0402"]],
+    "merge": [["P2.2", "P2.3", "P2_HS_DM", "P2_HS_DP"], ["P3.1", "P4.1", "VBUS_OUT3", "VBUS_OUT4"]],
+    "split": [["P2.1", "U4.1", "VBUS_OUT2"]]
+  },
+  "Dogone23/FV1-Audio-Module": {
+    "remove": ["U2", "X1"],
+    "value": [["R1", "10kΩ", "1kΩ"], ["C3", "2.2nF", "22nF"]],
+    "pkg": [["C7", "C0805", "C0402"], ["R7", "R0603", "R0805"]],
+    "merge": [["H1.2", "H1.3", "L-INPUT", "R-INPUT"]],
+    "split": [["H1.5", "R5.2", "L-OUTPUT"]]
+  },
+  "cyberangel4869/PortableBlueToothKeyBoard": {
+    "remove": ["U1", "SW4"],
+    "value": [["R6", "5.1K", "51K"], ["C12", "100nF", "1uF"]],
+    "pkg": [["R5", "R0603", "R0402"], ["C10", "C0603", "C0805"]],
+    "merge": [["R1.2", "R2.2", "SCL", "SDA"]],
+    "split": [["SW1.2", "R4.1", "RST"]],
+    "cross": [["R25.1", "U2.2", "3V3"], ["SW3.C", "U2.1", "GND"]]
+  },
+  "939390259/Dual6S-PDB": {
+    "remove": ["D3", "L1", "J2"],
+    "value": [["R1", "120Ω", "12Ω"], ["EC1", "470uF", "47uF"], ["R4", "33kΩ", "3.3kΩ"]],
+    "pkg": [["C1", "C0805", "C0402"], ["C7", "C1206", "C0603"], ["R1", "R0603", "R1206"]],
+    "merge": [["J3.1", "J3.2", "CAN_H", "CAN_L"]],
+    "split": [["J10.2", "D3.1", "CAN_HOST_H"], ["J11.3", "D3.2", "CAN_HOST_L"]]
+  },
+  "qiao-bridge/almight-hub-2.0": {
+    "remove": ["U10", "U5"],
+    "value": [["X1", "12MHz", "16MHz"], ["C2", "20pF", "2pF"]],
+    "pkg": [["R2", "R0402", "R0805"], ["C4", "C0402", "C0603"]],
+    "merge": [["USB1.2", "USB1.3", "DN1", "DP1"]],
+    "split": [["H1.4", "U9.6", "TXD"]]
+  },
+  "lindong-wang/4310Driver": {
+    "remove": ["Q1", "U9", "D10"],
+    "value": [["R3", "120", "1200"], ["C1", "47uf", "4.7uf"], ["R25", "10", "100"]],
+    "pkg": [["R6", "R2512", "R1206"], ["R2", "R0603", "R0805"], ["C9", "C0603", "C0402"]],
+    "merge": [["U1.1", "U1.2", "USART_TX", "USART_RX"]],
+    "split": [["D4.1", "U9.6", "CAN_L"], ["D9.1", "R20.2", "GH_A"]]
+  },
+  "osean-li/isolate_xcanfd_pro": {
+    "remove": ["U2", "U5"],
+    "value": [["R8", "120Ω", "12Ω"], ["L1", "4.7uH", "47uH"]],
+    "pkg": [["R9", "R0805", "R0402"], ["C1", "C0603", "C1206"]],
+    "merge": [["U2.1", "U2.3", "GND", "ISO_GND"]],
+    "split": [["D4.1", "U3.7", "CANH1"]],
+    "cross": [
+      ["U5.5", "U1.18", "CAN1_RX"],
+      ["U5.3", "U1.19", "CAN1_TX"],
+      ["U5.6", "U1.21", "CAN2_RX"],
+      ["U5.4", "U1.20", "CAN2_TX"],
+      ["D6.3", "U1.43", "USBHS_DM"],
+      ["D6.1", "U1.44", "USBHS_DP"]
+    ]
+  },
+  "HwzLoveDz/can-isolator-hw": {
+    "remove": ["T1", "D1"],
+    "value": [["R1", "59Ω", "590Ω"], ["C3", "68pF", "680pF"]],
+    "pkg": [["R2", "R1210", "R0603"], ["C4", "C1206", "C0805"]],
+    "merge": [["H1.1", "H2.3", "GND1", "GND2"]],
+    "split": [["H1.5", "U2.3", "RXD"]]
+  }
+}

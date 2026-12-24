@@ -1,253 +1,1360 @@
 <!doctype html>
 <html lang="zh-CN">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  /><title>SchematicTest | 双网表审查</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: auto;
-      max-width: 1420px;
-      padding: 2vw 4vw;
-      background: #091522;
-      color: #ecf6ff;
-      font:
-        16px/1.6 "Microsoft YaHei",
-        sans-serif;
-      --ok: #67ecd7;
-      --bad: #ff9977;
-    }
-    header,
-    nav,
-    footer {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    header {
-      border-bottom: 1px solid #365064;
-      padding-bottom: 16px;
-    }
-    strong {
-      margin-right: auto;
-      font: 700 23px Arial;
-    }
-    a,
-    small {
-      color: #a2c5dc;
-    }
-    a {
-      text-underline-offset: 5px;
-    }
-    b {
-      color: var(--ok);
-    }
-    h1 {
-      font-size: clamp(30px, 4vw, 62px);
-      margin: 24px 0 14px;
-      letter-spacing: -0.04em;
-    }
-    button,
-    select {
-      font: inherit;
-      cursor: pointer;
-      background: #142c41;
-      color: inherit;
-      border: 1px solid #405871;
-      padding: 8px 17px;
-      border-radius: 6px;
-    }
-    button:hover,
-    button[aria-pressed="true"] {
-      background: #9bdfff;
-      color: #082035;
-    }
-    main {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 3vw;
-      margin: 24px 0;
-    }
-    article {
-      background: radial-gradient(ellipse at 50% 40%, #173954, #0c1e30 70%);
-      border: 1px solid #31495d;
-      border-radius: 16px;
-      padding: 16px;
-    }
-    svg {
-      width: 100%;
-      display: block;
-    }
-    svg text {
-      font:
-        bold 16px Consolas,
-        monospace;
-      fill: #f4faff;
-      text-anchor: middle;
-    }
-    .wire {
-      stroke-dasharray: 8 18;
-      animation: flow 1.6s linear infinite;
-    }
-    @keyframes flow {
-      to {
-        stroke-dashoffset: -52;
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SchematicTest · 双网表对照</title>
+    <style>
+      :root {
+        --ink: #132f43;
+        --muted: #556d7e;
+        --line: #d8e2e8;
+        --blue: #185fa4;
+        --ok: #06765e;
+        --bad: #bc3d24;
+        --mono: Consolas, "Cascadia Mono", monospace;
+        font:
+          15px/1.55 "Segoe UI",
+          "Microsoft YaHei UI",
+          "Microsoft YaHei",
+          sans-serif;
+        color: var(--ink);
+        background: #eef3f6;
       }
-    }
-    @media (prefers-reduced-motion: reduce) {
       * {
-        animation: none !important;
+        box-sizing: border-box;
       }
-    }
-    h2 {
-      margin: 0;
-      font-size: 30px;
-    }
-    p {
-      color: #c0d6e7;
-      margin: 10px 0;
-    }
-    code {
-      color: #ffd0a1;
-      overflow-wrap: anywhere;
-    }
-    summary {
-      cursor: pointer;
-    }
-    aside div {
-      display: flex;
-      justify-content: space-between;
-      border-bottom: 1px solid #294157;
-      padding: 6px 0;
-      font:
-        16px/1.5 Consolas,
-        monospace;
-    }
-    footer {
-      border-top: 1px solid #365064;
-      padding: 15px 0;
-    }
-    @media (max-width: 840px) {
-      main {
-        display: block;
+      body,
+      h1,
+      h2,
+      h3,
+      p,
+      pre,
+      dl,
+      dd {
+        margin: 0;
       }
-      aside {
-        margin-top: 16px;
+      [hidden] {
+        display: none !important;
       }
-      nav,
-      header {
-        gap: 8px;
+      button,
+      input,
+      select {
+        color: inherit;
+        font: inherit;
+        max-width: 100%;
+        min-width: 0;
+      }
+      button,
+      select,
+      input:not([type="file"]) {
+        background: #fff;
+        border: 1px solid #c4d2dc;
+        border-radius: 6px;
+        padding: 6px 12px;
+        min-height: 36px;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
       }
       button,
       select {
-        padding: 7px 10px;
+        font-weight: 600;
       }
-      article {
+      button:hover,
+      select:hover {
+        color: var(--blue);
+        border-color: currentColor;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 3px solid #3189d6;
+        outline-offset: 3px;
+      }
+      :any-link {
+        color: inherit;
+        text-underline-offset: 4px;
+      }
+      nav a {
+        text-decoration: none;
+      }
+      nav a:hover {
+        color: var(--blue);
+        text-decoration: underline;
+      }
+      .primary {
+        color: white;
+        background: var(--blue);
+        border-color: transparent;
+      }
+      .primary:hover {
+        background: #103f73;
+        color: white;
+      }
+      .plain {
+        background: none;
+        border: 0;
+        padding: 5px;
+        color: var(--muted);
+      }
+      .row,
+      header,
+      nav,
+      footer,
+      .title,
+      .filter,
+      .headline,
+      .legend,
+      .bar,
+      .pinset {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+      .row,
+      .headline,
+      .bar,
+      footer {
+        justify-content: space-between;
+      }
+      .wrap {
+        width: min(94%, 1450px);
+        margin: auto;
+      }
+      header {
+        padding: 14px 0;
+        gap: 22px;
+      }
+      .mast {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font:
+          bold 24px/1 "Segoe UI",
+          sans-serif;
+        letter-spacing: -0.8px;
+      }
+      .brand svg {
+        width: 34px;
+        height: 34px;
+      }
+      header nav {
+        margin-right: auto;
+        gap: 20px;
+        color: var(--muted);
+      }
+      header button,
+      .buttons button {
+        font-size: 14px;
+      }
+      .buttons {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .scenes {
+        margin: 18px 0;
+      }
+      #tabs {
+        gap: 4px;
+      }
+      #tabs button {
+        background: none;
+        border: 1px solid transparent;
+        color: var(--muted);
+        padding: 7px 15px;
+      }
+      #tabs button:hover {
+        color: var(--blue);
+      }
+      #tabs button[aria-pressed="true"] {
+        color: white;
+        background: var(--ink);
+      }
+      #play {
+        color: var(--blue);
+      }
+      .headline {
+        margin: 20px 0 23px;
+        gap: 12px;
+      }
+      h1 {
+        font-size: clamp(23px, 2.2vw, 36px);
+        line-height: 1.3;
+        letter-spacing: -0.035em;
+      }
+      h2 {
+        font-size: 19px;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      .title {
+        margin-bottom: 7px;
+      }
+      #state {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 16px;
+        font-weight: 700;
+        background: #daf1ea;
+        color: var(--ok);
+        padding: 4px 10px;
+        border-radius: 5px;
+      }
+      #state.bad {
+        background: #ffe3d9;
+        color: #a23118;
+      }
+      #subtitle,
+      small,
+      footer {
+        color: var(--muted);
+      }
+      #subtitle {
+        overflow-wrap: anywhere;
+      }
+      #meter {
+        flex: 0 1 300px;
+        font-size: 14px;
+      }
+      #bar {
+        display: flex;
+        height: 9px;
+        gap: 2px;
+        margin: 9px 0;
+        border-radius: 3px;
+        overflow: hidden;
+        background: #cddbe4;
+      }
+      #bar span {
+        background: #188777;
+      }
+      #bar span.bad {
+        background: var(--bad);
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1.9fr) minmax(355px, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+      main > * {
+        min-width: 0;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: white;
+        overflow: hidden;
+      }
+      #sheet {
+        background: #112e44;
+        color: #f3f8fc;
+      }
+      #toolbar,
+      .legend {
+        padding: 12px 19px;
+      }
+      #toolbar button,
+      #toolbar select {
+        color: #f5fafd;
+        background: #1b405b;
+        border-color: #507288;
+        padding: 5px 10px;
+        min-height: 34px;
+      }
+      #toolbar select {
+        font: 600 16px var(--mono);
+        max-width: 155px;
+      }
+      #toolbar .filter {
+        gap: 7px;
+      }
+      #toolbar small,
+      .legend {
+        color: #bed0dc;
+      }
+      .legend {
+        font-size: 13px;
+        border-top: 1px solid #345064;
+        gap: 9px 18px;
+      }
+      .legend span:last-child {
+        margin-left: auto;
+      }
+      .dot {
+        display: inline-block;
+        vertical-align: 2px;
+        width: 16px;
+        border-top: 3px solid #78ebda;
+        margin-right: 5px;
+      }
+      .ghost {
+        border-top: 3px dashed #ffa780;
+      }
+      #map {
+        display: block;
+        width: 100%;
+        background:
+          radial-gradient(circle, #305066 1px, transparent 1.2px) center/16px 16px,
+          #0b2539;
+        border-top: 1px solid #345064;
+      }
+      #map text {
+        font: 600 15px var(--mono);
+        text-anchor: middle;
+        pointer-events: none;
+        fill: currentColor;
+      }
+      #map .ref {
+        font-size: 19px;
+        font-weight: bold;
+      }
+      #map .note {
+        font: 13px var(--mono);
+      }
+      #map [role="button"] {
+        cursor: pointer;
+      }
+      #map [role="button"]:hover .target,
+      #map [role="button"]:focus-visible .target {
+        stroke: white;
+        stroke-width: 2;
+      }
+      #map [role="button"]:focus-visible {
+        outline: 0;
+      }
+      #inspect {
+        padding: 16px 20px;
+      }
+      #inspect h2 {
+        font: bold 20px var(--mono);
+      }
+      #inspect p {
+        font-size: 14px;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      #inspect .row {
+        gap: 8px;
+        margin-bottom: 5px;
+      }
+      #inspect .pinset {
+        max-height: 140px;
+        overflow: auto;
+        gap: 6px;
+        padding: 5px;
+        margin: 5px -5px -5px;
+      }
+      .pinset button,
+      .pinset span {
+        padding: 4px 9px;
+        font: 14px var(--mono);
+        background: #eff5f9;
+        border-radius: 4px;
+        overflow-wrap: anywhere;
+        min-height: 28px;
+        border-color: transparent;
+      }
+      .pinset button[aria-pressed="true"] {
+        color: #016452;
+        border-color: #72bfaf;
+        background: #e0f6f0;
+      }
+      #changes {
+        padding: 0 20px;
+        border-top: 1px solid var(--line);
+      }
+      #changes summary {
+        padding: 13px 0;
+        font-weight: 600;
+      }
+      #changeList {
+        max-height: 250px;
+        overflow: auto;
+        margin-bottom: 10px;
+        font-size: 14px;
+      }
+      #changeList p {
+        padding-bottom: 6px;
+      }
+      #changeList button {
+        font: 600 14px var(--mono);
+        color: var(--blue);
+        margin-right: 7px;
+      }
+      aside {
+        display: flex;
+        flex-direction: column;
+      }
+      aside .bar {
+        padding: 16px 18px 12px;
+        gap: 8px;
+      }
+      #filters {
+        gap: 5px;
+        padding: 0 16px 10px;
+      }
+      #filters button {
+        padding: 4px 9px;
+        min-height: 31px;
+        font-size: 14px;
+        color: var(--muted);
+        border-color: transparent;
+      }
+      #filters button[aria-pressed="true"] {
+        background: #e4eef8;
+        color: #124e84;
+      }
+      #search {
+        width: calc(100% - 34px);
+        margin: 0 17px 10px;
+        font-size: 14px;
+        font-weight: 400;
+      }
+      #list {
+        border-top: 1px solid var(--line);
+        overflow: auto;
+        overscroll-behavior: contain;
+        max-height: 580px;
+      }
+      #list details {
+        border-bottom: 1px solid #e3ebf0;
+      }
+      #list details:last-child {
+        border-bottom: 0;
+      }
+      #list details[open] {
+        background: #f2f7fb;
+        box-shadow: inset 3px 0 var(--blue);
+      }
+      #list summary {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        list-style: none;
+        padding: 12px 18px;
+        min-height: 47px;
+      }
+      #list summary:hover {
+        background: #edf6fb;
+      }
+      #list summary:focus-visible {
+        outline-offset: -3px;
+      }
+      #list summary::-webkit-details-marker {
+        display: none;
+      }
+      #list summary:after {
+        content: "＋";
+        font-weight: 600;
+        color: #687f91;
+      }
+      #list details[open] > summary:after {
+        content: "－";
+      }
+      #list summary b {
+        font: 700 16px var(--mono);
+        flex: 1;
+      }
+      #list summary small {
+        font-size: 13px;
+      }
+      .success {
+        color: var(--ok);
+      }
+      .error {
+        color: var(--bad);
+      }
+      .symbol {
+        display: grid;
+        place-items: center;
+        border: 1.5px solid currentColor;
+        border-radius: 50%;
+        width: 17px;
+        height: 17px;
+        flex: none;
+        font: bold 14px/1 Arial;
+      }
+      .proof {
+        padding: 0 18px 14px;
+        font-size: 14px;
+      }
+      .proof dl {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 6px 16px;
+        margin: 10px 0;
+      }
+      .proof dt {
+        color: var(--muted);
+      }
+      .proof dd {
+        font-weight: 600;
+      }
+      .proof .pinset {
+        gap: 6px;
+        margin-bottom: 8px;
+        max-height: 120px;
+        overflow: auto;
+        padding: 4px;
+      }
+      .proof .pinset button {
+        background: white;
+        border-color: #c4d8e7;
+        min-height: 30px;
+      }
+      .proof .pinset button[aria-pressed="true"] {
+        color: var(--blue);
+        border-color: currentColor;
+        background: #e1effd;
+      }
+      .proof button.plain {
+        color: var(--blue);
+        padding: 2px;
+        font-size: 13px;
+        min-height: 24px;
+      }
+      .proof pre {
+        white-space: pre-wrap;
+        font: 13px/1.5 var(--mono);
+        background: #fff;
+        padding: 10px;
+        max-height: 225px;
+        overflow: auto;
+      }
+      #list > p {
+        padding: 14px 20px;
+        color: var(--muted);
+      }
+      #more {
+        margin: 10px;
+      }
+      main,
+      dialog,
+      .headline {
+        overflow-wrap: anywhere;
+      }
+      footer {
+        font-size: 13px;
+        margin: 20px 0;
+      }
+      dialog {
+        padding: 24px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        width: min(92%, 530px);
+      }
+      dialog::backdrop {
+        background: #061c2bb3;
+      }
+      dialog p {
+        margin: 10px 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      dialog label {
+        display: block;
+        font-weight: 600;
+        margin: 14px 0;
+      }
+      dialog input,
+      dialog select {
+        display: block;
+        width: 100%;
+        font-size: 14px;
+        margin-top: 4px;
+        font-weight: 400;
+      }
+      dialog input::file-selector-button {
         padding: 6px;
+        margin-right: 10px;
+        cursor: pointer;
       }
-      body {
-        padding: 16px;
+      dialog .buttons {
+        justify-content: end;
+        margin-top: 20px;
       }
-    }
-  </style>
-  <header>
-    <strong><b>▰ ▰</b> SchematicTest</strong
-    ><a href="index.html">原理图实验室</a><a href="watch.html">一分钟演示</a
-    ><a href="bench/README.md">模型记录</a>
-  </header>
-  <h1>改了原理图，<b>板子跟上了吗？</b></h1>
-  <nav id="tabs"></nav>
-  <main>
-    <article>
-      <header>
-        <strong>PCB</strong
-        ><label
-          >追踪网络
-          <select id="net"></select
-        ></label>
+      @media (max-width: 1020px) {
+        main {
+          grid-template-columns: minmax(0, 1.5fr) minmax(312px, 1fr);
+          gap: 12px;
+        }
+        #toolbar {
+          gap: 8px;
+        }
+        #toolbar select {
+          max-width: 115px;
+        }
+        header,
+        header nav {
+          gap: 12px;
+        }
+        #meter {
+          flex-basis: 230px;
+        }
+        #list summary small {
+          max-width: 80px;
+        }
+      }
+      @media (max-width: 840px) {
+        .wrap {
+          width: min(94%, 680px);
+        }
+        main {
+          display: flex;
+          flex-direction: column;
+        }
+        main > * {
+          width: 100%;
+        }
+        #meter {
+          flex-basis: 100%;
+        }
+        #bar {
+          height: 6px;
+          margin: 6px 0;
+        }
+        .headline {
+          margin: 13px 0;
+        }
+        header nav {
+          font-size: 14px;
+        }
+        .scenes {
+          gap: 6px;
+          margin: 12px 0;
+        }
+        #tabs button {
+          padding: 5px 8px;
+          font-size: 14px;
+        }
+        #toolbar,
+        .legend,
+        #inspect {
+          padding: 11px 14px;
+        }
+        .legend span:last-child {
+          margin-left: 0;
+        }
+        #list {
+          max-height: 76vh;
+        }
+      }
+      @media (max-width: 500px) {
+        header {
+          gap: 8px;
+          padding: 12px 0;
+        }
+        header nav {
+          margin-left: auto;
+          margin-right: 0;
+        }
+        .brand {
+          font-size: 20px;
+          gap: 5px;
+        }
+        header .buttons {
+          width: 100%;
+        }
+        header button {
+          flex: auto;
+          padding: 4px 5px;
+        }
+        .brand svg {
+          width: 27px;
+          height: 27px;
+        }
+        #tabs {
+          gap: 3px;
+        }
+        #tabs button {
+          font-size: 13px;
+          padding: 5px;
+        }
+        #toolbar,
+        .legend {
+          font-size: 13px;
+          gap: 7px 10px;
+        }
+        #toolbar select {
+          max-width: 100px;
+          padding: 4px;
+        }
+        .headline {
+          font-size: 14px;
+        }
+        #state {
+          font-size: 14px;
+        }
+        h1 {
+          font-size: 21px;
+        }
+        #inspect h2 {
+          font-size: 18px;
+        }
+        .title {
+          gap: 8px;
+        }
+      }
+    </style>
+    <style>
+      #toolbar button[aria-pressed="true"] {
+        background: #78ebda;
+        border-color: #78ebda;
+        color: #0b2539;
+      }
+      #toolbar select {
+        min-width: 83px;
+      }
+      #toolbar button {
+        min-width: 72px;
+      }
+      #toolbar button:hover {
+        border-color: #e6f7ff;
+      }
+      #map .target {
+        stroke-width: 1.5;
+      }
+      #map [aria-pressed="true"] .target {
+        stroke-width: 2.5;
+      }
+      #pads {
+        padding: 12px 20px;
+        border-bottom: 1px solid var(--line);
+        max-height: 132px;
+        overflow: auto;
+      }
+      #pads button {
+        cursor: pointer;
+        color: var(--blue);
+        background: none;
+        border: none;
+        padding: 4px 5px;
+        font: 600 15px var(--mono);
+        min-height: 28px;
+      }
+      #pads button:hover,
+      #pads button[aria-pressed="true"] {
+        text-decoration: underline;
+        background: #ebf2f8;
+      }
+      #pads strong {
+        padding-right: 8px;
+      }
+      .legend .key {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        border: 2px solid #ffa780;
+        vertical-align: -1px;
+        margin-right: 6px;
+      }
+      .legend .pad {
+        height: 11px;
+        width: 6px;
+        border: 0;
+        border-radius: 1px;
+        background: #ffdb74;
+      }
+      .stats {
+        font-size: 15px;
+      }
+      .stats strong {
+        font-size: 20px;
+      }
+      .stats p {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: left;
+        font-size: 14px;
+      }
+      td,
+      th {
+        padding: 8px 4px;
+        border-bottom: 1px solid var(--line);
+      }
+      td:last-child,
+      th:last-child {
+        text-align: right;
+      }
+      th {
+        color: var(--muted);
+        font-weight: 500;
+      }
+      td {
+        font: 15px/1.5 var(--mono);
+      }
+      #delta td {
+        font-family: inherit;
+      }
+      #delta button {
+        padding: 3px 6px;
+        min-height: 28px;
+        color: var(--blue);
+        font: 600 15px var(--mono);
+      }
+      #delta small {
+        display: inline-block;
+        font-size: 14px;
+        color: var(--muted);
+        margin-left: 5px;
+      }
+      #delta tr.selected {
+        background: #eff5f9;
+      }
+      #count {
+        margin-top: 15px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      #fails {
+        font: 14px/1.7 var(--mono);
+        padding-top: 8px;
+      }
+      #truth {
+        color: var(--blue);
+        font-weight: 600;
+      }
+      #votes td {
+        font-size: 14px;
+      }
+      .section {
+        padding: 16px 20px;
+      }
+      .section .bar {
+        padding: 0;
+        margin-bottom: 8px;
+      }
+      .section + .section {
+        border-top: 1px solid var(--line);
+      }
+      .section p {
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      header nav:last-child {
+        margin-right: 0;
+      }
+      header a[download]::before {
+        content: "↓ ";
+        color: var(--blue);
+        font-weight: bold;
+      }
+      #votes tbody tr:last-child td {
+        border: none;
+      }
+      .section a {
+        color: var(--blue);
+        margin-left: 6px;
+      }
+      @media (max-width: 1100px) {
+        main {
+          grid-template-columns: minmax(0, 1.45fr) minmax(355px, 1fr);
+        }
+        .section {
+          padding: 14px;
+        }
+        #votes td {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 840px) {
+        .stats {
+          display: flex;
+          align-items: center;
+          gap: 8px 18px;
+          flex-wrap: wrap;
+        }
+        .stats strong {
+          font-size: 17px;
+        }
+        .legend span:last-child {
+          margin-left: 0;
+        }
+        #toolbar button {
+          min-width: 52px;
+        }
+      }
+      @media (max-width: 400px) {
+        .section {
+          padding: 12px;
+        }
+        .section td,
+        .section th {
+          font-size: 13px;
+          padding: 7px 2px;
+        }
+        #votes td {
+          font-size: 12px;
+        }
+        #toolbar button {
+          padding: 4px 6px;
+        }
+        #toolbar .filter {
+          gap: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mast">
+      <header class="wrap">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="#112e44" />
+            <path
+              d="M6 12 H15 M21 12 H30 M15 6 V18 M21 6 V18 M11 25 L16 30 L26 20"
+              stroke="#78ebda"
+              fill="none"
+              stroke-width="2.5"
+            />
+          </svg>
+          SchematicTest
+        </div>
+        <nav aria-label="作品">
+          <a href="index.html">原理图实验室</a>
+          <a href="watch.html">演示视频</a>
+        </nav>
+        <nav aria-label="案例数据">
+          <a href="examples/board.net" download>原理图网表</a>
+          <a href="examples/pcb.json" download>PCB 网表</a>
+        </nav>
       </header>
-      <svg
-        viewBox="0 0 720 430"
-        id="map"
-        role="img"
-        aria-label="按位号排列的 PCB 网表，金色表示选中网络的引脚，橙框标注差异"
-      ></svg>
-      <small
-        >嘉立创 EDA 导出 · 45 个器件 / 139 个引脚记录 ·
-        逻辑示意，位置与连线不代表实际布线</small
-      >
-      <p id="pads"></p>
-    </article>
-    <aside aria-live="polite">
-      <h2 id="status"></h2>
-      <p id="message"></p>
-      <section id="delta"></section>
-      <details open>
-        <summary id="count"></summary>
-        <code id="fails"></code>
-      </details>
-      <h3>同一份报告，模型怎么判？</h3>
-      <section id="votes"></section>
-      <p id="truth"></p>
-      <small>本地推理记录回放。模型只做分类，不参与放行。</small>
-    </aside>
-  </main>
-  <footer>
-    #嘉立创EDA AI生态热身赛 <a href="examples/pcb.json">PCB 网表</a
-    ><a href="bench/corpus.md">十板复测</a
-    ><a href="https://github.com/WuXiaoMuer/SchematicTest">源码与复现</a>
-  </footer>
-  <script>
-    const {cases,pcb,total}={"cases":[{"diff":[],"failed":[],"ran":0,"models":[["gemma3:1b","MISSING"],["llama3.2:1b","MISSING"],["qwen2.5:0.5b","PASS"],["smollm2:360m","MISSING"]]},{"diff":[["C2","缺件","100nF"]],"failed":["VBUS.BYPASS","USB.FEED","C2.exists","C2.value","C2.pkg","C2.pinmap"],"ran":6,"models":[["gemma3:1b","MISSING"],["llama3.2:1b","MISSING"],["qwen2.5:0.5b","PASS"],["smollm2:360m","MISSING"]]},{"diff":[["R2.1","CC1","CC2"]],"failed":["CC.ISOLATION","R2.pinmap"],"ran":5,"models":[["gemma3:1b","PASS"],["llama3.2:1b","MISSING"],["qwen2.5:0.5b","PASS"],["smollm2:360m","MISSING"]]},{"diff":[["C1","C0402","C0805"],["R1","51k","5.1k"]],"failed":["C1.pkg","R1.value"],"ran":10,"models":[["gemma3:1b","MISSING"],["llama3.2:1b","MISSING"],["qwen2.5:0.5b","MISSING"],["smollm2:360m","MISSING"]]}],"pcb":{"C1":{"value":"10uF","pkg":"C0805","pins":{"1":"GND","2":"VBUS"},"source":{}},"C2":{"value":"100nF","pkg":"C0603","pins":{"1":"VBUS","2":"GND"},"source":{}},"C3":{"value":"100nF","pkg":"C0603","pins":{"1":"VDDW","2":"B-"},"source":{}},"C4":{"value":"10uF","pkg":"C0805","pins":{"1":"VBAT","2":"GND"},"source":{}},"C5":{"value":"2.2uF","pkg":"C0603","pins":{"1":"N2","2":"GND"},"source":{}},"C6":{"value":"470uF","pkg":"CAP-SMD_L7.3-W4.3-FD","pins":{"1":"TRI","2":"GND"},"source":{}},"C7":{"value":"100nF","pkg":"C0603","pins":{"1":"N3","2":"GND"},"source":{}},"C8":{"value":"100nF","pkg":"C0603","pins":{"1":"VDD","2":"GND"},"source":{}},"C9":{"value":"100nF","pkg":"C0603","pins":{"1":"N5","2":"GND"},"source":{}},"D1":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDRA","2":"CHRG"},"source":{}},"D2":{"value":"GREEN","pkg":"LED0603-RD","pins":{"1":"STDBY","2":"LEDGA"},"source":{}},"D3":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA1","2":"LEDK"},"source":{}},"D4":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA2","2":"LEDK"},"source":{}},"D5":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA3","2":"LEDK"},"source":{}},"D6":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA4","2":"LEDK"},"source":{}},"J1":{"value":"TypeC-16P","pkg":"USB-C-SMD_GT-USB-7010E","pins":{"1":"GND","2":"GND","3":"GND","4":"GND","A1B12":"GND","A4B9":"VBUS","A5":"CC1","A6":"","A7":"","A8":"","B1A12":"GND","B4A9":"VBUS","B5":"CC2","B6":"","B7":"","B8":""},"source":{}},"J2":{"value":"BAT","pkg":"HDR-TH_2P-P2.54-V-M","pins":{"1":"VBAT","2":"B-"},"source":{}},"Q1":{"value":"8205A","pkg":"TSSOP-8_L4.4-W3.0-P0.65-LS6.4-BL","pins":{"1":"DMID","2":"B-","3":"B-","4":"G1","5":"G2","6":"GND","7":"GND","8":"DMID"},"source":{}},"Q2":{"value":"AO3400","pkg":"SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BL-2","pins":{"1":"GATE","2":"GND","3":"LEDK"},"source":{}},"R1":{"value":"5.1k","pkg":"R0603","pins":{"1":"CC1","2":"GND"},"source":{}},"R10":{"value":"2.4k","pkg":"R0603","pins":{"1":"SLOW","2":"TRI"},"source":{}},"R11":{"value":"100R","pkg":"R0603","pins":{"1":"BUF","2":"CV"},"source":{}},"R12":{"value":"10k","pkg":"R0603","pins":{"1":"VDD","2":"N4"},"source":{}},"R13":{"value":"10k","pkg":"R0603","pins":{"1":"N4","2":"N3"},"source":{}},"R14":{"value":"100R","pkg":"R0603","pins":{"1":"PWM","2":"GATE"},"source":{}},"R15":{"value":"100k","pkg":"R0603","pins":{"1":"GATE","2":"GND"},"source":{}},"R16":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA1"},"source":{}},"R17":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA2"},"source":{}},"R18":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA3"},"source":{}},"R19":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA4"},"source":{}},"R2":{"value":"5.1k","pkg":"R0603","pins":{"1":"CC2","2":"GND"},"source":{}},"R20":{"value":"100k","pkg":"R0603","pins":{"1":"TRI","2":"INP"},"source":{}},"R21":{"value":"10k","pkg":"R0603","pins":{"1":"INP","2":"GND"},"source":{}},"R3":{"value":"2.4k","pkg":"R0603","pins":{"1":"GND","2":"PROG"},"source":{}},"R4":{"value":"1k","pkg":"R0603","pins":{"1":"VBUS","2":"LEDRA"},"source":{}},"R5":{"value":"1k","pkg":"R0603","pins":{"1":"VBUS","2":"LEDGA"},"source":{}},"R6":{"value":"100R","pkg":"R0603","pins":{"1":"VDDW","2":"VBAT"},"source":{}},"R7":{"value":"1k","pkg":"R0603","pins":{"1":"CS","2":"GND"},"source":{}},"R8":{"value":"1M","pkg":"R0603","pins":{"1":"VDD","2":"N1"},"source":{}},"R9":{"value":"1M","pkg":"R0603","pins":{"1":"N1","2":"N2"},"source":{}},"SW1":{"value":"POWER","pkg":"SW-TH_MSK12C02","pins":{"1":"VDD","2":"VBAT","3":"","4":""},"source":{}},"U1":{"value":"TP4056","pkg":"ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP","pins":{"1":"GND","2":"PROG","3":"GND","4":"VBUS","5":"VBAT","6":"STDBY","7":"CHRG","8":"VBUS","9":"GND"},"source":{}},"U2":{"value":"DW01A","pkg":"SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL","pins":{"1":"G1","2":"CS","3":"G2","4":"","5":"VDDW","6":"B-"},"source":{}},"U3":{"value":"TLC556","pkg":"SOIC-14_L8.7-W3.9-P1.27-LS6.0-BL","pins":{"1":"N1","2":"N2","3":"N5","4":"VDD","5":"SLOW","6":"N2","7":"GND","8":"N3","9":"PWM","10":"VDD","11":"CV","12":"N3","13":"N4","14":"VDD"},"source":{}},"U4":{"value":"TLV9001","pkg":"SOT-23-5_L2.9-W1.6-P0.95-LS2.8-TL","pins":{"1":"BUF","2":"GND","3":"INP","4":"BUF","5":"VDD"},"source":{}}},"total":183}, $=id=>document.getElementById(id)
-    const nets=[...new Set(Object.values(pcb).flatMap(c=>Object.values(c.pins)))].filter(Boolean).sort()
-    nets.forEach(n=>$('net').add(new Option(n,n)))
-    let current=1,timer
-    function draw(){
-    const n=$('net').value, pads=[],hot=[],diff=cases[current].diff
-    let chips=''
-    Object.entries(pcb).forEach(([ref,c],i)=>{
-    const x=48+i%9*78,y=50+Math.floor(i/9)*81, pins=Object.entries(c.pins),active=pins.some(p=>p[1]===n),bad=diff.some(d=>d[0].split('.')[0]===ref)
-    if(active)hot.push([x,y])
-    chips+='<g transform="translate('+x+' '+y+')"><rect x="-32" y="-25" width="64" height="50" rx="7" fill="'+(bad?'#692e29':active?'#165454':'#112638')+'" stroke="'+(bad?'#ff9977':active?'#67ecd7':'#365269')+'" stroke-width="'+(bad?3:1)+'"/><text y="5">'+ref+'</text>'
-    pins.forEach(([pin,v],j)=>{
-    if(v===n)pads.push(ref+'.'+pin)
-    const k=Math.ceil(pins.length/2)
-    chips+='<rect x="'+((j%k-(k-1)/2)*Math.min(10,54/k)-2)+'" y="'+(j<k?-29:21)+'" width="4" height="8" rx="1" fill="'+(v===n?'#ffda7d':'#738898')+'"/>'
-    })
-    chips+='</g>'
-    })
-    const path=hot.map(([x,y])=>'M'+x+' '+y+'v36H6').join('')+'M6 86V410'
-    $('map').innerHTML='<path d="'+path+'" fill="none" stroke="#336776" stroke-width="3"/><path class="wire" d="'+path+'" stroke="#69e9dd" stroke-width="2" fill="none"/>'+chips
-    $('pads').textContent=n+'  /  '+pads.join(' · ')
-    }
-    function show(i){
-    current=i
-    const r=cases[i]
-    Array.from($('tabs').children).slice(0,4).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
-    $('status').textContent=r.failed.length?'拦截 · '+r.failed.length+' 条失败':'通过 · '+total+' 条'
-    $('status').style.color=r.failed.length?'var(--bad)':'var(--ok)'
-    $('message').textContent=['原理图和 PCB 基准网表一致。','PCB 仍保留 C2。原理图中 VBUS 对地电容只剩一只，低于两只的要求。','R2 的 1 脚改接 CC1，两个配置通道失去隔离。','R1 阻值变为十倍，C1 的封装与板上焊盘不符。'][i]
-    $('delta').replaceChildren()
-    function row(id,a,b){const d=document.createElement('div'),s=document.createElement('span');s.textContent=b;d.append(a,s);$(id).append(d)}
-    if(r.diff.length)row('delta','位号','原理图 / PCB')
-    r.diff.forEach(([ref,a,b])=>row('delta',ref,a+' / '+b))
-    $('count').textContent='本轮执行 '+r.ran+' / '+total+' 条'
-    $('fails').textContent=r.failed.join(' · ')
-    $('votes').replaceChildren()
-    r.models.forEach(m=>row('votes',...m))
-    $('truth').textContent='预期分类  '+['PASS','MISSING','SHORT','BOM'][i]
-    $('net').value=i===2?'CC2':'VBUS'
-    draw()
-    }
-    function stop(){clearInterval(timer);timer=null;$('tabs').lastChild.textContent='▶ 自动演示'}
-    ;['基准复核','拆除 C2','合并 CC','替换物料','▶ 自动演示'].forEach((t,i)=>{
-    const b=document.createElement('button');b.textContent=t;$('tabs').append(b)
-    b.onclick=()=>{if(i<4){stop();show(i)}else if(timer)stop();else{show(0);timer=setInterval(()=>show((current+1)%4),4500);b.textContent='Ⅱ 暂停'}}
-    })
-    $('net').onchange=()=>{stop();draw()};show(1)
-  </script>
+    </div>
+    <div class="wrap">
+      <div class="row scenes">
+        <nav id="tabs" aria-label="改版场景"></nav>
+        <button class="plain" id="play">▶ 自动演示</button>
+      </div>
+      <div class="headline" aria-live="polite">
+        <div>
+          <div class="title">
+            <span id="state"></span>
+            <h1 id="status"></h1>
+          </div>
+          <p id="subtitle"></p>
+        </div>
+        <div class="stats">
+          <strong id="summary"></strong>
+          <p id="gate"></p>
+        </div>
+      </div>
+      <main>
+        <article>
+          <div id="sheet">
+            <div id="toolbar" class="bar">
+              <div class="filter">
+                <button id="board">PCB</button>
+                <button id="schematic">原理图</button>
+              </div>
+              <small id="size"></small>
+              <label class="filter">
+                追踪网络
+                <select id="net"></select>
+              </label>
+            </div>
+            <svg id="map" role="group" aria-label="网表引脚索引，点击位号查看信息"></svg>
+            <div class="legend">
+              <span>
+                <i class="key pad"></i>
+                选中网络的引脚
+              </span>
+              <span>
+                <i class="key"></i>
+                网表差异
+              </span>
+              <span>按位号排列，连线与位置仅作示意</span>
+            </div>
+          </div>
+          <div id="pads"></div>
+          <div id="inspect"></div>
+        </article>
+        <aside>
+          <section class="section">
+            <div class="bar">
+              <h2>双网表差异</h2>
+              <small id="amount"></small>
+            </div>
+            <table id="delta">
+              <thead>
+                <tr>
+                  <th>位号与属性</th>
+                  <th>原理图</th>
+                  <th>PCB</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <p id="aligned">位号、参数、封装和引脚连接一致。</p>
+            <details open>
+              <summary id="count"></summary>
+              <div id="fails"></div>
+            </details>
+          </section>
+          <section class="section">
+            <div class="bar">
+              <h2>模型分类回放</h2>
+              <span id="truth"></span>
+            </div>
+            <table id="votes">
+              <thead>
+                <tr>
+                  <th>模型</th>
+                  <th>分类</th>
+                  <th title="输入与输出 Token 总数">Token</th>
+                  <th>耗时 ms</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <p id="message"></p>
+            <p>
+              模型仅对失败报告分类。放行依据为电气断言。
+              <a href="https://github.com/WuXiaoMuer/SchematicTest/blob/main/bench/README.md">实测记录</a>
+            </p>
+          </section>
+        </aside>
+      </main>
+      <footer>
+        <span>#嘉立创EDA AI生态热身赛</span>
+        <nav>
+          <a href="https://github.com/WuXiaoMuer/SchematicTest/blob/main/bench/corpus.md">十板复测</a>
+          <a href="https://github.com/WuXiaoMuer/SchematicTest">源码与复现</a>
+        </nav>
+      </footer>
+    </div>
+    <script id="data" type="application/json">
+      {"cases":[{"label":"基准复核","expected":"PASS","net":"VBUS","title":"原理图与 PCB 网表一致","message":"两份网表来自同一呼吸灯工程的独立导出。","changes":[],"votes":[{"model":"gemma3:1b","answer":"MISSING","ms":4150,"inputTokens":57,"outputTokens":5},{"model":"llama3.2:1b","answer":"MISSING","ms":5194,"inputTokens":71,"outputTokens":5},{"model":"qwen2.5:0.5b","answer":"PASS","ms":3354,"inputTokens":75,"outputTokens":4},{"model":"smollm2:360m","answer":"MISSING","ms":8715,"inputTokens":83,"outputTokens":6}],"parts":{"C1":{"value":"10uF","pkg":"C0805","pins":{"1":"GND","2":"VBUS"},"source":{"id":"a5308c6df4144f3d","page":"P1","x":270,"y":740}},"C2":{"value":"100nF","pkg":"C0603","pins":{"1":"VBUS","2":"GND"},"source":{"id":"fafe8ba931ace626","page":"P1","x":450,"y":740}},"C3":{"value":"100nF","pkg":"C0603","pins":{"1":"VDDW","2":"B-"},"source":{"id":"9b1b1339d09d7155","page":"P1","x":835,"y":500}},"C4":{"value":"10uF","pkg":"C0805","pins":{"1":"VBAT","2":"GND"},"source":{"id":"464bddfa71ac4ef2","page":"P1","x":190,"y":500}},"C5":{"value":"2.2uF","pkg":"C0603","pins":{"1":"N2","2":"GND"},"source":{"id":"78b27d44446ccfda","page":"P1","x":415,"y":400}},"C6":{"value":"470uF","pkg":"CAP-SMD_L7.3-W4.3-FD","pins":{"1":"TRI","2":"GND"},"source":{"id":"7bb518673a0aba0c","page":"P1","x":300,"y":240}},"C7":{"value":"100nF","pkg":"C0603","pins":{"1":"N3","2":"GND"},"source":{"id":"e49722f5da06442b","page":"P1","x":800,"y":400}},"C8":{"value":"100nF","pkg":"C0603","pins":{"1":"VDD","2":"GND"},"source":{"id":"80d2b20375657e39","page":"P1","x":620,"y":330}},"C9":{"value":"100nF","pkg":"C0603","pins":{"1":"N5","2":"GND"},"source":{"id":"aee41cd203cfe295","page":"P1","x":200,"y":330}},"D1":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDRA","2":"CHRG"},"source":{"id":"6c1fcf46a716e998","page":"P1","x":730,"y":700}},"D2":{"value":"GREEN","pkg":"LED0603-RD","pins":{"1":"STDBY","2":"LEDGA"},"source":{"id":"f8d914bbac16d2a8","page":"P1","x":730,"y":640}},"D3":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA1","2":"LEDK"},"source":{"id":"709b9ee10015ab5c","page":"P1","x":1040,"y":420}},"D4":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA2","2":"LEDK"},"source":{"id":"236e91cfa2bd2447","page":"P1","x":1040,"y":380}},"D5":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA3","2":"LEDK"},"source":{"id":"2bb69508224f5757","page":"P1","x":1040,"y":340}},"D6":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA4","2":"LEDK"},"source":{"id":"4c8f8bb554c4d408","page":"P1","x":1040,"y":300}},"J1":{"value":"TypeC-16P","pkg":"USB-C-SMD_GT-USB-7010E","pins":{"1":"GND","2":"GND","3":"GND","4":"GND","A1B12":"GND","A4B9":"VBUS","A5":"CC1","A6":"","A7":"","A8":"","B1A12":"GND","B4A9":"VBUS","B5":"CC2","B6":"","B7":"","B8":""},"source":{"id":"04d3684af7de2b83","page":"P1","x":150,"y":660}},"J2":{"value":"BAT","pkg":"HDR-TH_2P-P2.54-V-M","pins":{"1":"VBAT","2":"B-"},"source":{"id":"13437bf954bd32f7","page":"P1","x":100,"y":500}},"Q1":{"value":"8205A","pkg":"TSSOP-8_L4.4-W3.0-P0.65-LS6.4-BL","pins":{"1":"DMID","2":"B-","3":"B-","4":"G1","5":"G2","6":"GND","7":"GND","8":"DMID"},"source":{"id":"8602a6bb71ffc955","page":"P1","x":955,"y":500}},"Q2":{"value":"AO3400","pkg":"SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BL-2","pins":{"1":"GATE","2":"GND","3":"LEDK"},"source":{"id":"c7e3d7b5be119cf3","page":"P1","x":850,"y":260}},"R1":{"value":"5.1k","pkg":"R0603","pins":{"1":"CC1","2":"GND"},"source":{"id":"fbc2b550d07bd991","page":"P1","x":60,"y":780}},"R10":{"value":"2.4k","pkg":"R0603","pins":{"1":"SLOW","2":"TRI"},"source":{"id":"4eb442917bc81e17","page":"P1","x":180,"y":240}},"R11":{"value":"100R","pkg":"R0603","pins":{"1":"BUF","2":"CV"},"source":{"id":"24a6ddd5f56c2295","page":"P1","x":690,"y":240}},"R12":{"value":"10k","pkg":"R0603","pins":{"1":"VDD","2":"N4"},"source":{"id":"9c0e1e3439717690","page":"P1","x":580,"y":400}},"R13":{"value":"10k","pkg":"R0603","pins":{"1":"N4","2":"N3"},"source":{"id":"94e8b07cfd150414","page":"P1","x":690,"y":400}},"R14":{"value":"100R","pkg":"R0603","pins":{"1":"PWM","2":"GATE"},"source":{"id":"1bd6a253e05d098c","page":"P1","x":780,"y":260}},"R15":{"value":"100k","pkg":"R0603","pins":{"1":"GATE","2":"GND"},"source":{"id":"abd72e792dbfbc2c","page":"P1","x":780,"y":320}},"R16":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA1"},"source":{"id":"8c5c404a28b102aa","page":"P1","x":940,"y":420}},"R17":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA2"},"source":{"id":"6160c7e2c11cf793","page":"P1","x":940,"y":380}},"R18":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA3"},"source":{"id":"9c130ede4eebe666","page":"P1","x":940,"y":340}},"R19":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA4"},"source":{"id":"abc07cc52a1b5c58","page":"P1","x":940,"y":300}},"R2":{"value":"5.1k","pkg":"R0603","pins":{"1":"CC2","2":"GND"},"source":{"id":"06f34a8f9e7b77e2","page":"P1","x":60,"y":740}},"R20":{"value":"100k","pkg":"R0603","pins":{"1":"TRI","2":"INP"},"source":{"id":"344527e8ebd0018c","page":"P1","x":420,"y":240}},"R21":{"value":"10k","pkg":"R0603","pins":{"1":"INP","2":"GND"},"source":{"id":"17dec849911f285f","page":"P1","x":420,"y":190}},"R3":{"value":"2.4k","pkg":"R0603","pins":{"1":"GND","2":"PROG"},"source":{"id":"188ab414e535bac3","page":"P1","x":300,"y":620}},"R4":{"value":"1k","pkg":"R0603","pins":{"1":"VBUS","2":"LEDRA"},"source":{"id":"88880303ad0d0709","page":"P1","x":650,"y":700}},"R5":{"value":"1k","pkg":"R0603","pins":{"1":"VBUS","2":"LEDGA"},"source":{"id":"c73e9969e57eb4d3","page":"P1","x":650,"y":640}},"R6":{"value":"100R","pkg":"R0603","pins":{"1":"VDDW","2":"VBAT"},"source":{"id":"89cd98e094602ac5","page":"P1","x":725,"y":500}},"R7":{"value":"1k","pkg":"R0603","pins":{"1":"CS","2":"GND"},"source":{"id":"d6ab6f404b36888d","page":"P1","x":440,"y":500}},"R8":{"value":"1M","pkg":"R0603","pins":{"1":"VDD","2":"N1"},"source":{"id":"4b63278eecad66fd","page":"P1","x":200,"y":400}},"R9":{"value":"1M","pkg":"R0603","pins":{"1":"N1","2":"N2"},"source":{"id":"4890f82eadca9b39","page":"P1","x":310,"y":400}},"SW1":{"value":"POWER","pkg":"SW-TH_MSK12C02","pins":{"1":"VDD","2":"VBAT","3":"","4":""},"source":{"id":"0c9efdd1b0c311f3","page":"P1","x":320,"y":500}},"U1":{"value":"TP4056","pkg":"ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP","pins":{"1":"GND","2":"PROG","3":"GND","4":"VBUS","5":"VBAT","6":"STDBY","7":"CHRG","8":"VBUS","9":"GND"},"source":{"id":"b22b2774b6ad794f","page":"P1","x":430,"y":620}},"U2":{"value":"DW01A","pkg":"SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL","pins":{"1":"G1","2":"CS","3":"G2","4":"","5":"VDDW","6":"B-"},"source":{"id":"5d984525acb49d35","page":"P1","x":590,"y":500}},"U3":{"value":"TLC556","pkg":"SOIC-14_L8.7-W3.9-P1.27-LS6.0-BL","pins":{"1":"N1","2":"N2","3":"N5","4":"VDD","5":"SLOW","6":"N2","7":"GND","8":"N3","9":"PWM","10":"VDD","11":"CV","12":"N3","13":"N4","14":"VDD"},"source":{"id":"6b9c702d60e97e46","page":"P1","x":420,"y":320}},"U4":{"value":"TLV9001","pkg":"SOT-23-5_L2.9-W1.6-P0.95-LS2.8-TL","pins":{"1":"BUF","2":"GND","3":"INP","4":"BUF","5":"VDD"},"source":{"id":"ef2f988de297c244","page":"P1","x":560,"y":240}}},"failed":[],"ran":0},{"label":"拆除 C2","expected":"MISSING","net":"VBUS","title":"原理图已移除 C2，PCB 仍保留它","message":"VBUS 对地只剩一只电容。设计要求至少保留两只。","changes":[{"ref":"C2","field":"part","before":null,"after":{"value":"100nF","pkg":"C0603","pins":{"1":"VBUS","2":"GND"}}}],"votes":[{"model":"gemma3:1b","answer":"MISSING","ms":161,"inputTokens":110,"outputTokens":5},{"model":"llama3.2:1b","answer":"MISSING","ms":75,"inputTokens":120,"outputTokens":5},{"model":"qwen2.5:0.5b","answer":"PASS","ms":44,"inputTokens":124,"outputTokens":4},{"model":"smollm2:360m","answer":"MISSING","ms":46,"inputTokens":142,"outputTokens":6}],"parts":{"C1":{"value":"10uF","pkg":"C0805","pins":{"1":"GND","2":"VBUS"},"source":{"id":"a5308c6df4144f3d","page":"P1","x":270,"y":740}},"C3":{"value":"100nF","pkg":"C0603","pins":{"1":"VDDW","2":"B-"},"source":{"id":"9b1b1339d09d7155","page":"P1","x":835,"y":500}},"C4":{"value":"10uF","pkg":"C0805","pins":{"1":"VBAT","2":"GND"},"source":{"id":"464bddfa71ac4ef2","page":"P1","x":190,"y":500}},"C5":{"value":"2.2uF","pkg":"C0603","pins":{"1":"N2","2":"GND"},"source":{"id":"78b27d44446ccfda","page":"P1","x":415,"y":400}},"C6":{"value":"470uF","pkg":"CAP-SMD_L7.3-W4.3-FD","pins":{"1":"TRI","2":"GND"},"source":{"id":"7bb518673a0aba0c","page":"P1","x":300,"y":240}},"C7":{"value":"100nF","pkg":"C0603","pins":{"1":"N3","2":"GND"},"source":{"id":"e49722f5da06442b","page":"P1","x":800,"y":400}},"C8":{"value":"100nF","pkg":"C0603","pins":{"1":"VDD","2":"GND"},"source":{"id":"80d2b20375657e39","page":"P1","x":620,"y":330}},"C9":{"value":"100nF","pkg":"C0603","pins":{"1":"N5","2":"GND"},"source":{"id":"aee41cd203cfe295","page":"P1","x":200,"y":330}},"D1":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDRA","2":"CHRG"},"source":{"id":"6c1fcf46a716e998","page":"P1","x":730,"y":700}},"D2":{"value":"GREEN","pkg":"LED0603-RD","pins":{"1":"STDBY","2":"LEDGA"},"source":{"id":"f8d914bbac16d2a8","page":"P1","x":730,"y":640}},"D3":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA1","2":"LEDK"},"source":{"id":"709b9ee10015ab5c","page":"P1","x":1040,"y":420}},"D4":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA2","2":"LEDK"},"source":{"id":"236e91cfa2bd2447","page":"P1","x":1040,"y":380}},"D5":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA3","2":"LEDK"},"source":{"id":"2bb69508224f5757","page":"P1","x":1040,"y":340}},"D6":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA4","2":"LEDK"},"source":{"id":"4c8f8bb554c4d408","page":"P1","x":1040,"y":300}},"J1":{"value":"TypeC-16P","pkg":"USB-C-SMD_GT-USB-7010E","pins":{"1":"GND","2":"GND","3":"GND","4":"GND","A1B12":"GND","A4B9":"VBUS","A5":"CC1","A6":"","A7":"","A8":"","B1A12":"GND","B4A9":"VBUS","B5":"CC2","B6":"","B7":"","B8":""},"source":{"id":"04d3684af7de2b83","page":"P1","x":150,"y":660}},"J2":{"value":"BAT","pkg":"HDR-TH_2P-P2.54-V-M","pins":{"1":"VBAT","2":"B-"},"source":{"id":"13437bf954bd32f7","page":"P1","x":100,"y":500}},"Q1":{"value":"8205A","pkg":"TSSOP-8_L4.4-W3.0-P0.65-LS6.4-BL","pins":{"1":"DMID","2":"B-","3":"B-","4":"G1","5":"G2","6":"GND","7":"GND","8":"DMID"},"source":{"id":"8602a6bb71ffc955","page":"P1","x":955,"y":500}},"Q2":{"value":"AO3400","pkg":"SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BL-2","pins":{"1":"GATE","2":"GND","3":"LEDK"},"source":{"id":"c7e3d7b5be119cf3","page":"P1","x":850,"y":260}},"R1":{"value":"5.1k","pkg":"R0603","pins":{"1":"CC1","2":"GND"},"source":{"id":"fbc2b550d07bd991","page":"P1","x":60,"y":780}},"R10":{"value":"2.4k","pkg":"R0603","pins":{"1":"SLOW","2":"TRI"},"source":{"id":"4eb442917bc81e17","page":"P1","x":180,"y":240}},"R11":{"value":"100R","pkg":"R0603","pins":{"1":"BUF","2":"CV"},"source":{"id":"24a6ddd5f56c2295","page":"P1","x":690,"y":240}},"R12":{"value":"10k","pkg":"R0603","pins":{"1":"VDD","2":"N4"},"source":{"id":"9c0e1e3439717690","page":"P1","x":580,"y":400}},"R13":{"value":"10k","pkg":"R0603","pins":{"1":"N4","2":"N3"},"source":{"id":"94e8b07cfd150414","page":"P1","x":690,"y":400}},"R14":{"value":"100R","pkg":"R0603","pins":{"1":"PWM","2":"GATE"},"source":{"id":"1bd6a253e05d098c","page":"P1","x":780,"y":260}},"R15":{"value":"100k","pkg":"R0603","pins":{"1":"GATE","2":"GND"},"source":{"id":"abd72e792dbfbc2c","page":"P1","x":780,"y":320}},"R16":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA1"},"source":{"id":"8c5c404a28b102aa","page":"P1","x":940,"y":420}},"R17":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA2"},"source":{"id":"6160c7e2c11cf793","page":"P1","x":940,"y":380}},"R18":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA3"},"source":{"id":"9c130ede4eebe666","page":"P1","x":940,"y":340}},"R19":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA4"},"source":{"id":"abc07cc52a1b5c58","page":"P1","x":940,"y":300}},"R2":{"value":"5.1k","pkg":"R0603","pins":{"1":"CC2","2":"GND"},"source":{"id":"06f34a8f9e7b77e2","page":"P1","x":60,"y":740}},"R20":{"value":"100k","pkg":"R0603","pins":{"1":"TRI","2":"INP"},"source":{"id":"344527e8ebd0018c","page":"P1","x":420,"y":240}},"R21":{"value":"10k","pkg":"R0603","pins":{"1":"INP","2":"GND"},"source":{"id":"17dec849911f285f","page":"P1","x":420,"y":190}},"R3":{"value":"2.4k","pkg":"R0603","pins":{"1":"GND","2":"PROG"},"source":{"id":"188ab414e535bac3","page":"P1","x":300,"y":620}},"R4":{"value":"1k","pkg":"R0603","pins":{"1":"VBUS","2":"LEDRA"},"source":{"id":"88880303ad0d0709","page":"P1","x":650,"y":700}},"R5":{"value":"1k","pkg":"R0603","pins":{"1":"VBUS","2":"LEDGA"},"source":{"id":"c73e9969e57eb4d3","page":"P1","x":650,"y":640}},"R6":{"value":"100R","pkg":"R0603","pins":{"1":"VDDW","2":"VBAT"},"source":{"id":"89cd98e094602ac5","page":"P1","x":725,"y":500}},"R7":{"value":"1k","pkg":"R0603","pins":{"1":"CS","2":"GND"},"source":{"id":"d6ab6f404b36888d","page":"P1","x":440,"y":500}},"R8":{"value":"1M","pkg":"R0603","pins":{"1":"VDD","2":"N1"},"source":{"id":"4b63278eecad66fd","page":"P1","x":200,"y":400}},"R9":{"value":"1M","pkg":"R0603","pins":{"1":"N1","2":"N2"},"source":{"id":"4890f82eadca9b39","page":"P1","x":310,"y":400}},"SW1":{"value":"POWER","pkg":"SW-TH_MSK12C02","pins":{"1":"VDD","2":"VBAT","3":"","4":""},"source":{"id":"0c9efdd1b0c311f3","page":"P1","x":320,"y":500}},"U1":{"value":"TP4056","pkg":"ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP","pins":{"1":"GND","2":"PROG","3":"GND","4":"VBUS","5":"VBAT","6":"STDBY","7":"CHRG","8":"VBUS","9":"GND"},"source":{"id":"b22b2774b6ad794f","page":"P1","x":430,"y":620}},"U2":{"value":"DW01A","pkg":"SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL","pins":{"1":"G1","2":"CS","3":"G2","4":"","5":"VDDW","6":"B-"},"source":{"id":"5d984525acb49d35","page":"P1","x":590,"y":500}},"U3":{"value":"TLC556","pkg":"SOIC-14_L8.7-W3.9-P1.27-LS6.0-BL","pins":{"1":"N1","2":"N2","3":"N5","4":"VDD","5":"SLOW","6":"N2","7":"GND","8":"N3","9":"PWM","10":"VDD","11":"CV","12":"N3","13":"N4","14":"VDD"},"source":{"id":"6b9c702d60e97e46","page":"P1","x":420,"y":320}},"U4":{"value":"TLV9001","pkg":"SOT-23-5_L2.9-W1.6-P0.95-LS2.8-TL","pins":{"1":"BUF","2":"GND","3":"INP","4":"BUF","5":"VDD"},"source":{"id":"ef2f988de297c244","page":"P1","x":560,"y":240}}},"failed":["VBUS.BYPASS","USB.FEED","C2.exists","C2.value","C2.pkg","C2.pinmap"],"ran":6},{"label":"合并 CC","expected":"SHORT","net":"CC2","title":"R2 的 1 脚接到了不同网络","message":"原理图改接 CC1 后，两条配置通道不再隔离。","changes":[{"ref":"R2","field":"pins.1","before":"CC1","after":"CC2"}],"votes":[{"model":"gemma3:1b","answer":"PASS","ms":160,"inputTokens":91,"outputTokens":4},{"model":"llama3.2:1b","answer":"MISSING","ms":73,"inputTokens":102,"outputTokens":5},{"model":"qwen2.5:0.5b","answer":"PASS","ms":41,"inputTokens":106,"outputTokens":4},{"model":"smollm2:360m","answer":"MISSING","ms":59,"inputTokens":117,"outputTokens":6}],"parts":{"C1":{"value":"10uF","pkg":"C0805","pins":{"1":"GND","2":"VBUS"},"source":{"id":"a5308c6df4144f3d","page":"P1","x":270,"y":740}},"C2":{"value":"100nF","pkg":"C0603","pins":{"1":"VBUS","2":"GND"},"source":{"id":"fafe8ba931ace626","page":"P1","x":450,"y":740}},"C3":{"value":"100nF","pkg":"C0603","pins":{"1":"VDDW","2":"B-"},"source":{"id":"9b1b1339d09d7155","page":"P1","x":835,"y":500}},"C4":{"value":"10uF","pkg":"C0805","pins":{"1":"VBAT","2":"GND"},"source":{"id":"464bddfa71ac4ef2","page":"P1","x":190,"y":500}},"C5":{"value":"2.2uF","pkg":"C0603","pins":{"1":"N2","2":"GND"},"source":{"id":"78b27d44446ccfda","page":"P1","x":415,"y":400}},"C6":{"value":"470uF","pkg":"CAP-SMD_L7.3-W4.3-FD","pins":{"1":"TRI","2":"GND"},"source":{"id":"7bb518673a0aba0c","page":"P1","x":300,"y":240}},"C7":{"value":"100nF","pkg":"C0603","pins":{"1":"N3","2":"GND"},"source":{"id":"e49722f5da06442b","page":"P1","x":800,"y":400}},"C8":{"value":"100nF","pkg":"C0603","pins":{"1":"VDD","2":"GND"},"source":{"id":"80d2b20375657e39","page":"P1","x":620,"y":330}},"C9":{"value":"100nF","pkg":"C0603","pins":{"1":"N5","2":"GND"},"source":{"id":"aee41cd203cfe295","page":"P1","x":200,"y":330}},"D1":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDRA","2":"CHRG"},"source":{"id":"6c1fcf46a716e998","page":"P1","x":730,"y":700}},"D2":{"value":"GREEN","pkg":"LED0603-RD","pins":{"1":"STDBY","2":"LEDGA"},"source":{"id":"f8d914bbac16d2a8","page":"P1","x":730,"y":640}},"D3":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA1","2":"LEDK"},"source":{"id":"709b9ee10015ab5c","page":"P1","x":1040,"y":420}},"D4":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA2","2":"LEDK"},"source":{"id":"236e91cfa2bd2447","page":"P1","x":1040,"y":380}},"D5":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA3","2":"LEDK"},"source":{"id":"2bb69508224f5757","page":"P1","x":1040,"y":340}},"D6":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA4","2":"LEDK"},"source":{"id":"4c8f8bb554c4d408","page":"P1","x":1040,"y":300}},"J1":{"value":"TypeC-16P","pkg":"USB-C-SMD_GT-USB-7010E","pins":{"1":"GND","2":"GND","3":"GND","4":"GND","A1B12":"GND","A4B9":"VBUS","A5":"CC1","A6":"","A7":"","A8":"","B1A12":"GND","B4A9":"VBUS","B5":"CC2","B6":"","B7":"","B8":""},"source":{"id":"04d3684af7de2b83","page":"P1","x":150,"y":660}},"J2":{"value":"BAT","pkg":"HDR-TH_2P-P2.54-V-M","pins":{"1":"VBAT","2":"B-"},"source":{"id":"13437bf954bd32f7","page":"P1","x":100,"y":500}},"Q1":{"value":"8205A","pkg":"TSSOP-8_L4.4-W3.0-P0.65-LS6.4-BL","pins":{"1":"DMID","2":"B-","3":"B-","4":"G1","5":"G2","6":"GND","7":"GND","8":"DMID"},"source":{"id":"8602a6bb71ffc955","page":"P1","x":955,"y":500}},"Q2":{"value":"AO3400","pkg":"SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BL-2","pins":{"1":"GATE","2":"GND","3":"LEDK"},"source":{"id":"c7e3d7b5be119cf3","page":"P1","x":850,"y":260}},"R1":{"value":"5.1k","pkg":"R0603","pins":{"1":"CC1","2":"GND"},"source":{"id":"fbc2b550d07bd991","page":"P1","x":60,"y":780}},"R10":{"value":"2.4k","pkg":"R0603","pins":{"1":"SLOW","2":"TRI"},"source":{"id":"4eb442917bc81e17","page":"P1","x":180,"y":240}},"R11":{"value":"100R","pkg":"R0603","pins":{"1":"BUF","2":"CV"},"source":{"id":"24a6ddd5f56c2295","page":"P1","x":690,"y":240}},"R12":{"value":"10k","pkg":"R0603","pins":{"1":"VDD","2":"N4"},"source":{"id":"9c0e1e3439717690","page":"P1","x":580,"y":400}},"R13":{"value":"10k","pkg":"R0603","pins":{"1":"N4","2":"N3"},"source":{"id":"94e8b07cfd150414","page":"P1","x":690,"y":400}},"R14":{"value":"100R","pkg":"R0603","pins":{"1":"PWM","2":"GATE"},"source":{"id":"1bd6a253e05d098c","page":"P1","x":780,"y":260}},"R15":{"value":"100k","pkg":"R0603","pins":{"1":"GATE","2":"GND"},"source":{"id":"abd72e792dbfbc2c","page":"P1","x":780,"y":320}},"R16":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA1"},"source":{"id":"8c5c404a28b102aa","page":"P1","x":940,"y":420}},"R17":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA2"},"source":{"id":"6160c7e2c11cf793","page":"P1","x":940,"y":380}},"R18":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA3"},"source":{"id":"9c130ede4eebe666","page":"P1","x":940,"y":340}},"R19":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA4"},"source":{"id":"abc07cc52a1b5c58","page":"P1","x":940,"y":300}},"R2":{"value":"5.1k","pkg":"R0603","pins":{"1":"CC1","2":"GND"},"source":{"id":"06f34a8f9e7b77e2","page":"P1","x":60,"y":740}},"R20":{"value":"100k","pkg":"R0603","pins":{"1":"TRI","2":"INP"},"source":{"id":"344527e8ebd0018c","page":"P1","x":420,"y":240}},"R21":{"value":"10k","pkg":"R0603","pins":{"1":"INP","2":"GND"},"source":{"id":"17dec849911f285f","page":"P1","x":420,"y":190}},"R3":{"value":"2.4k","pkg":"R0603","pins":{"1":"GND","2":"PROG"},"source":{"id":"188ab414e535bac3","page":"P1","x":300,"y":620}},"R4":{"value":"1k","pkg":"R0603","pins":{"1":"VBUS","2":"LEDRA"},"source":{"id":"88880303ad0d0709","page":"P1","x":650,"y":700}},"R5":{"value":"1k","pkg":"R0603","pins":{"1":"VBUS","2":"LEDGA"},"source":{"id":"c73e9969e57eb4d3","page":"P1","x":650,"y":640}},"R6":{"value":"100R","pkg":"R0603","pins":{"1":"VDDW","2":"VBAT"},"source":{"id":"89cd98e094602ac5","page":"P1","x":725,"y":500}},"R7":{"value":"1k","pkg":"R0603","pins":{"1":"CS","2":"GND"},"source":{"id":"d6ab6f404b36888d","page":"P1","x":440,"y":500}},"R8":{"value":"1M","pkg":"R0603","pins":{"1":"VDD","2":"N1"},"source":{"id":"4b63278eecad66fd","page":"P1","x":200,"y":400}},"R9":{"value":"1M","pkg":"R0603","pins":{"1":"N1","2":"N2"},"source":{"id":"4890f82eadca9b39","page":"P1","x":310,"y":400}},"SW1":{"value":"POWER","pkg":"SW-TH_MSK12C02","pins":{"1":"VDD","2":"VBAT","3":"","4":""},"source":{"id":"0c9efdd1b0c311f3","page":"P1","x":320,"y":500}},"U1":{"value":"TP4056","pkg":"ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP","pins":{"1":"GND","2":"PROG","3":"GND","4":"VBUS","5":"VBAT","6":"STDBY","7":"CHRG","8":"VBUS","9":"GND"},"source":{"id":"b22b2774b6ad794f","page":"P1","x":430,"y":620}},"U2":{"value":"DW01A","pkg":"SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL","pins":{"1":"G1","2":"CS","3":"G2","4":"","5":"VDDW","6":"B-"},"source":{"id":"5d984525acb49d35","page":"P1","x":590,"y":500}},"U3":{"value":"TLC556","pkg":"SOIC-14_L8.7-W3.9-P1.27-LS6.0-BL","pins":{"1":"N1","2":"N2","3":"N5","4":"VDD","5":"SLOW","6":"N2","7":"GND","8":"N3","9":"PWM","10":"VDD","11":"CV","12":"N3","13":"N4","14":"VDD"},"source":{"id":"6b9c702d60e97e46","page":"P1","x":420,"y":320}},"U4":{"value":"TLV9001","pkg":"SOT-23-5_L2.9-W1.6-P0.95-LS2.8-TL","pins":{"1":"BUF","2":"GND","3":"INP","4":"BUF","5":"VDD"},"source":{"id":"ef2f988de297c244","page":"P1","x":560,"y":240}}},"failed":["CC.ISOLATION","R2.pinmap"],"ran":5},{"label":"替换物料","expected":"BOM","net":"VBUS","title":"C1 封装和 R1 阻值未同步","message":"原理图中的 R1 阻值变为十倍，C1 的封装与板上记录不同。","changes":[{"ref":"C1","field":"pkg","before":"C0402","after":"C0805"},{"ref":"R1","field":"value","before":"51k","after":"5.1k"}],"votes":[{"model":"gemma3:1b","answer":"MISSING","ms":184,"inputTokens":79,"outputTokens":5},{"model":"llama3.2:1b","answer":"MISSING","ms":70,"inputTokens":86,"outputTokens":5},{"model":"qwen2.5:0.5b","answer":"MISSING","ms":45,"inputTokens":93,"outputTokens":5},{"model":"smollm2:360m","answer":"MISSING","ms":49,"inputTokens":105,"outputTokens":6}],"parts":{"C1":{"value":"10uF","pkg":"C0402","pins":{"1":"GND","2":"VBUS"},"source":{"id":"a5308c6df4144f3d","page":"P1","x":270,"y":740}},"C2":{"value":"100nF","pkg":"C0603","pins":{"1":"VBUS","2":"GND"},"source":{"id":"fafe8ba931ace626","page":"P1","x":450,"y":740}},"C3":{"value":"100nF","pkg":"C0603","pins":{"1":"VDDW","2":"B-"},"source":{"id":"9b1b1339d09d7155","page":"P1","x":835,"y":500}},"C4":{"value":"10uF","pkg":"C0805","pins":{"1":"VBAT","2":"GND"},"source":{"id":"464bddfa71ac4ef2","page":"P1","x":190,"y":500}},"C5":{"value":"2.2uF","pkg":"C0603","pins":{"1":"N2","2":"GND"},"source":{"id":"78b27d44446ccfda","page":"P1","x":415,"y":400}},"C6":{"value":"470uF","pkg":"CAP-SMD_L7.3-W4.3-FD","pins":{"1":"TRI","2":"GND"},"source":{"id":"7bb518673a0aba0c","page":"P1","x":300,"y":240}},"C7":{"value":"100nF","pkg":"C0603","pins":{"1":"N3","2":"GND"},"source":{"id":"e49722f5da06442b","page":"P1","x":800,"y":400}},"C8":{"value":"100nF","pkg":"C0603","pins":{"1":"VDD","2":"GND"},"source":{"id":"80d2b20375657e39","page":"P1","x":620,"y":330}},"C9":{"value":"100nF","pkg":"C0603","pins":{"1":"N5","2":"GND"},"source":{"id":"aee41cd203cfe295","page":"P1","x":200,"y":330}},"D1":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDRA","2":"CHRG"},"source":{"id":"6c1fcf46a716e998","page":"P1","x":730,"y":700}},"D2":{"value":"GREEN","pkg":"LED0603-RD","pins":{"1":"STDBY","2":"LEDGA"},"source":{"id":"f8d914bbac16d2a8","page":"P1","x":730,"y":640}},"D3":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA1","2":"LEDK"},"source":{"id":"709b9ee10015ab5c","page":"P1","x":1040,"y":420}},"D4":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA2","2":"LEDK"},"source":{"id":"236e91cfa2bd2447","page":"P1","x":1040,"y":380}},"D5":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA3","2":"LEDK"},"source":{"id":"2bb69508224f5757","page":"P1","x":1040,"y":340}},"D6":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA4","2":"LEDK"},"source":{"id":"4c8f8bb554c4d408","page":"P1","x":1040,"y":300}},"J1":{"value":"TypeC-16P","pkg":"USB-C-SMD_GT-USB-7010E","pins":{"1":"GND","2":"GND","3":"GND","4":"GND","A1B12":"GND","A4B9":"VBUS","A5":"CC1","A6":"","A7":"","A8":"","B1A12":"GND","B4A9":"VBUS","B5":"CC2","B6":"","B7":"","B8":""},"source":{"id":"04d3684af7de2b83","page":"P1","x":150,"y":660}},"J2":{"value":"BAT","pkg":"HDR-TH_2P-P2.54-V-M","pins":{"1":"VBAT","2":"B-"},"source":{"id":"13437bf954bd32f7","page":"P1","x":100,"y":500}},"Q1":{"value":"8205A","pkg":"TSSOP-8_L4.4-W3.0-P0.65-LS6.4-BL","pins":{"1":"DMID","2":"B-","3":"B-","4":"G1","5":"G2","6":"GND","7":"GND","8":"DMID"},"source":{"id":"8602a6bb71ffc955","page":"P1","x":955,"y":500}},"Q2":{"value":"AO3400","pkg":"SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BL-2","pins":{"1":"GATE","2":"GND","3":"LEDK"},"source":{"id":"c7e3d7b5be119cf3","page":"P1","x":850,"y":260}},"R1":{"value":"51k","pkg":"R0603","pins":{"1":"CC1","2":"GND"},"source":{"id":"fbc2b550d07bd991","page":"P1","x":60,"y":780}},"R10":{"value":"2.4k","pkg":"R0603","pins":{"1":"SLOW","2":"TRI"},"source":{"id":"4eb442917bc81e17","page":"P1","x":180,"y":240}},"R11":{"value":"100R","pkg":"R0603","pins":{"1":"BUF","2":"CV"},"source":{"id":"24a6ddd5f56c2295","page":"P1","x":690,"y":240}},"R12":{"value":"10k","pkg":"R0603","pins":{"1":"VDD","2":"N4"},"source":{"id":"9c0e1e3439717690","page":"P1","x":580,"y":400}},"R13":{"value":"10k","pkg":"R0603","pins":{"1":"N4","2":"N3"},"source":{"id":"94e8b07cfd150414","page":"P1","x":690,"y":400}},"R14":{"value":"100R","pkg":"R0603","pins":{"1":"PWM","2":"GATE"},"source":{"id":"1bd6a253e05d098c","page":"P1","x":780,"y":260}},"R15":{"value":"100k","pkg":"R0603","pins":{"1":"GATE","2":"GND"},"source":{"id":"abd72e792dbfbc2c","page":"P1","x":780,"y":320}},"R16":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA1"},"source":{"id":"8c5c404a28b102aa","page":"P1","x":940,"y":420}},"R17":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA2"},"source":{"id":"6160c7e2c11cf793","page":"P1","x":940,"y":380}},"R18":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA3"},"source":{"id":"9c130ede4eebe666","page":"P1","x":940,"y":340}},"R19":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA4"},"source":{"id":"abc07cc52a1b5c58","page":"P1","x":940,"y":300}},"R2":{"value":"5.1k","pkg":"R0603","pins":{"1":"CC2","2":"GND"},"source":{"id":"06f34a8f9e7b77e2","page":"P1","x":60,"y":740}},"R20":{"value":"100k","pkg":"R0603","pins":{"1":"TRI","2":"INP"},"source":{"id":"344527e8ebd0018c","page":"P1","x":420,"y":240}},"R21":{"value":"10k","pkg":"R0603","pins":{"1":"INP","2":"GND"},"source":{"id":"17dec849911f285f","page":"P1","x":420,"y":190}},"R3":{"value":"2.4k","pkg":"R0603","pins":{"1":"GND","2":"PROG"},"source":{"id":"188ab414e535bac3","page":"P1","x":300,"y":620}},"R4":{"value":"1k","pkg":"R0603","pins":{"1":"VBUS","2":"LEDRA"},"source":{"id":"88880303ad0d0709","page":"P1","x":650,"y":700}},"R5":{"value":"1k","pkg":"R0603","pins":{"1":"VBUS","2":"LEDGA"},"source":{"id":"c73e9969e57eb4d3","page":"P1","x":650,"y":640}},"R6":{"value":"100R","pkg":"R0603","pins":{"1":"VDDW","2":"VBAT"},"source":{"id":"89cd98e094602ac5","page":"P1","x":725,"y":500}},"R7":{"value":"1k","pkg":"R0603","pins":{"1":"CS","2":"GND"},"source":{"id":"d6ab6f404b36888d","page":"P1","x":440,"y":500}},"R8":{"value":"1M","pkg":"R0603","pins":{"1":"VDD","2":"N1"},"source":{"id":"4b63278eecad66fd","page":"P1","x":200,"y":400}},"R9":{"value":"1M","pkg":"R0603","pins":{"1":"N1","2":"N2"},"source":{"id":"4890f82eadca9b39","page":"P1","x":310,"y":400}},"SW1":{"value":"POWER","pkg":"SW-TH_MSK12C02","pins":{"1":"VDD","2":"VBAT","3":"","4":""},"source":{"id":"0c9efdd1b0c311f3","page":"P1","x":320,"y":500}},"U1":{"value":"TP4056","pkg":"ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP","pins":{"1":"GND","2":"PROG","3":"GND","4":"VBUS","5":"VBAT","6":"STDBY","7":"CHRG","8":"VBUS","9":"GND"},"source":{"id":"b22b2774b6ad794f","page":"P1","x":430,"y":620}},"U2":{"value":"DW01A","pkg":"SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL","pins":{"1":"G1","2":"CS","3":"G2","4":"","5":"VDDW","6":"B-"},"source":{"id":"5d984525acb49d35","page":"P1","x":590,"y":500}},"U3":{"value":"TLC556","pkg":"SOIC-14_L8.7-W3.9-P1.27-LS6.0-BL","pins":{"1":"N1","2":"N2","3":"N5","4":"VDD","5":"SLOW","6":"N2","7":"GND","8":"N3","9":"PWM","10":"VDD","11":"CV","12":"N3","13":"N4","14":"VDD"},"source":{"id":"6b9c702d60e97e46","page":"P1","x":420,"y":320}},"U4":{"value":"TLV9001","pkg":"SOT-23-5_L2.9-W1.6-P0.95-LS2.8-TL","pins":{"1":"BUF","2":"GND","3":"INP","4":"BUF","5":"VDD"},"source":{"id":"ef2f988de297c244","page":"P1","x":560,"y":240}}},"failed":["C1.pkg","R1.value"],"ran":10}],"pcb":{"C1":{"value":"10uF","pkg":"C0805","pins":{"1":"GND","2":"VBUS"},"source":{}},"C2":{"value":"100nF","pkg":"C0603","pins":{"1":"VBUS","2":"GND"},"source":{}},"C3":{"value":"100nF","pkg":"C0603","pins":{"1":"VDDW","2":"B-"},"source":{}},"C4":{"value":"10uF","pkg":"C0805","pins":{"1":"VBAT","2":"GND"},"source":{}},"C5":{"value":"2.2uF","pkg":"C0603","pins":{"1":"N2","2":"GND"},"source":{}},"C6":{"value":"470uF","pkg":"CAP-SMD_L7.3-W4.3-FD","pins":{"1":"TRI","2":"GND"},"source":{}},"C7":{"value":"100nF","pkg":"C0603","pins":{"1":"N3","2":"GND"},"source":{}},"C8":{"value":"100nF","pkg":"C0603","pins":{"1":"VDD","2":"GND"},"source":{}},"C9":{"value":"100nF","pkg":"C0603","pins":{"1":"N5","2":"GND"},"source":{}},"D1":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDRA","2":"CHRG"},"source":{}},"D2":{"value":"GREEN","pkg":"LED0603-RD","pins":{"1":"STDBY","2":"LEDGA"},"source":{}},"D3":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA1","2":"LEDK"},"source":{}},"D4":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA2","2":"LEDK"},"source":{}},"D5":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA3","2":"LEDK"},"source":{}},"D6":{"value":"RED","pkg":"LED0603-R-FD","pins":{"1":"LEDA4","2":"LEDK"},"source":{}},"J1":{"value":"TypeC-16P","pkg":"USB-C-SMD_GT-USB-7010E","pins":{"1":"GND","2":"GND","3":"GND","4":"GND","A1B12":"GND","A4B9":"VBUS","A5":"CC1","A6":"","A7":"","A8":"","B1A12":"GND","B4A9":"VBUS","B5":"CC2","B6":"","B7":"","B8":""},"source":{}},"J2":{"value":"BAT","pkg":"HDR-TH_2P-P2.54-V-M","pins":{"1":"VBAT","2":"B-"},"source":{}},"Q1":{"value":"8205A","pkg":"TSSOP-8_L4.4-W3.0-P0.65-LS6.4-BL","pins":{"1":"DMID","2":"B-","3":"B-","4":"G1","5":"G2","6":"GND","7":"GND","8":"DMID"},"source":{}},"Q2":{"value":"AO3400","pkg":"SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BL-2","pins":{"1":"GATE","2":"GND","3":"LEDK"},"source":{}},"R1":{"value":"5.1k","pkg":"R0603","pins":{"1":"CC1","2":"GND"},"source":{}},"R10":{"value":"2.4k","pkg":"R0603","pins":{"1":"SLOW","2":"TRI"},"source":{}},"R11":{"value":"100R","pkg":"R0603","pins":{"1":"BUF","2":"CV"},"source":{}},"R12":{"value":"10k","pkg":"R0603","pins":{"1":"VDD","2":"N4"},"source":{}},"R13":{"value":"10k","pkg":"R0603","pins":{"1":"N4","2":"N3"},"source":{}},"R14":{"value":"100R","pkg":"R0603","pins":{"1":"PWM","2":"GATE"},"source":{}},"R15":{"value":"100k","pkg":"R0603","pins":{"1":"GATE","2":"GND"},"source":{}},"R16":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA1"},"source":{}},"R17":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA2"},"source":{}},"R18":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA3"},"source":{}},"R19":{"value":"150R","pkg":"R0603","pins":{"1":"VDD","2":"LEDA4"},"source":{}},"R2":{"value":"5.1k","pkg":"R0603","pins":{"1":"CC2","2":"GND"},"source":{}},"R20":{"value":"100k","pkg":"R0603","pins":{"1":"TRI","2":"INP"},"source":{}},"R21":{"value":"10k","pkg":"R0603","pins":{"1":"INP","2":"GND"},"source":{}},"R3":{"value":"2.4k","pkg":"R0603","pins":{"1":"GND","2":"PROG"},"source":{}},"R4":{"value":"1k","pkg":"R0603","pins":{"1":"VBUS","2":"LEDRA"},"source":{}},"R5":{"value":"1k","pkg":"R0603","pins":{"1":"VBUS","2":"LEDGA"},"source":{}},"R6":{"value":"100R","pkg":"R0603","pins":{"1":"VDDW","2":"VBAT"},"source":{}},"R7":{"value":"1k","pkg":"R0603","pins":{"1":"CS","2":"GND"},"source":{}},"R8":{"value":"1M","pkg":"R0603","pins":{"1":"VDD","2":"N1"},"source":{}},"R9":{"value":"1M","pkg":"R0603","pins":{"1":"N1","2":"N2"},"source":{}},"SW1":{"value":"POWER","pkg":"SW-TH_MSK12C02","pins":{"1":"VDD","2":"VBAT","3":"","4":""},"source":{}},"U1":{"value":"TP4056","pkg":"ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP","pins":{"1":"GND","2":"PROG","3":"GND","4":"VBUS","5":"VBAT","6":"STDBY","7":"CHRG","8":"VBUS","9":"GND"},"source":{}},"U2":{"value":"DW01A","pkg":"SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL","pins":{"1":"G1","2":"CS","3":"G2","4":"","5":"VDDW","6":"B-"},"source":{}},"U3":{"value":"TLC556","pkg":"SOIC-14_L8.7-W3.9-P1.27-LS6.0-BL","pins":{"1":"N1","2":"N2","3":"N5","4":"VDD","5":"SLOW","6":"N2","7":"GND","8":"N3","9":"PWM","10":"VDD","11":"CV","12":"N3","13":"N4","14":"VDD"},"source":{}},"U4":{"value":"TLV9001","pkg":"SOT-23-5_L2.9-W1.6-P0.95-LS2.8-TL","pins":{"1":"BUF","2":"GND","3":"INP","4":"BUF","5":"VDD"},"source":{}}},"pinCount":139,"connected":130,"total":183}
+    </script>
+    <script type="module">
+      const $ = (id) => document.getElementById(id);
+      const { cases, pcb, total, pinCount, connected } = JSON.parse($("data").textContent);
+      const names = new Intl.Collator("en", { numeric: true }).compare;
+      const add = (parent, tag, text = "", style = "") => {
+        const item = document.createElement(tag);
+        item.className = style;
+        item.textContent = text;
+        parent.append(item);
+        return item;
+      };
+      const button = (p, label, action) => {
+        const b = add(p, "button", label);
+        b.onclick = action;
+        return b;
+      };
+      function svg(parent, tag, attrs, text = "") {
+        const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+        el.textContent = text;
+        parent.append(el);
+        return el;
+      }
+      const pressed = (b, on) => b.setAttribute("aria-pressed", String(on));
+      const netsOf = (g) =>
+        Object.values(g)
+          .flatMap((c) => Object.values(c.pins))
+          .filter(Boolean);
+      const pinsOf = (c) => Object.entries(c?.pins || {});
+      const map = $("map"),
+        delta = $("delta").tBodies[0],
+        votes = $("votes").tBodies[0];
+      let current,
+        selected,
+        onBoard = true,
+        timer;
+      const parts = () => (onBoard ? pcb : cases[current].parts);
+      const format = (value) =>
+        value == null
+          ? "缺失"
+          : value === ""
+            ? "未接入"
+            : typeof value === "object"
+              ? [value.value, value.pkg].filter(Boolean).join(" / ")
+              : String(value);
+
+      function show(i) {
+        current = i;
+        const r = cases[i],
+          fail = r.failed.length;
+        selected = r.changes[0]?.ref ?? "C2";
+        onBoard = true;
+        [...$("tabs").children].forEach((b, j) => pressed(b, j === i));
+        $("state").textContent = fail ? "× 拦截" : "✓ 通过";
+        $("state").classList.toggle("bad", !!fail);
+        $("status").textContent = r.title;
+        $("subtitle").textContent = r.message;
+        $("summary").textContent = "原理图　" + (fail ? fail + " 条失败" : total + " 条通过");
+        $("summary").className = fail ? "error" : "success";
+        $("gate").textContent = "基准 PCB　" + total + " 条通过";
+        $("amount").textContent = r.changes.length + " 处差异";
+        $("aligned").hidden = !!r.changes.length;
+        $("delta").hidden = !r.changes.length;
+        delta.replaceChildren();
+        for (const { ref, field, before, after } of r.changes) {
+          const row = add(delta, "tr");
+          const cell = add(row, "td");
+          const pin = field.startsWith("pins.") ? field.slice(5) : "";
+          button(cell, ref + (pin ? "." + pin : ""), () => selectPart(ref));
+          add(
+            cell,
+            "small",
+            { part: "器件", value: "参数", pkg: "封装" }[field] || (pin ? "网络" : field),
+          );
+          add(row, "td", format(before), "error");
+          add(row, "td", format(after));
+        }
+        $("count").textContent = "原理图执行 " + r.ran + " 条，复用 " + (total - r.ran) + " 条";
+        $("fails").textContent = fail ? r.failed.join("、") : "没有失败的断言。";
+        $("fails").className = fail ? "error" : "success";
+        $("truth").textContent = "预期 " + r.expected;
+        votes.replaceChildren();
+        let correct = 0;
+        for (const { model, answer, ms, inputTokens, outputTokens } of r.votes) {
+          const row = add(votes, "tr"),
+            ok = answer === r.expected;
+          if (ok) correct++;
+          add(row, "td", model);
+          add(row, "td", (ok ? "✓ " : "× ") + answer, ok ? "success" : "error");
+          add(row, "td", inputTokens + outputTokens).title =
+            "输入 " + inputTokens + "，输出 " + outputTokens;
+          add(row, "td", ms);
+        }
+        $("message").textContent = "本场景有 " + correct + " / " + r.votes.length + " 个模型分类正确。";
+        const nets = [...new Set([...netsOf(pcb), ...netsOf(r.parts)])].sort(names);
+        $("net").replaceChildren(...nets.map((n) => new Option(n, n)));
+        $("net").value = r.net;
+        draw();
+      }
+
+      function selectPart(ref, focus = false) {
+        selected = ref;
+        const pins = pinsOf(parts()[ref] ?? pcb[ref] ?? cases[current].parts[ref]);
+        if (!pins.some(([, v]) => v === $("net").value)) {
+          const n = pins.find(([, v]) => v)?.[1];
+          if (n) $("net").value = n;
+        }
+        draw();
+        if (focus) map.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+      }
+
+      function draw() {
+        const data = parts(),
+          r = cases[current],
+          n = $("net").value;
+        pressed($("board"), onBoard);
+        pressed($("schematic"), !onBoard);
+        const pins = onBoard
+          ? pinCount
+          : Object.values(data).reduce((sum, c) => sum + pinsOf(c).length, 0);
+        const active = onBoard ? connected : netsOf(data).length;
+        $("size").textContent =
+          Object.keys(data).length + " 个器件　" + pins + " 条引脚记录　" + active + " 条已接入";
+        [...delta.rows].forEach((row, j) =>
+          row.classList.toggle("selected", selected === r.changes[j].ref),
+        );
+        // Keep the same cell for a designator on either side of the comparison.
+        const refs = [...new Set([...Object.keys(pcb), ...Object.keys(r.parts)])].sort(names);
+        const width = Math.max(map.clientWidth, 300);
+        const cols = Math.max(5, Math.min(9, Math.floor(width / 78)));
+        const dx = (width - 24) / cols,
+          dy = width < 500 ? 59 : 74,
+          rows = Math.ceil(refs.length / cols);
+        const height = rows * dy + 24;
+        map.setAttribute("viewBox", "0 0 " + width + " " + height);
+        map.replaceChildren();
+        const traces = svg(map, "g", { "aria-hidden": true });
+        const route = [],
+          pads = [];
+        let top = height,
+          bottom = 0;
+        const marked = new Set(r.changes.filter((c) => c.field !== "groups").map((c) => c.ref));
+        for (const [j, ref] of refs.entries()) {
+          const part = data[ref];
+          const x = 16 + dx * ((j % cols) + 0.5),
+            y = 9 + dy * (Math.floor(j / cols) + 0.5);
+          const pins = pinsOf(part);
+          const hot = pins.some(([, v]) => v === n),
+            changed = marked.has(ref),
+            chosen = selected === ref;
+          const g = svg(map, "g", {
+            transform: "translate(" + x + " " + y + ")",
+            role: "button",
+            tabindex: 0,
+            "aria-label": ref + (part ? "" : " 已缺失"),
+            "aria-pressed": chosen,
+          });
+          const hw = Math.min(31, dx / 2 - 5),
+            hh = dy < 70 ? 17 : 21;
+          svg(
+            g,
+            "title",
+            {},
+            part ? [ref, part.value, part.pkg].filter(Boolean).join(" / ") : ref + " 缺失",
+          );
+          const stroke = changed ? "#ffa780" : hot ? "#78ebda" : "#48708a";
+          if (chosen)
+            svg(g, "rect", {
+              x: -hw - 4,
+              y: -hh - 6,
+              width: 2 * hw + 8,
+              height: 2 * hh + 12,
+              rx: 6,
+              stroke: "#fff",
+              fill: "none",
+            });
+          svg(g, "rect", {
+            x: -hw,
+            y: -hh,
+            width: 2 * hw,
+            height: 2 * hh,
+            rx: 5,
+            class: "target",
+            fill: changed ? "#503333" : hot ? "#0c4a50" : "#112e44",
+            stroke,
+            "stroke-dasharray": part ? "none" : "4 3",
+          });
+          svg(
+            g,
+            "text",
+            { x: 0, y: 5, color: changed ? "#ffbd9c" : hot ? "#a7fff1" : "#deecf5" },
+            (part ? "" : "×") + ref,
+          );
+          const half = Math.ceil(pins.length / 2);
+          const step = Math.min(11, (2 * hw - 6) / half);
+          for (const [k, [pin, v]] of pins.entries()) {
+            const pinWidth = Math.min(5, step * 0.7);
+            const px = ((k % half) - (half - 1) / 2) * step;
+            if (v === n) {
+              pads.push([ref, pin]);
+              const dir = k < half ? -1 : 1;
+              const rail = y + (dir * dy) / 2;
+              route.push("M" + (x + px) + " " + (y + dir * hh) + "V" + rail + "H9");
+              top = Math.min(top, rail);
+              bottom = Math.max(bottom, rail);
+            }
+            svg(g, "rect", {
+              x: px - pinWidth / 2,
+              y: k < half ? -hh - 4 : hh - 4,
+              width: pinWidth,
+              height: 8,
+              rx: 1,
+              fill: v === n ? "#ffdb74" : "#7997a9",
+            });
+          }
+          g.onclick = () => selectPart(ref, true);
+          g.onkeydown = (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectPart(ref, true);
+            }
+          };
+        }
+        if (route.length)
+          svg(traces, "path", {
+            d: route.join("") + "M9 " + top + "V" + bottom,
+            fill: "none",
+            stroke: "#65d7ce",
+            "stroke-width": 1.7,
+            "stroke-linejoin": "round",
+          });
+        $("pads").replaceChildren();
+        add($("pads"), "strong", n + "　" + pads.length + " 个引脚");
+        for (const [ref, pin] of pads)
+          pressed(
+            button($("pads"), ref + "." + pin, () => selectPart(ref)),
+            selected === ref,
+          );
+        const pane = $("inspect"),
+          part = data[selected];
+        pane.replaceChildren();
+        if (!part) {
+          add(
+            pane,
+            "strong",
+            selected + " 未出现在" + (onBoard ? " PCB" : "原理图") + "网表。",
+            "error",
+          );
+          button(
+            pane,
+            onBoard ? "查看原理图" : "查看 PCB",
+            () => {
+              onBoard = !onBoard;
+              draw();
+            },
+            "plain",
+          );
+          return;
+        }
+        add(pane, "h2", [selected, part.value, part.pkg].filter(Boolean).join(" / "));
+        const links = add(pane, "div", "", "pinset");
+        for (const [pin, v] of pinsOf(part)) {
+          if (v)
+            pressed(
+              button(links, pin + " → " + v, () => {
+                $("net").value = v;
+                draw();
+              }),
+              v === n,
+            );
+          else add(links, "span", pin + " 未接入");
+        }
+      }
+
+      function stop() {
+        clearInterval(timer);
+        timer = null;
+        $("play").textContent = "▶ 自动演示";
+      }
+      cases.forEach((r, i) => button($("tabs"), r.label, () => show(i)));
+      $("play").onclick = () => {
+        if (timer) return stop();
+        show(0);
+        timer = setInterval(() => show((current + 1) % cases.length), 4600);
+        $("play").textContent = "Ⅱ 暂停演示";
+      };
+      for (const event of ["click", "keydown", "input"])
+        document.addEventListener(
+          event,
+          (e) => {
+            if (e.target !== $("play")) stop();
+          },
+          true,
+        );
+      $("board").onclick = () => {
+        onBoard = true;
+        draw();
+      };
+      $("schematic").onclick = () => {
+        onBoard = false;
+        draw();
+      };
+      $("net").onchange = () => {
+        selected =
+          Object.keys(parts()).find((k) => pinsOf(parts()[k]).some(([, v]) => v === $("net").value)) ??
+          selected;
+        draw();
+      };
+      show(1);
+      new ResizeObserver(draw).observe(map);
+    </script>
+  </body>
 </html>

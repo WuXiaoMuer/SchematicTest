@@ -1,7 +1,23 @@
-const boards=await eda.dmt_Pcb.getAllPcbsInfo()
-if(boards.length!==1)throw Error('Need exactly one PCB')
-const tab=await eda.dmt_EditorControl.openDocument(boards[0].uuid)
-if(!tab||!await eda.dmt_EditorControl.waitForDocumentReady(tab))throw Error('PCB not ready')
-const file=await eda.pcb_ManufactureData.getNetlistFile('review','JLCEDA')
-if(!file)throw Error('No PCB netlist')
-return JSON.parse(await file.text())
+// lceda-pro invoke --code-file pcb.txt [--args '{"pcb":"PCB1"}']
+// A newly opened headless session can briefly have no active project.
+const deadline = Date.now() + 15000
+while (await eda.dmt_Project.getReadyState() === "notLoaded" && Date.now() < deadline)
+  await new Promise(resolve => setTimeout(resolve, 150))
+if (!await eda.dmt_Project.waitForReady()) throw Error("Project not ready")
+const requested = __CLI__.args?.pcb
+const boards = (await eda.dmt_Pcb.getAllPcbsInfo())
+  .filter(b => requested === undefined || b.name === requested)
+if (boards.length !== 1)
+  throw Error("Expected one PCB. Use --args to specify pcb by exact name.")
+const editor = eda.dmt_EditorControl
+const tab = await editor.openDocument(boards[0].uuid)
+if (!tab || !await editor.waitForDocumentReady(tab) || !await editor.activateDocument(tab))
+  throw Error("PCB not ready")
+const file = await eda.pcb_ManufactureData.getNetlistFile("review", "JLCEDA")
+if (!file) throw Error("No PCB netlist")
+const data = JSON.parse(await file.text())
+const project = await eda.dmt_Project.getCurrentProjectInfo()
+if (!project?.uuid || project.uuid !== data.projectId)
+  throw Error("Netlist does not match the selected project")
+if (!Object.keys(data.components ?? {}).length) throw Error("Empty PCB")
+return data

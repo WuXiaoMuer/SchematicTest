@@ -1,0 +1,9 @@
+[
+  {"id":"USB.PAIR","op":"diffPair","positive":"DP","negative":"DN","want":[["J1.1","J1.2"],["U1.8","U1.9"]]},
+  {"id":"USB.DP","op":"same","ref":"J1","pin":"1","other":"U1","second":"8"},
+  {"id":"USB.DN","op":"same","ref":"J1","pin":"2","other":"U1","second":"9"},
+  {"id":"USB.NC","op":"connected","ref":"J1","pin":"3","want":false},
+  {"id":"USB.BRANCH","op":"maxFanout","net":"DP","want":2},
+  {"id":"USB.GROUP","op":"group","group":"USB","want":["J1","U1"]},
+  {"id":"BOM","op":"budget","want":0.3}
+]

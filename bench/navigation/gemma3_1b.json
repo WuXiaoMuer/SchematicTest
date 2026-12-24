@@ -1,0 +1,102 @@
+{
+  "model": "gemma3:1b",
+  "digest": "97558784bdc9175075a72655bf360b15da17df6b3b9e5182af9f8c0c8e58ba7c",
+  "engine": "0.40.15",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 16,
+    "num_ctx": 1024
+  },
+  "format": {
+    "type": "string",
+    "enum": [
+      "NONE",
+      "C1",
+      "C2",
+      "C8",
+      "U1",
+      "R1",
+      "R2",
+      "J1",
+      "U3",
+      "R14",
+      "Q2",
+      "D1"
+    ]
+  },
+  "results": [
+    {
+      "name": "clean",
+      "prompt": "Return only the component reference before the dot of the FIRST failed check. Empty list means NONE.\nChecks: U7.pinmap, R9.value\nComponent: U7\nChecks: (empty)\nComponent: NONE\nChecks: C5.pkg\nComponent: C5\nChecks: (empty)\nComponent:",
+      "expected": "NONE",
+      "answer": "NONE",
+      "inputTokens": 77,
+      "outputTokens": 4,
+      "ms": 4889
+    },
+    {
+      "name": "missing",
+      "prompt": "Return only the component reference before the dot of the FIRST failed check. Empty list means NONE.\nChecks: U7.pinmap, R9.value\nComponent: U7\nChecks: (empty)\nComponent: NONE\nChecks: C5.pkg\nComponent: C5\nChecks: C2.exists, C2.value, C2.pkg, C2.pinmap\nComponent:",
+      "expected": "C2",
+      "answer": "C2",
+      "inputTokens": 94,
+      "outputTokens": 5,
+      "ms": 126
+    },
+    {
+      "name": "bridge",
+      "prompt": "Return only the component reference before the dot of the FIRST failed check. Empty list means NONE.\nChecks: U7.pinmap, R9.value\nComponent: U7\nChecks: (empty)\nComponent: NONE\nChecks: C5.pkg\nComponent: C5\nChecks: R2.pinmap\nComponent:",
+      "expected": "R2",
+      "answer": "NONE",
+      "inputTokens": 79,
+      "outputTokens": 4,
+      "ms": 123
+    },
+    {
+      "name": "eco",
+      "prompt": "Return only the component reference before the dot of the FIRST failed check. Empty list means NONE.\nChecks: U7.pinmap, R9.value\nComponent: U7\nChecks: (empty)\nComponent: NONE\nChecks: C5.pkg\nComponent: C5\nChecks: C1.pkg, R1.value\nComponent:",
+      "expected": "C1",
+      "answer": "C1",
+      "inputTokens": 83,
+      "outputTokens": 5,
+      "ms": 126
+    },
+    {
+      "name": "U1",
+      "prompt": "Return only the component reference before the dot of the FIRST failed check. Empty list means NONE.\nChecks: U7.pinmap, R9.value\nComponent: U7\nChecks: (empty)\nComponent: NONE\nChecks: C5.pkg\nComponent: C5\nChecks: U1.pinmap\nComponent:",
+      "expected": "U1",
+      "answer": "U1",
+      "inputTokens": 79,
+      "outputTokens": 5,
+      "ms": 125
+    },
+    {
+      "name": "R1",
+      "prompt": "Return only the component reference before the dot of the FIRST failed check. Empty list means NONE.\nChecks: U7.pinmap, R9.value\nComponent: U7\nChecks: (empty)\nComponent: NONE\nChecks: C5.pkg\nComponent: C5\nChecks: R1.value\nComponent:",
+      "expected": "R1",
+      "answer": "NONE",
+      "inputTokens": 78,
+      "outputTokens": 4,
+      "ms": 130
+    },
+    {
+      "name": "J1",
+      "prompt": "Return only the component reference before the dot of the FIRST failed check. Empty list means NONE.\nChecks: U7.pinmap, R9.value\nComponent: U7\nChecks: (empty)\nComponent: NONE\nChecks: C5.pkg\nComponent: C5\nChecks: J1.pkg\nComponent:",
+      "expected": "J1",
+      "answer": "J1",
+      "inputTokens": 78,
+      "outputTokens": 5,
+      "ms": 136
+    },
+    {
+      "name": "C8",
+      "prompt": "Return only the component reference before the dot of the FIRST failed check. Empty list means NONE.\nChecks: U7.pinmap, R9.value\nComponent: U7\nChecks: (empty)\nComponent: NONE\nChecks: C5.pkg\nComponent: C5\nChecks: C8.exists, C8.value, C8.pkg, C8.pinmap\nComponent:",
+      "expected": "C8",
+      "answer": "C8",
+      "inputTokens": 94,
+      "outputTokens": 5,
+      "ms": 129
+    }
+  ]
+}

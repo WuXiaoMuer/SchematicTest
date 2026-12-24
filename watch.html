@@ -1,98 +1,141 @@
 <!doctype html>
 <html lang="zh-CN">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  /><title>SchematicTest · 打样之前，先跑测试</title>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>拆掉 C2 之后 · SchematicTest 演示视频</title>
+  <meta name="description" content="在嘉立创 EDA 呼吸灯板上复现缺件、错网和物料误换，核对原理图与 PCB 的差异。#嘉立创EDA AI生态热身赛">
   <style>
-    body {
-      background: #071115;
-      color: #eef8fc;
-      max-width: 1120px;
-      margin: 4vh auto;
-      padding: 0 4vw;
-      font:
-        17px/1.7 "Microsoft YaHei",
-        sans-serif;
+    * { box-sizing: border-box }
+    body { margin: 0; background: #edf3f6; color: #132f43; font: 16px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif }
+    header { background: white; border-bottom: 1px solid #d8e2e8 }
+    header nav, main { width: min(94%, 1380px); margin: auto }
+    header nav, .brand, .intro, .links, .caption { display: flex; align-items: center; gap: 20px; flex-wrap: wrap }
+    header nav { min-height: 62px; padding: 10px 0; font-size: 14px }
+    a { color: #165892; text-decoration-thickness: 1px; text-underline-offset: 4px }
+    header a { text-decoration: none }
+    a:hover { text-decoration: underline }
+    .brand { margin-right: auto; color: #112e44; font-weight: 700; font-size: 22px; gap: 9px }
+    .brand svg { width: 34px }
+    .intro { margin: clamp(18px, 3vh, 34px) 0 20px; justify-content: space-between }
+    h1 { margin: 0; font-size: clamp(24px, 3vw, 38px); line-height: 1.3; letter-spacing: -.04em }
+    .intro p { margin: 7px 0 0 }
+    p, .links { color: #455e70 }
+    .links { font-size: 14px; gap: 9px 18px }
+    .review { display: grid; grid-template-columns: minmax(0,1fr) 246px; gap: 22px; align-items: start }
+    video { width: 100%; display: block; background: #0b2539; aspect-ratio: 16/9; border-radius: 10px 10px 0 0; object-fit: contain }
+    .caption { gap: 14px; padding: 12px 18px; border-radius: 0 0 10px 10px; background: #112e44; color: white; flex-wrap: nowrap; min-height: 64px }
+    .caption time { color: #78ebda; flex-shrink: 0 }
+    time { font: 15px Consolas,monospace; font-variant-numeric: tabular-nums }
+    #chapters { display: grid; gap: 2px; padding: 7px; background: white; border: 1px solid #d8e2e8; border-radius: 10px }
+    button { display: flex; gap: 14px; align-items: center; min-height: 40px; border: 0; border-radius: 5px; background: transparent; color: #233e53; font: inherit; font-size: 15px; padding: 7px 12px; cursor: pointer; text-align: left }
+    button time { color: #526c80 }
+    button:hover { background: #edf3f6 }
+    button[aria-current] { background: #112e44; color: white; font-weight: 600 }
+    button[aria-current] time { color: #78ebda }
+    :focus-visible { outline: 3px solid #c66114; outline-offset: 2px }
+    footer { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 22px 0; color: #496276; font-size: 14px; }
+    footer p { margin: 0 }
+    #status { color: #9e301b; margin: 10px 0 }
+    @media (max-width: 1020px) {
+      .review { grid-template-columns: minmax(0,1fr); gap: 12px }
+      #chapters { grid-template-columns: repeat(auto-fit,minmax(172px,1fr)) }
+      .intro, header nav { gap: 10px 16px }
     }
-    video {
-      width: 100%;
-      border: 1px solid #264a4f;
-      border-radius: 12px;
-      background: black;
-    }
-    nav {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    strong {
-      font: 700 26px Consolas;
-      color: #9afeae;
-      margin-right: auto;
-    }
-    a {
-      color: #8adff6;
-    }
-    button {
-      color: #a7c0cc;
-      background: #10252c;
-      border: 1px solid #35555c;
-      border-radius: 7px;
-      padding: 10px 16px;
-      cursor: pointer;
-    }
-    button:hover,
-    button.active {
-      background: #9afeae;
-      color: #071115;
-    }
-    p {
-      color: #aec6ce;
-    }
-    h1 {
-      font-size: clamp(24px, 3vw, 42px);
+    @media (max-width: 560px) {
+      .brand { width: 100%; font-size: 20px }
+      .brand svg { width: 30px }
+      .intro p,.caption { font-size: 14px }
+      #chapters { grid-template-columns: repeat(2,minmax(0,1fr)) }
+      button { font-size: 14px; gap: 8px; padding: 6px; min-height: 44px }
+      time { font-size: 13px }
+      .caption { padding: 12px; align-items: baseline }
     }
   </style>
-  <nav>
-    <strong>▰ ▰ SchematicTest</strong><a href="./">交互实验室</a
-    ><a href="https://github.com/WuXiaoMuer/SchematicTest">源码与复现</a>
-  </nav>
-  <h1>从一颗消失的电容，到一次被拦截的改版</h1>
-  <video
-    controls
-    playsinline
-    preload="metadata"
-    poster="assets/cover.png"
-    src="assets/demo.mp4"
-  ></video>
-  <nav id="chapters"></nav>
-  <p>#嘉立创EDA AI生态热身赛</p>
-  <p>
-    一分钟无声字幕演示。基于嘉立创 EDA
-    专业版导出的呼吸灯板网表，展示缺件、网络合并、物料误换和恢复。命令以动画摘录，完整参数见仓库。图中虚线表示逻辑连接。
-  </p>
+</head>
+<body>
+  <header>
+    <nav aria-label="项目导航">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#112e44"/>
+          <path d="M6 12 H15 M21 12 H30 M15 6 V18 M21 6 V18 M11 25 L16 30 L26 20" stroke="#78ebda" fill="none" stroke-width="2.5"/>
+        </svg>SchematicTest
+      </a>
+      <a href="index.html">原理图实验室</a>
+      <a href="stage.html">双网表对照</a>
+      <a href="https://github.com/WuXiaoMuer/SchematicTest">源码与复现</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1>删掉 C2，哪 6 条检查会失败？</h1>
+        <p>跟着呼吸灯板的一次改版，从 VBUS 旁路数量查到器件在图纸上的原位置。</p>
+      </div>
+      <div class="links"><span>01:27 · 无声中文字幕</span><a href="assets/demo.mp4" download>下载 MP4</a></div>
+    </div>
+    <div class="review">
+      <div>
+        <video aria-label="呼吸灯板电气回归演示" controls playsinline preload="metadata" poster="assets/cover.png" src="assets/demo.mp4"></video>
+        <div class="caption"><time id="time">00:00</time><span id="detail">在打样前检查原理图改版，示例使用嘉立创 EDA 专业版导出的两份网表。</span></div>
+        <div id="status" role="status"></div>
+      </div>
+      <nav id="chapters" aria-label="按章节播放"></nav>
+    </div>
+    <footer>
+      <p>#嘉立创EDA AI生态热身赛</p>
+      <div class="links"><a href="examples/board.net" download>原理图网表</a><a href="examples/pcb.json" download>PCB 网表</a><a href="https://github.com/WuXiaoMuer/SchematicTest/blob/main/bench/README.md">模型逐题记录</a></div>
+    </footer>
+  </main>
   <script>
-    const v = document.querySelector("video");
-    [
-      "00:00 场景",
-      "00:06 读取工程",
-      "00:12 基准",
-      "00:18 移除 C2",
-      "00:30 CC 误接",
-      "00:36 物料",
-      "00:42 修复",
-      "00:48 CI",
-      "00:54 复现",
-    ].forEach((s) => {
-      let b = document.createElement("button");
-      b.textContent = s;
-      b.onclick = () => {
-        v.currentTime = +s.slice(3, 5);
-        v.play();
+    const chapters = [
+      [0,"改版场景",document.getElementById("detail").textContent],
+      [6,"读取工程","C2 为 100 nF，封装 C0603。1 脚接 VBUS，2 脚接 GND。"],
+      [13,"基准板","两只电容跨接 VBUS 和地。45 个位号通过 183 条样板规则。"],
+      [19,"移除 C2","剩余 1 只电容，数量不达标。供电连接、存在性、参数、封装、引脚表也同时失败。"],
+      [26,"展开证据","在实验室搜索 C2，可同时看到器件本身和引用基准位置的网络规则。"],
+      [32,"回查图页","橙圈为基准工程中实际选中的 C2。删除后可用旧坐标回查，旧位置只画标记。"],
+      [39,"合并 CC","将 R2.1 改接 CC1，两条配置通道不再隔离。共重跑 5 条，失败 2 条。"],
+      [45,"替换物料","R1 从 5.1 kΩ 换成 51 kΩ，C1 从 C0805 换成 C0402。两项分别报错。"],
+      [51,"恢复 C2","以缺件快照为基准，六条规则从失败恢复到通过。"],
+      [57,"双网表对照","原理图上删除了 C2，PCB 上还有它。模型答案来自实测记录，放行取决于规则。"],
+      [64,"接入 CI","regress 发现缺件，返回码为 1。快照和报告供复核，不能代替门禁。"],
+      [71,"十板测试","固定缺陷 120 次全部触发目标规则，120 次位置和 ID 对照无误报。结论仅限这些样本。"],
+      [79,"本地复现","运行 npm test 和 npm run demo，打开 index.html。接入新设计时请重新确认基准和规则。"]
+    ];
+    const video = document.querySelector("video");
+    const statusBox = document.getElementById("status");
+    const stamp = t => [Math.floor(t / 60), Math.floor(t % 60)].map(v => String(v).padStart(2, "0")).join(":");
+    const buttons = chapters.map(([start,name]) => {
+      const button = document.createElement("button");
+      const time = document.createElement("time");
+      time.textContent = stamp(start);
+      button.append(time, name);
+      button.onclick = async () => {
+        video.currentTime = start;
+        try { await video.play(); }
+        catch (error) {
+          if (error.name !== "AbortError") statusBox.textContent = "请点播放器中的播放按钮，或下载 MP4 查看。";
+        }
       };
-      document.querySelector("#chapters").append(b);
+      document.getElementById("chapters").append(button);
+      return button;
     });
+    let current = -1;
+    function update() {
+      document.getElementById("time").textContent = stamp(video.currentTime);
+      const i = chapters.findLastIndex(([start]) => start <= video.currentTime);
+      if (i < 0 || current === i) return;
+      buttons[current]?.removeAttribute("aria-current");
+      buttons[i].setAttribute("aria-current", "step");
+      document.getElementById("detail").textContent = chapters[i][2];
+      current = i;
+    }
+    video.ontimeupdate = video.onseeking = update;
+    video.onplaying = () => { statusBox.textContent = ""; };
+    video.onerror = () => { statusBox.textContent = "视频未能载入。请检查网络或下载 MP4 查看。"; };
+    update();
   </script>
+</body>
 </html>
